@@ -227,6 +227,14 @@
 /* The nav pill is fixed over the top of the window; a jump to a section
    would otherwise land its heading underneath it. */
 .cs-anchor { scroll-margin-top: 6rem; }
+/* Guide comparison tables. The wrapper scrolls sideways on a phone so the
+   page itself never does. */
+.cs-table-wrap { overflow-x: auto; }
+.cs-table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: max(12px, 0.875rem); line-height: 1.5; color: var(--dim); }
+.cs-table-title { margin: 0 0 0.6rem; font-size: max(12px, 0.875rem); line-height: 1.5; font-weight: 600; color: var(--ink); }
+.cs-table th, .cs-table td { padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.cs-table thead th { border-top: 0; font-weight: 600; color: var(--ink); }
+.cs-table tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
 
 .cs-figure-scroll { overflow-x: auto; margin-inline: -0.25rem; padding: 0 0.25rem 0.5rem; }
 @media (max-width: 640px) {

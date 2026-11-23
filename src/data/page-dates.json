@@ -1,15 +1,15 @@
 {
   "group:home": {
-    "modified": "2026-11-20T03:09:18Z",
-    "fingerprint": "8f0692c19a3860c2"
+    "modified": "2026-11-23T07:30:38Z",
+    "fingerprint": "f4bfd81f27fbcecf"
   },
   "group:work": {
-    "modified": "2026-11-15T08:27:12Z",
-    "fingerprint": "f83745c4413508a1"
+    "modified": "2026-11-23T07:30:38Z",
+    "fingerprint": "39068c2228fdee12"
   },
   "group:guides": {
-    "modified": "2026-11-15T08:27:12Z",
-    "fingerprint": "dd655207359eeddd"
+    "modified": "2026-11-23T07:33:30Z",
+    "fingerprint": "e732e5b42b0e6cb4"
   },
   "group:legal": {
     "modified": "2026-10-12T03:21:37Z",
@@ -88,7 +88,7 @@
     "fingerprint": "7c574fc99ffb7a6a"
   },
   "/guides/running-llms-locally": {
-    "modified": "2026-10-29T10:04:21Z",
-    "fingerprint": "b6de577bdb5257ec"
+    "modified": "2026-11-23T07:30:38Z",
+    "fingerprint": "05b528d1c1ee5bde"
   }
 }

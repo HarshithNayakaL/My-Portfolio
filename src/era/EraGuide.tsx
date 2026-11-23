@@ -113,6 +113,38 @@ export default function EraGuide() {
               {s.h}
             </h2>
             <div className="cs-prose mt-4">{s.p.map((p, k) => <p key={k}>{p}</p>)}</div>
+            {s.table && (
+              // A real <table>, not a grid of divs: readers and screen readers
+              // get rows and headers, and a crawler gets cells it can read.
+              // The title sits outside the scrolling wrapper and labels the
+              // table by id; as a <caption> it scrolled with the table and was
+              // cut off on a phone.
+              <div className="mt-5">
+                <p id={`${anchor(s.h)}-table`} className="cs-table-title">{s.table.caption}</p>
+                {/* Focusable, because on a phone it scrolls sideways and a
+                    keyboard user has to be able to scroll it (axe:
+                    scrollable-region-focusable). */}
+                <div className="cs-table-wrap" tabIndex={0} role="region" aria-labelledby={`${anchor(s.h)}-table`}>
+                <table className="cs-table" aria-labelledby={`${anchor(s.h)}-table`}>
+                  <thead>
+                    <tr>
+                      {s.table.head.map((h) => (
+                        <th key={h} scope="col">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map(([first, ...rest]) => (
+                      <tr key={first}>
+                        <th scope="row">{first}</th>
+                        {rest.map((cell, k) => <td key={k}>{cell}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                </div>
+              </div>
+            )}
             {s.from.length > 0 && (
               <p className="mt-4 text-[max(12px,0.8125rem)] text-dim">
                 From the case {s.from.length > 1 ? "studies" : "study"}:{" "}

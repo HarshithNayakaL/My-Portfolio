@@ -520,6 +520,16 @@ function guideBody(g, depth) {
       `${h} ${s.h}`,
       "",
       ...s.p.flatMap((p) => [p, ""]),
+      ...(s.table
+        ? [
+            `${s.table.caption}:`,
+            "",
+            `| ${s.table.head.join(" | ")} |`,
+            `| ${s.table.head.map(() => "---").join(" | ")} |`,
+            ...s.table.rows.map((r) => `| ${r.join(" | ")} |`),
+            "",
+          ]
+        : []),
       ...(s.from.length ? [`From the case ${s.from.length > 1 ? "studies" : "study"}: ${s.from.map(md).join(", ")}.`, ""] : []),
     ]),
     `${h} Questions this answers`,

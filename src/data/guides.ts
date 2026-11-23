@@ -29,7 +29,15 @@ export type Guide = {
   /** The opening answer: it has to stand on its own when quoted. */
   summary: string;
   published: string;
-  sections: { h: string; p: string[]; from: string[] }[];
+  sections: {
+    h: string;
+    p: string[];
+    from: string[];
+    /** A comparison the prose already makes, set out as a real table. Every
+     *  cell restates a fact from the sections it summarises; a project with
+     *  any cell the guide does not support stays out of the table. */
+    table?: { caption: string; head: string[]; rows: string[][] };
+  }[];
   /** Shown on the page and fed to its FAQPage schema. Each answer names the
    *  project and the author, so a quoted passage stands on its own. */
   questions: { q: string; a: string }[];
@@ -230,6 +238,24 @@ export const guides: Guide[] = [
       "Keep the model on your own machine when the data shouldn't leave it or the tool has to work offline. AI Notes runs DeepSeek R1 locally through Ollama, so notes never reach an external API and the app works offline once the model is pulled; the paper I co-authored on it reports 87% user satisfaction on summarisation with responses in 1.9 to 3.8 seconds. Below: what local inference buys you, what it asks of you, and how to build AI apps that still run with no keys at all.",
     published: "2026-10-29T08:02:52Z",
     sections: [
+      {
+        h: "Where each project's model runs",
+        p: [
+          "These projects put the model in different places. Of the five, only AI Notes keeps it on the user's machine; the rest call hosted models, and every one can still be run or reviewed in some form with no API key.",
+        ],
+        from: ["ai-notes", "cannon", "maestro", "brandforge", "spectra"],
+        table: {
+          caption: "Where each project's model runs, and what works with no API key",
+          head: ["Project", "Model", "Runs on", "With no API key"],
+          rows: [
+            ["AI Notes", "DeepSeek R1 through Ollama", "The user's own machine", "Works offline once the model is pulled"],
+            ["Cannon", "Groq (gpt-oss-120b, Kimi K2), with Gemini 3.6 Flash as fallback", "Hosted APIs", "Boots, builds and passes its full test suite on a scripted model"],
+            ["Maestro", "qwen3.6-27b does the work, gpt-oss-120b checks it", "Hosted APIs", "A mock provider runs the full flow, dashboard and tests offline"],
+            ["BrandForge", "Gemini 3.8 Flash", "A hosted API; credentials stay in its API process", "Can be reviewed from local fixtures that say they are fixtures"],
+            ["SPECTRA", "Gemini 3.1 Flash Lite by default", "A hosted API", "Its deterministic half still runs"],
+          ],
+        },
+      },
       {
         h: "What local inference buys you",
         p: [
