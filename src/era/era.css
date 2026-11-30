@@ -281,7 +281,7 @@
 .era-hero {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "photo name" "photo links";
+  grid-template-areas: "photo name" "photo links" "pitch pitch";
   align-content: center;
   column-gap: 2.25rem;
   row-gap: 1.25rem;
@@ -291,6 +291,7 @@
 .era-polaroid { grid-area: photo; align-self: center; }
 .era-hero-name { grid-area: name; align-self: end; }
 .era-hero-links { grid-area: links; align-self: start; margin: 0; padding: 0; list-style: none; }
+.era-hero-pitch { grid-area: pitch; margin-top: 1.25rem; }
 .era-polaroid {
   position: relative;
   flex: 0 0 auto;
@@ -335,7 +336,7 @@
 .era-mark.is-faint { background: var(--faint); }
 .era-mark.is-rec { background: #e5322d; }
 @media (max-width: 640px) {
-  .era-hero { grid-template-areas: "photo name" "links links"; column-gap: 1.25rem; row-gap: 1.5rem; margin-top: 2rem; padding-left: 0.25rem; }
+  .era-hero { grid-template-areas: "photo name" "links links" "pitch pitch"; column-gap: 1.25rem; row-gap: 1.5rem; margin-top: 2rem; padding-left: 0.25rem; }
   .era-hero-name { align-self: center; }
   .era-polaroid { width: 112px; padding: 6px 6px 0; }
   .era-polaroid figcaption { padding: 0.35rem 0 0.45rem; font-size: 0.75rem; }

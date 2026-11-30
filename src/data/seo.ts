@@ -44,7 +44,7 @@ export const routeSeo: Record<string, RouteSeo> = {
     // on and the title cannot carry it without crowding out the role-and-city
     // phrase this page already ranks for.
     description:
-      `Portfolio of ${NAME}, AI Engineer in Bengaluru (Bangalore): AI agents, RAG pipelines, n8n automation and LLM apps. Available for freelance work.`,
+      `Portfolio of ${NAME}, AI Engineer in Bengaluru (Bangalore): AI agents and RAG systems where the model does the work and code decides what ships.`,
     canonical: abs("/"),
     ogType: "profile",
   },

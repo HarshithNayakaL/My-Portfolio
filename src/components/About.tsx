@@ -104,6 +104,23 @@ export const stackList =
  *  passage still names who and what when an answer engine lifts it alone. */
 export const stackSentence = `Across these projects, ${NAME}'s stack is ${stackList}.`;
 
+/**
+ * The positioning, under the name in the hero. The page used to open with
+ * only a name, a role and a city, and AI Mode priced the owner from that like
+ * any junior applicant until it read Octo's own records. This is the thread
+ * through the work that a title can't carry: the model does the work and
+ * code decides. Each example is a mechanism stated in that project's case
+ * study, and the last line repeats facts the page already states.
+ */
+export const pitch = {
+  lead: "AI systems built to be trusted in",
+  serif: "production.",
+  how:
+    "The model does the work and code decides what ships. Octo opens every page it cites and marks the claims a source doesn't support. SPECTRA scores only from fixed rules, never from a model's opinion. Maestro's verifier always comes from a different model family than its worker. Personal MCP OS never lets an agent approve its own risky action.",
+  standing:
+    "Leading AI engineering at DemandNXT across six B2B brands. Semi-finalist at the Google Cloud Gen AI Exchange Hackathon 2025, out of 270,000+ developers.",
+};
+
 /** The status line above the bio, and the one availability claim on the site. */
 export const availability = "Available for freelance work";
 

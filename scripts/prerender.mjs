@@ -50,6 +50,7 @@ const {
   headlineRole,
   stackList,
   identitySentence,
+  pitch,
   legalDocs,
   LEGAL_UPDATED,
 } = await import(mod("dist-ssr/entry-server.js"));
@@ -633,6 +634,10 @@ function markdownFor(path, seo) {
     "## Who this is",
     "",
     identitySentence,
+    "",
+    `${pitch.lead} ${pitch.serif} ${pitch.how}`,
+    "",
+    pitch.standing,
     "",
     ...facts.map((f) => `- **${f.k}:** ${f.v}`),
     ...experience.map((e) => `- **${e.when}:** ${e.title}, ${e.org}. ${e.note}`),

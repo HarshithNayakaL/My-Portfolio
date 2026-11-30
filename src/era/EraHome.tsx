@@ -5,7 +5,7 @@ import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "../data/projects";
 import { agentSkills } from "../data/skills";
 import { guides } from "../data/guides";
 import { faqs } from "../components/Faq";
-import { experience, headlineRole, identitySentence, paper, stack, stackSentence } from "../components/About";
+import { experience, headlineRole, identitySentence, paper, pitch, stack, stackSentence } from "../components/About";
 import { tiles as capabilities } from "../components/Capabilities";
 import { statement as reliability } from "../components/Approach";
 import GitHubActivity from "../components/GitHubActivity";
@@ -134,6 +134,16 @@ export default function EraHome() {
               </li>
             ))}
           </ul>
+          {/* The positioning: Poppins with only "production." in the serif,
+              as AGENTS.md sets the hero headline. A <p>, not a heading: the
+              page's one <h1> stays the name. */}
+          <div className="era-hero-pitch">
+            <p className="hero-head text-balance text-[clamp(1.9rem,4.4vw,3.1rem)] leading-[1.14] text-ink">
+              {pitch.lead} <span className="hero-serif">{pitch.serif}</span>
+            </p>
+            <p className="mt-5 max-w-[40em] text-[1.0625rem] leading-relaxed text-dim">{pitch.how}</p>
+            <p className="mt-3 max-w-[40em] text-[max(12px,0.9375rem)] leading-relaxed text-ink">{pitch.standing}</p>
+          </div>
         </section>
 
         <Section id="about" title="About">
