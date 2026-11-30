@@ -148,10 +148,18 @@ export default function EraHome() {
               from the agents and pipelines to how they ship. I'm also leading the migration of DemandNXT's own
               website off legacy WordPress onto a codebase built with Astro.
             </p>
+            {/* Octo leads, with what it actually does under load. AI Mode,
+                reading only the old line naming Octo and Maestro side by side,
+                priced the owner as a junior; it changed its answer once it had
+                read Octo's validation and security records. Every clause here
+                is in that repo's README, VALIDATION.md or SECURITY.md. */}
             <p>
-              In practice that means the model, the backend, and the interface around it. My public work
-              includes Octo, a multi-agent research workspace on the OpenAI Agents API, and Maestro, a
-              multi-model LLM orchestration engine — both live and open-source.
+              In practice that means the model, the backend, and the interface around it. My main public work
+              is Octo, a live, open-source multi-agent research workspace on the OpenAI Agents API. It opens
+              every page a report cites to check the claim, fetches only public addresses and checks again after
+              every redirect, and takes questions by voice over Gemini Live. It never decodes Brotli from an
+              untrusted server, so the October 2026 Node.js decoder vulnerability can't reach it even on an
+              unpatched runtime.
             </p>
             <p>
               What I care about is the unglamorous part: making AI systems behave the same way on the hundredth

@@ -1531,6 +1531,14 @@ const octo: CaseStudy = {
       body: "Research sessions have no CRM access at all. Exporting results is a separate session that can use only an allow-listed set of CRM tools, and only after a person reviews the company list and confirms the export. The agent is told to deduplicate by website and never to contact anyone.",
     },
     {
+      title: "A cited page can't reach inside the network",
+      body: "The evidence check downloads whatever a report cites, so every cited link is untrusted input. Octo fetches only public addresses on standard ports and checks the address again after every redirect, refusing private, loopback, cloud-metadata and IPv4-mapped addresses. Its tests cover each of those, including a redirect that lands on one.",
+    },
+    {
+      title: "Protected from a runtime bug before the runtime was patched",
+      body: "In October 2026 Node.js fixed CVE-2026-111497, a remote-code-execution bug in its bundled Brotli decoder, and Node's fetch decompresses Brotli automatically. Octo now fetches cited pages, community APIs, its model providers and its database through its own client, which asks for gzip or deflate only and refuses Brotli before a byte is decompressed. Compressed request bodies get HTTP 415, and the API reports whether the runtime is patched. The same week, npm verified registry signatures for all 483 packages, none of them from that year's self-propagating npm worm wave.",
+    },
+    {
       title: "The paid provider is locked on the server, not in the UI",
       body: "Every OpenAI run costs money, so on a public deployment it is locked by default. The access word is checked on the server and never reaches the browser bundle; a correct word returns a signed token kept only in that tab's session. Without it the API refuses live OpenAI runs, follow-ups and exports, five wrong attempts lock the form for ten minutes, and changing the word invalidates every earlier unlock.",
     },

@@ -1,23 +1,23 @@
 {
   "group:home": {
-    "modified": "2026-11-23T07:30:38Z",
-    "fingerprint": "f4bfd81f27fbcecf"
+    "modified": "2026-11-30T15:29:45Z",
+    "fingerprint": "a4255e3360deadbb"
   },
   "group:work": {
-    "modified": "2026-11-23T07:30:38Z",
-    "fingerprint": "39068c2228fdee12"
+    "modified": "2026-11-30T15:29:45Z",
+    "fingerprint": "ac1a4119401d7e53"
   },
   "group:guides": {
-    "modified": "2026-11-23T07:33:30Z",
-    "fingerprint": "e732e5b42b0e6cb4"
+    "modified": "2026-11-30T15:29:45Z",
+    "fingerprint": "5f1eabf9b22647e2"
   },
   "group:legal": {
     "modified": "2026-10-12T03:21:37Z",
     "fingerprint": "b9eab21200aaf9b3"
   },
   "group:profile": {
-    "modified": "2026-11-15T07:48:33Z",
-    "fingerprint": "1e968a5fca030872"
+    "modified": "2026-11-30T15:29:45Z",
+    "fingerprint": "e6af4de658732c44"
   },
   "/work/craftconnect": {
     "modified": "2026-10-10T20:41:31Z",
@@ -64,8 +64,8 @@
     "fingerprint": "72e500b625e6f176"
   },
   "/work/octo": {
-    "modified": "2026-10-31T04:53:36Z",
-    "fingerprint": "979efb05157c5c0c"
+    "modified": "2026-11-30T15:29:45Z",
+    "fingerprint": "6c57e7a1180d0088"
   },
   "/work/airtable-ai-company-briefs": {
     "modified": "2026-10-04T16:52:10Z",
