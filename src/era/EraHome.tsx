@@ -25,9 +25,9 @@ import Greeting from "./Greeting";
 import { GitHubMark, LinkedInMark, MailMark } from "./icons";
 
 /**
- * The era homepage. One dashed frame holds the page (palakonweb.in), on grid
- * paper (upriyanshu.tech), with the photo taped down as a polaroid and the
- * margin set with an object of the time (garvitsingla.in). The cars are the
+ * The era homepage. One dashed frame holds the page (palakonweb.in), the
+ * hero follows sumitsharma.pro's wireframe under the helmet band, and the
+ * margin is set with an object of the time (garvitsingla.in). The cars are the
  * part that is mine: they cross the page on their own, and all of them are
  * parked in a row at the bottom.
  */
@@ -39,6 +39,15 @@ const FIRST_FAQ = 3;
 // The lead project gets its own section with a slideshow of its screens.
 const lead = projects[0];
 const leadStudy = getCaseStudy(lead.slug)!;
+// Named in the hero's first line, linked to their case studies.
+const featured = ["openreachout", "octo", "maestro"].map((s) => projects.find((p) => p.slug === s)!);
+const collections = [
+  { label: "Now building", note: "OpenReachOut, the largest build", href: "#now" },
+  { label: "How I build", note: "Six steps, each from real work", href: "#approach" },
+  { label: "Work", note: `${projects.filter((p) => p.hasCaseStudy).length} case studies`, href: "#work" },
+  { label: "Guides", note: "Patterns the projects share", href: "#guides" },
+  { label: "About", note: "Background, stack and questions", href: "/about" },
+];
 
 /**
  * Sections fade up as they reach the screen: the heading first (a short blur
@@ -142,11 +151,6 @@ function Section({ id, title, aside, children }: { id: string; title: string; as
   );
 }
 
-const socials = [
-  { label: "GitHub", href: GITHUB, icon: <GitHubMark /> },
-  { label: "LinkedIn", href: LINKEDIN, icon: <LinkedInMark /> },
-  { label: "Email", href: `mailto:${EMAIL}`, icon: <MailMark /> },
-];
 
 // Logos the site already ships in /icons; `mono` ones are black and get
 // inverted in dark mode.
@@ -188,53 +192,92 @@ export default function EraHome() {
       <div className="era-frame">
         <HelmetGrid />
 
-        {/* Hero */}
+        {/* Hero, on sumitsharma.pro's wireframe: the helmets are the band
+            across the top, then a small round photo with the greeting, name
+            and role beside it, a short line naming the work, how to reach
+            me, and the page's sections as rows. */}
         <section aria-labelledby="era-name" className="era-hero">
-          <figure className="era-polaroid">
-            <span aria-hidden className="era-tape" />
-            {/* A 360px copy for the 180px polaroid (2x), with the full photo
-                still in the srcset: it is the image the structured data names. */}
-            <img
-              src="/profile-360.webp"
-              srcSet="/profile-360.webp 360w, /profile.jpg 640w"
-              sizes="180px"
-              alt={NAME}
-              width={180}
-              height={180}
-            />
-            <figcaption>harshith</figcaption>
-          </figure>
-          <div className="era-hero-name min-w-0">
-            <Greeting />
-            <h1 id="era-name" className="text-[2.75rem] leading-[1.02] tracking-tight text-ink md:text-[3.25rem]">
-              {NAME}
-            </h1>
-            <p className="mt-2 text-lg text-ink">{headlineRole}</p>
-            <p className="mt-1 flex items-center gap-2 text-sm text-dim">
-              <span aria-hidden className="era-mark" />
-              Bengaluru, India{time ? ` · ${time}` : ""}
-            </p>
+          <div className="era-id">
+            <span className="era-avatar">
+              {/* A 360px copy for the 64px avatar, with the full photo still
+                  in the srcset: it is the image the structured data names. */}
+              <img
+                src="/profile-360.webp"
+                srcSet="/profile-360.webp 360w, /profile.jpg 640w"
+                sizes="72px"
+                alt={NAME}
+                width={72}
+                height={72}
+              />
+            </span>
+            <div className="min-w-0">
+              <Greeting />
+              <h1 id="era-name" className="text-[2.1rem] leading-[1.05] tracking-tight text-ink md:text-[2.4rem]">
+                {NAME}
+              </h1>
+              <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[0.9375rem] text-dim">
+                <span className="text-ink">{headlineRole}</span>
+                <span aria-hidden>·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden className="era-mark" />
+                  Bengaluru, India{time ? ` · ${time}` : ""}
+                </span>
+              </p>
+            </div>
           </div>
-          <ul className="era-hero-links flex flex-wrap gap-2">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} className="era-pill" {...(s.href.startsWith("http") ? { target: "_blank", rel: "noreferrer noopener" } : {})}>
-                  {s.icon}
-                  {s.label}
-                </a>
-              </li>
+
+          <p className="era-intro">
+            I build AI products from zero to one, like{" "}
+            {featured.map((p, k) => (
+              <span key={p.slug}>
+                {k > 0 && (k === featured.length - 1 ? " and " : ", ")}
+                <Link to={`/work/${p.slug}`} className="era-chip-link">
+                  <span aria-hidden className="era-chip" data-k={k}>{p.title[0]}</span>
+                  {p.title}
+                </Link>
+              </span>
             ))}
-          </ul>
+            .
+          </p>
+          <p className="era-intro mt-3">
+            You can reach me on{" "}
+            <a href={GITHUB} target="_blank" rel="noreferrer noopener" className="era-inline-link">GitHub</a>,{" "}
+            <a href={LINKEDIN} target="_blank" rel="noreferrer noopener" className="era-inline-link">LinkedIn</a> or by{" "}
+            <a href={`mailto:${EMAIL}`} className="era-inline-link">email</a>.
+          </p>
+
           {/* The positioning: Poppins with only "production." in the serif,
               as AGENTS.md sets the hero headline. A <p>, not a heading: the
               page's one <h1> stays the name. */}
           <div className="era-hero-pitch">
-            <p className="hero-head text-balance text-[clamp(1.9rem,4.4vw,3.1rem)] leading-[1.14] text-ink">
+            <p className="hero-head text-balance text-[clamp(1.75rem,4vw,2.8rem)] leading-[1.14] text-ink">
               {pitch.lead} <span className="hero-serif">{pitch.serif}</span>
             </p>
             <p className="mt-5 max-w-[40em] text-[1.0625rem] leading-relaxed text-dim">{pitch.how}</p>
             <p className="mt-3 max-w-[40em] text-[max(12px,0.9375rem)] leading-relaxed text-ink">{pitch.standing}</p>
           </div>
+
+          {/* The page's sections as rows, like the reference's Collections. */}
+          <nav aria-labelledby="era-collections" className="era-collections">
+            <h2 id="era-collections" className="font-sans text-[0.9375rem] font-normal text-dim">Collections</h2>
+            <ul>
+              {collections.map((c) => (
+                <li key={c.label}>
+                  {c.href.startsWith("/") ? (
+                    <Link to={c.href} className="era-coll-row">
+                      <span className="text-ink">{c.label}</span>
+                      <span className="text-dim">{c.note}</span>
+                    </Link>
+                  ) : (
+                    <a href={c.href} className="era-coll-row">
+                      <span className="text-ink">{c.label}</span>
+                      <span className="text-dim">{c.note}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
 
         {/* The lead project, with its screens as a stack of cards. */}
