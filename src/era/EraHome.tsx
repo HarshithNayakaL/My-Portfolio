@@ -39,6 +39,13 @@ const FIRST_FAQ = 3;
 // The lead project gets its own section with a slideshow of its screens.
 const lead = projects[0];
 const leadStudy = getCaseStudy(lead.slug)!;
+// Named in the hero's first line, linked to their case studies, each with
+// the icon its own site uses (copied into /icons, since the CSP allows no
+// other origin). Maestro's site has none, so it keeps a lettered square.
+const projectIcon: Record<string, string> = {
+  openreachout: "/icons/openreachout.svg",
+  octo: "/icons/octo.svg",
+};
 // Named in the hero's first line, linked to their case studies.
 const featured = ["openreachout", "octo", "maestro"].map((s) => projects.find((p) => p.slug === s)!);
 const collections = [
@@ -248,7 +255,11 @@ export default function EraHome() {
               <span key={p.slug}>
                 {k > 0 && (k === featured.length - 1 ? " and " : ", ")}
                 <Link to={`/work/${p.slug}`} className="era-chip-link">
-                  <span aria-hidden className="era-chip" data-k={k}>{p.title[0]}</span>
+                  {projectIcon[p.slug] ? (
+                    <img src={projectIcon[p.slug]} alt="" width={18} height={18} className="era-chip era-chip-img" />
+                  ) : (
+                    <span aria-hidden className="era-chip" data-k={k}>{p.title[0]}</span>
+                  )}
                   {p.title}
                 </Link>
               </span>

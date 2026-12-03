@@ -370,10 +370,10 @@
   font-weight: 600;
   background: var(--accent);
 }
-.era-chip[data-k="0"] { background: #6d3ce0; }
-.era-chip[data-k="1"] { background: #1d1d20; }
-.era-chip[data-k="2"] { background: #8c6217; }
-.dark .era-chip[data-k="1"] { background: #4a4740; }
+.era-chip-img { display: inline-block; background: none; object-fit: contain; }
+/* Maestro has no icon of its own; its wordmark is heavy black capitals. */
+.era-chip[data-k="2"] { background: #1d1d20; font-weight: 800; }
+.dark .era-chip[data-k="2"] { background: #3a3833; }
 .era-collections ul { margin: 0.6rem 0 0; padding: 0; list-style: none; }
 .era-coll-row {
   display: flex;
