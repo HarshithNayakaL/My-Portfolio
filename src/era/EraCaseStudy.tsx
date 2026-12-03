@@ -1,3 +1,4 @@
+import ShotDeck from "./ShotDeck";
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getCaseStudy } from "../data/caseStudies";
@@ -160,7 +161,11 @@ export default function EraCaseStudy() {
           screenshot is already trimmed to the part that carries the argument.
           Not lazy: it is in the first screen. */}
       <Row>
-        {study.shot ? (
+        {study.gallery ? (
+          // Several screens of the product: the same stacked deck as the
+          // homepage, here with real alt text and the /shots/ copies.
+          <ShotDeck slides={study.gallery} label={`${study.title} screens`} />
+        ) : study.shot ? (
           <figure className="m-0">
             <div className="cs-shot">
               <img

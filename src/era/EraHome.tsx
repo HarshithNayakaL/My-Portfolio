@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import "./era.css";
 import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "../data/projects";
@@ -7,6 +7,8 @@ import { guides } from "../data/guides";
 import { faqs } from "../components/Faq";
 import { experience, headlineRole, identitySentence, pitch, stack, stackSentence } from "../components/About";
 import { tiles as capabilities } from "../components/Capabilities";
+import { approach, approachLead } from "../data/approach";
+import { getCaseStudy } from "../data/caseStudies";
 import { statement as reliability } from "../components/Approach";
 import GitHubActivity from "../components/GitHubActivity";
 import HelmetGrid from "./HelmetGrid";
@@ -17,6 +19,9 @@ import Garage from "./Garage";
 import EnquiryForm from "./EnquiryForm";
 import QuoteCycle from "./QuoteCycle";
 import WorkGrid from "./WorkGrid";
+import WorkList from "./WorkList";
+import ShotDeck from "./ShotDeck";
+import Greeting from "./Greeting";
 import { GitHubMark, LinkedInMark, MailMark } from "./icons";
 
 /**
@@ -31,6 +36,88 @@ import { GitHubMark, LinkedInMark, MailMark } from "./icons";
 const studies = projects.filter((p) => p.hasCaseStudy);
 const FIRST = 6;
 const FIRST_FAQ = 3;
+// The lead project gets its own section with a slideshow of its screens.
+const lead = projects[0];
+const leadStudy = getCaseStudy(lead.slug)!;
+
+/**
+ * Sections fade up as they reach the screen: the heading first (a short blur
+ * clearing, sumitsharma.pro's headingReveal), then the rows in a stagger.
+ * Sections already on screen when the page loads are marked shown before the
+ * reveal class goes on, so nothing above the fold blinks out and back. The
+ * prerendered HTML has no reveal class, so without JavaScript everything is
+ * simply there.
+ */
+function useSectionReveal(root: React.RefObject<HTMLElement>) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sections = [...el.querySelectorAll<HTMLElement>(".era-section")];
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top < window.innerHeight * 0.92) sec.classList.add("is-in");
+    }
+    el.classList.add("js-reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
+    );
+    sections.forEach((sec) => !sec.classList.contains("is-in") && io.observe(sec));
+    return () => io.disconnect();
+  }, [root]);
+}
+
+/** Copies the address and says so; the mailto link stays beside it for
+ *  anyone whose browser blocks the clipboard. */
+function CopyEmail() {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => setDone(false), 1800);
+    return () => clearTimeout(t);
+  }, [done]);
+  return (
+    <button
+      type="button"
+      className="era-pill"
+      onClick={() => {
+        navigator.clipboard?.writeText(EMAIL).then(() => setDone(true), () => (window.location.href = `mailto:${EMAIL}`));
+      }}
+    >
+      <MailMark />
+      <span aria-live="polite">{done ? "Copied" : "Copy email"}</span>
+    </button>
+  );
+}
+
+type View = "grid" | "list";
+function useWorkView(): [View, (v: View) => void] {
+  const [view, setView] = useState<View>("grid");
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem("work-view");
+      if (v === "list" || v === "grid") setView(v);
+    } catch {
+      /* private mode: the default is fine */
+    }
+  }, []);
+  const set = (v: View) => {
+    setView(v);
+    try {
+      localStorage.setItem("work-view", v);
+    } catch {
+      /* ignore */
+    }
+  };
+  return [view, set];
+}
 
 function useBengaluruTime() {
   const [now, setNow] = useState<Date | null>(null);
@@ -89,9 +176,12 @@ export default function EraHome() {
   const time = useBengaluruTime();
   const [allWork, setAllWork] = useState(false);
   const [allFaq, setAllFaq] = useState(false);
+  const [view, setView] = useWorkView();
+  const root = useRef<HTMLDivElement>(null);
+  useSectionReveal(root);
 
   return (
-    <div className="era">
+    <div className="era" ref={root}>
       <RoamingCars />
       <MarginObjects />
 
@@ -115,6 +205,7 @@ export default function EraHome() {
             <figcaption>harshith</figcaption>
           </figure>
           <div className="era-hero-name min-w-0">
+            <Greeting />
             <h1 id="era-name" className="text-[2.75rem] leading-[1.02] tracking-tight text-ink md:text-[3.25rem]">
               {NAME}
             </h1>
@@ -146,6 +237,47 @@ export default function EraHome() {
           </div>
         </section>
 
+        {/* The lead project, with its screens as a stack of cards. */}
+        <Section
+          id="now"
+          title="Now building"
+          aside={
+            <span className="era-status">
+              <span aria-hidden className="era-mark" />
+              Live, first iteration
+            </span>
+          }
+        >
+          <ShotDeck slides={leadStudy.gallery ?? []} label={`${lead.title} screens`} decorative />
+          <div className="era-lead">
+            <h3 className="font-sans text-[1.25rem] font-semibold tracking-tight text-ink">
+              <Link to={`/work/${lead.slug}`} className="era-inline-link">{lead.title}</Link>
+              <span className="ml-2 text-base font-normal text-dim">{lead.kicker}</span>
+            </h3>
+            <p className="mt-2 text-[1.0625rem] leading-relaxed text-dim">{lead.outcome}</p>
+            <ul className="era-lead-points">
+              {leadStudy.howItWorks.slice(0, 4).map((h) => (
+                <li key={h.title}>{h.title}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-dim">
+              One Rust rules core runs natively in a local Axum app and as WebAssembly in a Cloudflare Worker,
+              with Treg for people data, Gemini Decision 1 for scoring and an Antigravity agent for company
+              research. The first iteration is complete; the provider integrations are tested against local
+              fixtures, and the work continues.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link to={`/work/${lead.slug}`} className="era-pill era-pill-dark">Read the case study</Link>
+              {lead.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="era-pill">
+                  {l.label === "GitHub" ? <GitHubMark /> : null}
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </Section>
+
         <Section id="about" title="About">
           <div className="space-y-4 text-[1.0625rem] leading-relaxed text-dim">
             <p className="text-ink">{identitySentence}</p>
@@ -156,7 +288,8 @@ export default function EraHome() {
             <p>
               At DemandNXT I lead AI engineering: AI work across the company's six B2B brands runs through me,
               from the agents and pipelines to how they ship. I'm also leading the migration of DemandNXT's own
-              website off legacy WordPress onto a codebase built with Astro.
+              website off legacy WordPress onto a codebase built with Astro, with CloudCannon and Payload CMS
+              for the team's editing.
             </p>
             {/* Octo leads, with what it actually does under load. AI Mode,
                 reading only the old line naming Octo and Maestro side by side,
@@ -164,8 +297,9 @@ export default function EraHome() {
                 read Octo's validation and security records. Every clause here
                 is in that repo's README, VALIDATION.md or SECURITY.md. */}
             <p>
-              In practice that means the model, the backend, and the interface around it. My main public work
-              is Octo, a live, open-source multi-agent research workspace on the OpenAI Agents API. It opens
+              In practice that means the model, the backend, and the interface around it. My largest build is
+              OpenReachOut, an agentic outreach product on one Rust core that runs on Cloudflare Workers and as
+              a local app. My main live work is Octo, a live, open-source multi-agent research workspace on the OpenAI Agents API. It opens
               every page a report cites to check the claim, fetches only public addresses and checks again after
               every redirect, and takes questions by voice over Gemini Live. It never decodes Brotli from an
               untrusted server, so the October 2026 Node.js decoder vulnerability can't reach it even on an
@@ -180,9 +314,44 @@ export default function EraHome() {
           <Turntable />
         </Section>
 
-        <Section id="work" title="Work" aside={<p className="text-sm text-dim">{studies.length} case studies</p>}>
-          <WorkGrid items={studies} collapsed={!allWork} />
-          {studies.length > FIRST && (
+        {/* The method, each step proved by named case studies. */}
+        <Section id="approach" title="How I build">
+          <p className="text-[1.0625rem] leading-relaxed text-ink">{approachLead}</p>
+          <ol className="era-box era-steps">
+            {approach.map((st, i) => (
+              <li key={st.title}>
+                <span aria-hidden className="era-step-n">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="font-sans text-base font-semibold text-ink">{st.title}</h3>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-dim">{st.body}</p>
+                  <p className="mt-2 text-[max(12px,0.8125rem)] text-dim">
+                    From{" "}
+                    {st.from.map((sl, k) => (
+                      <span key={sl}>
+                        {k > 0 && (k === st.from.length - 1 ? " and " : ", ")}
+                        <Link to={`/work/${sl}`} className="era-inline-link">{getCaseStudy(sl)?.title}</Link>
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section
+          id="work"
+          title="Work"
+          aside={
+            <div className="era-seg" role="group" aria-label="Show the work as">
+              <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>Grid</button>
+              <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
+            </div>
+          }
+        >
+          <p className="mb-5 text-sm text-dim">{studies.length} case studies, the strongest first.</p>
+          {view === "list" ? <WorkList items={studies} /> : <WorkGrid items={studies} collapsed={!allWork} />}
+          {view === "grid" && studies.length > FIRST && (
             <div className="mt-6 flex justify-center">
               <button type="button" className="era-pill" aria-expanded={allWork} onClick={() => setAllWork((v) => !v)}>
                 {allWork ? "Show fewer" : `Show all ${studies.length}`}
@@ -312,7 +481,12 @@ export default function EraHome() {
       <section aria-labelledby="contact-h" id="contact" className="era-close">
         <QuoteCycle />
         <h2 id="contact-h" className="mt-12 text-[2rem] leading-tight text-ink">Have something in mind?</h2>
-        <p className="mt-2 text-base text-dim">
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          <CopyEmail />
+          <a href={LINKEDIN} target="_blank" rel="noreferrer noopener" className="era-pill"><LinkedInMark />LinkedIn</a>
+          <a href={GITHUB} target="_blank" rel="noreferrer noopener" className="era-pill"><GitHubMark />GitHub</a>
+        </div>
+        <p className="mt-4 text-base text-dim">
           Send a couple of lines, or email{" "}
           <a href={`mailto:${EMAIL}`} className="font-medium text-ink underline underline-offset-2">
             {EMAIL}

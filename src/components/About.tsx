@@ -105,7 +105,7 @@ export const pitch = {
   lead: "AI systems built to be trusted in",
   serif: "production.",
   how:
-    "The model does the work and code decides what ships. Octo opens every page it cites and marks the claims a source doesn't support. SPECTRA scores only from fixed rules, never from a model's opinion. Maestro's verifier always comes from a different model family than its worker. Personal MCP OS never lets an agent approve its own risky action.",
+    "The model does the work and code decides what ships. OpenReachOut lets Gemini score a lead but applies the thresholds in code, and spends nothing until you confirm the cost. Octo opens every page it cites and marks the claims a source doesn't support. Maestro's verifier always comes from a different model family than its worker. Personal MCP OS never lets an agent approve its own risky action.",
   standing:
     "Leading AI engineering at DemandNXT across six B2B brands. Semi-finalist at the Google Cloud Gen AI Exchange Hackathon 2025, out of 270,000+ developers.",
 };

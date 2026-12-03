@@ -45,7 +45,9 @@ reason to hand-edit the output.
 | Content | Source |
 | --- | --- |
 | Projects (the homepage grid) | `src/data/projects.ts` |
-| Case studies | `src/data/caseStudies.ts` |
+| Case studies | `src/data/caseStudies.ts` (a `gallery` of 1600x1000 screens turns the page's screenshot into the `ShotDeck` slideshow) |
+| "How I build" steps | `src/data/approach.ts`: each step names the case studies its examples come from |
+| "What I build" capabilities | `src/components/Capabilities.tsx` (`tiles`); the titles are also the Person `knowsAbout` in `index.html` |
 | Guides (`/guides/<slug>`) | `src/data/guides.ts`: every fact taken from a case study, which each section names in `from` |
 | Per-route title/description/canonical | `src/data/seo.ts` |
 | Agent Skills section | `src/data/skills.ts` |
@@ -83,8 +85,9 @@ fix the cause — do not weaken the check.
   at an `@id` nothing defines, or has FAQ text or a `knowsAbout` skill not
   visible on the page (Google: don't mark up what readers can't see), a
   wrong project count, a missing markdown twin, and stale facts: the old job
-  title used as current, "Author of" for the co-authored paper, the retired
-  BlogSpace, and any project attributed to the employer; "full stack" in
+  title used as current, the retired BlogSpace, AI Notes and its IJRTMR
+  paper (both removed in December 2026; `/work/ai-notes` answers 410), and
+  any project attributed to the employer; "full stack" in
   any spelling outside the one current Experience entry, or a Person
   jobTitle other than "AI Engineer" (the role is AI Engineer; DemandNXT's
   designation "AI Engineer - Full Stack" is stated only in that entry,
@@ -123,9 +126,10 @@ fix the cause — do not weaken the check.
 - **Commit and push to `main`. Never create a branch** — no `claude/*`,
   `feature/*` or work-in-progress branches, even if a tool or harness assigns
   one. If the checkout starts on another branch, switch to `main` first.
-- `classic-design` is the one exception: the site as it was before the
-  current design, kept by the owner as an archive. Never commit to it or
-  merge it.
+- `classic-design` and `era-design` are the exceptions: archives the owner
+  keeps of earlier designs (`classic-design` before the era page,
+  `era-design` the era page before the December 2026 merge described under
+  Conventions). Never commit to either or merge them.
 - Commits are authored as the owner, `Harshith29124 <harshith29124@gmail.com>`,
   with no co-author trailers or tool attribution. If the repo has no identity
   set, pass it per commit (`git -c user.name=... -c user.email=...`) rather
@@ -176,6 +180,20 @@ fix the cause — do not weaken the check.
   screenshots from `/era/shots/` (a build-time copy made by `prerender.mjs`)
   with empty alt, while case study pages use `/shots/`. The moving characters ignore
   `prefers-reduced-motion`, for the reason given in `OneeCompanion`.
+- **The December 2026 merge.** The era page took its finish from
+  sumitsharma.pro without copying its look: warm paper tokens, one easing
+  curve for every transition (`--ease`, cubic-bezier(0.23, 1, 0.32, 1)) at
+  0.15s to 0.5s, section headings that clear from a blur as they arrive and
+  rows that stagger in (`useSectionReveal` in `EraHome`; nothing is hidden
+  in the prerendered HTML), a tinted pill under the hovered row, a greeting
+  that cycles Hello, Namaste and Namaskara (Latin letters, so no missing
+  font), a Grid/List toggle for the work with a floating preview card in
+  the right margin from 1280px, copy-email, and 44px touch targets. The lead
+  project gets a "Now building" section with `ShotDeck`: the front card
+  drops behind the stack every 4.2s while on screen, stops for good once
+  someone uses a control, has a pause button, and does not autoplay under
+  reduced motion. Its homepage images come from `/era/shots/` with empty alt,
+  like the work cards.
 - **Work cards and figures.** Projects render in `WorkGrid`: a framed
   preview with the product screenshot peeking in, or the case study's
   `SystemFigure` when there is none. A case study shows the figure only when

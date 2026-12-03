@@ -56,18 +56,21 @@
      before paint, so this tracks the system by default and the toggle when
      someone uses it. Without it the dark theme had light scrollbars. */
   color-scheme: light;
-  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* One curve for every transition, after sumitsharma.pro: fast out of the
+     gate, long soft landing. Durations stay short (0.15s to 0.5s). */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
-  --canvas: #f3f4f6;
-  --surface: #fafbfc;
-  --elevated: #ffffff;
-  --line: rgba(18, 20, 26, 0.1);
-  --line-strong: rgba(18, 20, 26, 0.18);
-  --ink: #14161c;
-  --dim: #565b67;
+  /* Warm paper rather than cool grey, also after sumitsharma.pro. */
+  --canvas: #f7f5f0;
+  --surface: #fbfaf6;
+  --elevated: #fffefb;
+  --line: rgba(41, 36, 28, 0.1);
+  --line-strong: rgba(41, 36, 28, 0.19);
+  --ink: #1d1d20;
+  --dim: #5c574f;
   /* faint is still the most muted text tone, but dark enough to clear WCAG AA
      (4.5:1) for the small mono labels that use it (footer, legal, pipeline). */
-  --faint: #636978;
+  --faint: #6a645b;
   --accent: #b85c38;
   --accent-ink: #9a4527;
   --accent-dim: rgba(184, 92, 56, 0.12);
@@ -84,9 +87,9 @@
   --glass-sheen: 0.5;
   --glass-fill: rgba(255, 255, 255, 0.55);
 
-  --grid-line: rgba(18, 20, 26, 0.035);
-  --veil-top: rgba(243, 244, 246, 0.2);
-  --veil-bottom: rgba(243, 244, 246, 0.94);
+  --grid-line: rgba(41, 36, 28, 0.035);
+  --veil-top: rgba(247, 245, 240, 0.2);
+  --veil-bottom: rgba(247, 245, 240, 0.94);
   --img-filter: saturate(1.03) contrast(1.02);
   --grain-opacity: 0.025;
 }
@@ -94,15 +97,15 @@
 /* Dark (clean iOS near-black — vibrant terracotta over true dark) */
 .dark {
   color-scheme: dark;
-  --canvas: #0a0b0f;
-  --surface: #14151b;
-  --elevated: #1c1e26;
+  --canvas: #0e0d0b;
+  --surface: #171613;
+  --elevated: #1f1d1a;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
-  --ink: #eceef3;
-  --dim: #a0a6b3;
+  --ink: #eeece7;
+  --dim: #aaa498;
   /* lightened so faint mono labels clear WCAG AA on the dark surfaces */
-  --faint: #868c99;
+  --faint: #959084;
   --accent: #e08658;
   --accent-ink: #e89069;
   --accent-dim: rgba(224, 134, 88, 0.16);
@@ -120,8 +123,8 @@
   --glass-fill: rgba(48, 53, 68, 0.5);
 
   --grid-line: rgba(255, 255, 255, 0.025);
-  --veil-top: rgba(10, 11, 15, 0.35);
-  --veil-bottom: rgba(20, 21, 27, 0.96);
+  --veil-top: rgba(14, 13, 11, 0.35);
+  --veil-bottom: rgba(23, 22, 19, 0.96);
   --img-filter: saturate(1.02) contrast(1.04) brightness(0.94);
   --grain-opacity: 0.022;
 }

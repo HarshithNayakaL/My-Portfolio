@@ -71,6 +71,10 @@ await mkdir(join(DIST, "era/shots"), { recursive: true });
 for (const cs of Object.values(caseStudies)) {
   const file = cs.shot && (cs.shot.small ?? cs.shot.src);
   if (file) await copyFile(join(DIST, file), join(DIST, "era", file));
+  // The homepage's slideshow of the lead project, same reasoning.
+  for (const g of cs.gallery ?? []) {
+    for (const f of [g.src, g.small]) await copyFile(join(DIST, f), join(DIST, "era", f));
+  }
 }
 
 // --------------------------------------------- keep the stylesheet in <head>
