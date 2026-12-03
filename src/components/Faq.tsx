@@ -51,11 +51,11 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long have you been doing this?",
-    a: "I've been building since 2022: a few years of shipping, breaking and fixing real systems. I've also co-authored a peer-reviewed paper on running DeepSeek R1 locally for note-taking (IJRTMR, 2025), and most of my projects are public, so you can judge the work directly.",
+    a: "Since 2022. Today I lead AI engineering at DemandNXT across six B2B brands, and my public work runs from OpenReachOut, an agentic outreach product built on one Rust core, to Octo, a live multi-agent research workspace. Most of it is open source, so you can judge the work rather than the years.",
   },
   {
     q: "What's your tech stack, and can you work with the tools we already use?",
-    a: "Probably, yes. Which model or cloud you use is a wiring choice, not a rebuild. My shipped work runs on OpenAI, Gemini, Groq, Llama, DeepSeek and fully local models through Ollama, with Python and FastAPI, TypeScript, React and Node, n8n and Postgres around them. Day to day I build with Claude Code and OpenAI Codex, and I also work in Rust, Bun and Astro. In Cannon, swapping the AI provider touches one interface, not the whole app.",
+    a: "Probably, yes. Which model or cloud you use is a wiring choice, not a rebuild. My shipped work runs on OpenAI, Gemini, Claude and Groq-hosted open models such as Llama, Qwen and gpt-oss, with Python and FastAPI, TypeScript, React and Node, n8n, Postgres and Cloudflare Workers around them. Day to day I build with Claude Code and OpenAI Codex, and I also work in Rust, Bun and Astro. In Cannon, swapping the AI provider touches one interface, not the whole app.",
   },
   {
     q: "Do you build the whole app, or just the AI part?",
@@ -86,8 +86,12 @@ export const faqs: { q: string; a: string }[] = [
     a: "Only if it can't approve itself. My Personal MCP OS lets an AI client use the filesystem, shell, browser and an Android phone, but anything risky stops and waits for a human, and that approval works once, for that exact action, and expires in five minutes. Every browser click counts as risky, and nothing is reachable from outside the machine.",
   },
   {
-    q: "Can I run an AI model locally without sending my data to the cloud?",
-    a: "Yes. My AI Notes app runs DeepSeek R1 on your own machine through Ollama, with no cloud fallback: if the local model isn't running, the app tells you instead of quietly sending your notes somewhere else. The approach is written up in my peer-reviewed paper (IJRTMR, 2025), which reported 87 percent satisfaction on summaries at 1.9 to 3.8 second response times.",
+    q: "Can an AI agent do sales prospecting without running up costs or spamming people?",
+    a: "Yes, if every paid step needs a yes and nothing sends on its own. In my OpenReachOut, agents find people with Treg, Gemini scores their fit and a research agent gathers company context, but each paid step is a separate job under a spending ceiling the server enforces, a retried request reuses its idempotency key so nothing is charged twice, and drafts open in your own email app. There is no mailbox connection at all.",
+  },
+  {
+    q: "Do you use LLM-as-a-judge to evaluate AI output?",
+    a: "Where a judgement needs a model, yes, but never a model grading itself. In Maestro the verifier always comes from a different model family than the worker, because LLM judges rate their own kind higher. Where a rule can decide, I use the rule: BrandForge's image judge scores each shot, but a failed product invariant forces a repair however good the score, and Octo checks a citation by opening the cited page rather than asking a model if it looks right.",
   },
   {
     q: "How do you stop multiple AI agents from mixing up each other's data?",

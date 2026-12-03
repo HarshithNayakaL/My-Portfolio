@@ -62,6 +62,10 @@ export type CaseStudy = {
    *  capture; the page frames a preview of it, but the served file is whole
    *  so image search and AI surfaces get the entire thing. */
   shot?: { src: string; width: number; height: number; alt: string; /** 640px-wide copy for srcset */ small?: string };
+  /** More screens of the product, shown as a stacked deck of cards. All are
+   *  1600x1000 captures of the deployed app, so the deck never changes height
+   *  between slides. The first one is normally the same image as `shot`. */
+  gallery?: { src: string; small: string; caption: string; alt: string }[];
   links: { label: string; href: string }[];
   /** The published research or documentation a claim on the page rests on,
    *  listed under "Sources" and as the Article's schema.org citation. Only
@@ -696,109 +700,185 @@ const novaAi: CaseStudy = {
   ],
 };
 
-const aiNotes: CaseStudy = {
-  slug: "ai-notes",
-  published: "2026-06-06T06:00:39Z",
-  title: "AI Notes",
-  kicker: "Local inference, no server",
-  searchKicker: "Local-LLM notes app",
+const openreachout: CaseStudy = {
+  slug: "openreachout",
+  published: "2026-12-03T04:00:00Z",
+  title: "OpenReachOut",
+  kicker: "Agentic B2B outreach",
+  searchKicker: "Agentic lead research and email drafting",
   outcome:
-    "A note-taking app whose AI features run entirely on your own machine, so your notes never leave it.",
+    "Describe who you want to reach, review real leads with their evidence, and draft personal introductions with the model you choose. Four agents do the work; every paid step waits for a confirmation and a spending ceiling, and nothing is sent for you.",
+  inProgress:
+    "First iteration. Every provider integration (Treg, Gemini Decision 1, the Antigravity research agent, and OpenAI, Gemini, Claude or a compatible model for drafts) is tested against local HTTP fixtures, but no paid provider call has been made yet, so live data quality and provider authentication are not verified. The product is still being built out.",
   meta: [
-    { label: "Type", value: "Local-LLM web app" },
-    { label: "Model", value: "DeepSeek R1 via Ollama" },
+    { label: "Type", value: "Lead research to personal email drafts" },
+    { label: "Runs on", value: "Cloudflare Workers free plan, or locally as one Rust process" },
+    { label: "Providers", value: "Treg, Gemini Decision 1, Antigravity agent, your choice of drafting model" },
     { label: "Role", value: "Solo build" },
+    { label: "Status", value: "Live on Cloudflare, first iteration" },
   ],
   problem: [
-    "Almost every AI note app sends your writing to a third-party API. For private notes, that's the opposite of what you want, and it means the app is useless offline.",
-    "I wanted to show the alternative most people skip: useful AI features that don't require a cloud call, a subscription, or trusting someone else with your data.",
+    "Outbound research is two bad options. Do it by hand in a spreadsheet and a chatbot, and every lead costs twenty minutes of copying. Hand it to a sales-engagement suite, and it connects to your mailbox, sends on a schedule, and spends on lookups you never looked at.",
+    "An agentic version has its own failure modes. People search and email finding are billed per call, so a retried request can charge twice. A model that scores fit sounds confident whether or not it is. And an agent that researches a company returns suggestions, not facts, which must never reach an email unread.",
   ],
   build: [
-    "AI Notes runs DeepSeek R1 locally through Ollama, called straight from the browser. Summarize, improve writing, expand an idea, generate questions, extract keywords, all of it happens on the user's own machine.",
-    "Built with plain HTML, CSS, and JavaScript, no frameworks, with notes stored locally in the browser. Once the model is pulled, the whole thing works offline. The point was to keep it dependency-light and prove local inference is a real option, not a compromise.",
+    "OpenReachOut takes a plain-language brief, such as founders of B2B SaaS startups in India with 10 to 50 people, and runs it through four steps. Find searches Treg's people data with strict filters under a ceiling you confirm. Score optionally sends each candidate to Gemini Decision 1, which answers three typed questions: match probability, fit from 0 to 3, and confidence. Enrich looks up business emails only for the shortlist you pick. Draft writes a personal introduction with OpenAI, Gemini, Claude or any OpenAI-compatible model, and you edit it, then copy it, export CSV, or open it in Gmail, Outlook or your mail app.",
+    "Before drafting, an Antigravity agent can research up to five companies in the background, restricted to Google Search and URL Context, with no access to the app's keys, files or mailbox. Its notes and sources come back for review: you edit them and approve them, and unapproved notes never enter a drafting request.",
+    "One Rust crate holds the business rules: the brief interpreter, validation, Treg request bodies, the qualification policy and scoring, AI request bodies and response parsing, compose links, CSV safety and the agent safety checks. It compiles natively for a local Axum app on SQLite and to WebAssembly for a TypeScript Cloudflare Worker on D1, so both backends share the same behaviour, checks and API responses. The React frontend (Vite, Tailwind v4, shadcn components on Base UI) is the same for both.",
+    "A spam checker reviews any email before it goes out. Gemini returns a 0 to 100 spam-risk score, ranked issues and up to eight find-and-replace edits, and three agents (deliverability, tone and clarity) apply them on the page.",
   ],
+  pipelineIntro:
+    "Each paid step is its own confirmed job, and the gates between them are code, not the model's say-so.",
   pipeline: [
     {
-      title: "Write",
+      title: "Brief",
       nodes: [
-        { id: "note", label: "Note in browser", detail: "Stored locally", kind: "input" },
+        { id: "brief", label: "Plain-language brief", detail: "Who, where, how many", kind: "input" },
+        { id: "criteria", label: "Editable criteria", detail: "Rust interpreter, free", kind: "logic" },
       ],
     },
     {
-      title: "Local model",
+      title: "Find",
       nodes: [
-        { id: "ollama", label: "Ollama runtime", detail: "On the user's machine", kind: "model" },
-        { id: "ds", label: "DeepSeek R1", detail: "No external call", kind: "model" },
+        { id: "ceiling", label: "Spending ceiling", detail: "Confirmed before any call", kind: "gate" },
+        { id: "treg", label: "Treg people search", detail: "Strict filters, idempotency key", kind: "input" },
       ],
     },
     {
-      title: "Assist",
+      title: "Score",
       nodes: [
-        { id: "ops", label: "Summarize / expand / extract", detail: "AI actions", kind: "logic" },
+        { id: "decision", label: "Gemini Decision 1", detail: "Probability, fit, confidence", kind: "model" },
+        { id: "policy", label: "Threshold policy", detail: "Code decides who qualifies", kind: "gate" },
       ],
     },
     {
-      title: "Stay private",
+      title: "Enrich",
       nodes: [
-        { id: "local", label: "Nothing leaves the device", detail: "Offline-capable", kind: "output" },
+        { id: "emails", label: "Email lookup", detail: "Shortlist only, cached", kind: "input" },
+        { id: "agent", label: "Research agent", detail: "Antigravity, in the background", kind: "model" },
+        { id: "review", label: "Context review", detail: "Approved notes only", kind: "gate" },
+      ],
+    },
+    {
+      title: "Draft",
+      nodes: [
+        { id: "draft", label: "Drafting model", detail: "OpenAI, Gemini, Claude or compatible", kind: "model" },
+        { id: "handoff", label: "Your email app", detail: "Compose link or CSV, never sent", kind: "output" },
       ],
     },
   ],
   howItWorks: [
     {
-      title: "Inference stays on the machine",
-      body: "The model runs through Ollama locally. There's no API endpoint receiving your notes, because there's no external call at all. Privacy isn't a policy promise here, it's the architecture.",
+      title: "The model scores; code decides who qualifies",
+      body: "Gemini Decision 1 answers three typed questions per candidate and writes no prose. The app, not the model, applies the thresholds: by default a match probability of at least 0.80, fit of at least 2.0 out of 3 and confidence of at least 0.70. A missing, malformed, out-of-range or low-confidence answer cannot approve paid enrichment, and editing a lead's identity or match evidence throws its saved qualification away. A fit score never upgrades an email's verification status.",
     },
     {
-      title: "Works offline once set up",
-      body: "Pull the model once and the app keeps working with no internet. The AI features don't depend on a server being up or a bill being paid.",
+      title: "A resumed job never charges twice",
+      body: "Every Treg call carries a ceiling header, X-Treg-Route-Max-Cost, and a stable Idempotency-Key. If work is cut off, the next status check marks the operation interrupted; Resume reuses the same keys, so nothing is bought twice. A pending or uncertain operation keeps its budget reserved and waits for review, and an uncertain model call is not retried automatically, because duplicate-billing protection is not assumed for those APIs.",
     },
     {
-      title: "Deliberately dependency-light",
-      body: "Plain HTML, CSS, and JavaScript, no framework, browser storage for the notes. Small enough to understand fully, which was the point.",
+      title: "Paid work runs in slices that fit the free plan",
+      body: "A Cloudflare Worker on the free plan gets 10 ms of CPU per request and 50 subrequests, D1 queries included. A JobRunner Durable Object runs paid work in bounded slices: each alarm handles at most 5 drafts, 3 email lookups or 12 agent polls, then schedules the next. Lead snapshots load in one query and research results save as one D1 batch.",
+    },
+    {
+      title: "Agent research is a suggestion until a person approves it",
+      body: "The Antigravity agent runs remotely in the background with only Google Search and URL Context: no Treg keys, no app files, no mailbox and no tool that can authorise spending. Its notes and source URLs come back unreviewed, the person edits and approves them, and unapproved notes are excluded from every drafting request. A test checks exactly that exclusion.",
+    },
+    {
+      title: "The spam checker can't rewrite what you didn't write",
+      body: "Gemini returns structured JSON with up to eight find-and-replace edits. The server keeps only edits that match the original text word for word and do not overlap, so the agents on the page can change a phrase you wrote but cannot slip in a sentence you didn't. A fallback model is used only when the primary returns 404, 429 or 503, and emails are not stored.",
+    },
+    {
+      title: "Nothing sends, and demo data can't pass for live",
+      body: "There is no mailbox connection and no sending engine: a draft opens as a Gmail, Outlook or mailto compose link, or exports as CSV with spreadsheet formulas escaped. The labelled demo returns at most six fictional people at reserved .example domains and makes no provider calls; demo and live are never silently swapped, and a list keeps its original mode for good.",
     },
   ],
   results: [
     {
-      label: "Published research",
-      body: "The approach behind this project was written up and published: \"AI-Powered Note-Taking System: A Local Machine Learning Approach DeepSeek R1 Integration\", International Journal of Research Trends and Multidisciplinary Research (IJRTMR), Nov-Dec 2025, pp. 178-189 (DOI 10.59256/ijrtmr.20250506023). The paper reports 87% user satisfaction on content summarization with response times of 1.9-3.8 seconds.",
+      label: "Live",
+      body: "Deployed on Cloudflare's free plan at openreachout.harshith29124.workers.dev, with a landing page, the research dashboard and the spam checker. Saved work is behind an owner password, stored as a hash, with HttpOnly, SameSite=Strict sessions.",
     },
     {
-      label: "What it demonstrates",
-      body: "That local and self-hosted inference is a practical choice, and the awareness of when keeping data on-device matters more than convenience.",
+      label: "Tested",
+      body: "At the 1 December 2026 acceptance, 20 Rust integration tests passed against local HTTP fixtures, covering qualification and explicit enrichment, low-fit blocking, cache reuse and expiry, agent background polling, unapproved-context exclusion, cancellation without a provider request and an uncertain submission without a duplicate POST. Formatting and Clippy with warnings as errors passed, and the labelled demo flow was verified in a browser, including a 390 x 844 phone viewport.",
     },
     {
-      label: "Scope",
-      body: "A focused solo build proving the local-LLM pattern, not a feature-complete notes product.",
+      label: "Honest scope",
+      body: "No paid cloud call has been made: Treg, Gemini Decision 1, the Antigravity agent and every drafting provider are verified against fixtures only. Signed-in Gmail and Outlook compose windows were not verified. It is a single-owner app, not a multi-tenant service.",
     },
   ],
   tech: [
-    "DeepSeek R1",
-    "Ollama (local)",
-    "Vanilla JavaScript",
-    "Browser storage",
+    "Rust",
+    "WebAssembly",
+    "Axum",
+    "TypeScript",
+    "Cloudflare Workers",
+    "Cloudflare D1",
+    "Durable Objects",
+    "SQLite",
+    "React",
+    "Vite",
+    "Tailwind CSS v4",
+    "Treg API",
+    "Gemini Decisions API",
+    "Antigravity Agent (Gemini Interactions)",
+    "OpenAI Responses API",
+    "Claude",
   ],
-  shot: {
-    src: "/shots/ai-notes.ce897f1d.webp",
-    small: "/shots/ai-notes-640.adec3ca7.webp",
-    width: 1440,
-    height: 900,
-    alt: "AI Notes home screen: 'My Notes' with Create New Note and Ask AI Last Note tiles, a Local AI panel reading 'DeepSeek R1 via Ollama' with an Offline status, and a Recent Notes list of four notes, each tagged with its date and word count.",
-  },
   questions: [
     {
-      q: "How do you run DeepSeek R1 locally for AI note-taking?",
-      a: "Through Ollama, called straight from the browser. AI Notes, built by Harshith Nayaka L, runs DeepSeek R1 locally to summarise, improve writing, expand ideas, generate questions and extract keywords, with notes kept in browser storage and no external API call at all, so it works offline once the model is pulled. The approach is published in IJRTMR (Nov–Dec 2025, DOI 10.59256/ijrtmr.20250506023), which reports 87% user satisfaction on summarisation with response times of 1.9 to 3.8 seconds.",
+      q: "How do you stop an AI outreach agent from spending money you didn't approve?",
+      a: "Make every paid step its own confirmed job with a ceiling the server enforces. OpenReachOut, built by Harshith Nayaka L, confirms a per-search maximum before any call, sends Treg a cost-ceiling header and a stable idempotency key on every request, and runs paid work in a Durable Object that resumes with the same keys, so nothing is charged twice. An uncertain model call is never retried automatically.",
+    },
+    {
+      q: "Should an LLM decide which sales leads qualify?",
+      a: "Let the model score and let code decide. In OpenReachOut, built by Harshith Nayaka L, Gemini Decision 1 returns a match probability, a fit score and a confidence for each lead, and the app applies the thresholds; a missing, malformed or low-confidence answer cannot approve paid email enrichment, and a fit score never counts as verifying an email address.",
     },
   ],
   metaDescription:
-    "Notes app running DeepSeek R1 locally through Ollama: summarisation and keyword extraction with inference that never leaves your own machine.",
-  links: [
-    { label: "View on GitHub", href: "https://github.com/HarshithNayakaL/AI-Notes-App" },
+    "Agentic lead research and personal email drafts: one Rust core on Cloudflare Workers and locally, Gemini scoring, an approval gate on every paid step.",
+  shot: {
+    src: "/shots/openreachout-hero.e94ea19c.webp",
+    small: "/shots/openreachout-hero-640.d348aa7a.webp",
+    width: 1600,
+    height: 1000,
+    alt: "OpenReachOut landing page: the headline 'Find the right people. Write the email they'll read.' over a blue dithered sky, with a brief box reading 'Who do you want to reach?' and chips for SaaS founders, Agency owners and Sales leaders.",
+  },
+  gallery: [
     {
-      label: "Read the paper (DOI)",
-      href: "https://www.doi.org/10.59256/ijrtmr.20250506023",
+      src: "/shots/openreachout-hero.e94ea19c.webp",
+      small: "/shots/openreachout-hero-640.d348aa7a.webp",
+      caption: "The landing page: describe an audience, review real leads with their evidence.",
+      alt: "OpenReachOut landing page with the headline 'Find the right people. Write the email they'll read.' and a brief box.",
     },
+    {
+      src: "/shots/openreachout-dashboard.656e1266.webp",
+      small: "/shots/openreachout-dashboard-640.e97e2ac0.webp",
+      caption: "The research workspace, with the five-step pipeline and its connections.",
+      alt: "OpenReachOut research dashboard: a greeting, the brief box with lead counts, a spam checker card, overview and workload tiles, and a Research pipeline panel listing Find, Score, Enrich, Context and Draft.",
+    },
+    {
+      src: "/shots/openreachout-workflow.aa8bc07a.webp",
+      small: "/shots/openreachout-workflow-640.95eb8cb4.webp",
+      caption: "Example data: a draft, the leads it found, and the spending ceiling beside them.",
+      alt: "Labelled example data: a draft card for Aarav Mehta, a list of 24 B2B SaaS founders in India with email status, and a spending ceiling card showing $0.42 of $1.00, above logos for Treg, Gemini, OpenAI, Claude, Gmail, Outlook and CSV.",
+    },
+    {
+      src: "/shots/openreachout-how.8e4efb8c.webp",
+      small: "/shots/openreachout-how-640.7fa87a05.webp",
+      caption: "Four agents, one job each, and every paid step waits for a yes.",
+      alt: "How it works: four cards headed Find, Score, Enrich and Draft under the heading 'Every paid step waits for your yes'.",
+    },
+    {
+      src: "/shots/openreachout-spam.486487bb.webp",
+      small: "/shots/openreachout-spam-640.eb39347b.webp",
+      caption: "The spam checker: edits that match your words exactly, spam risk 82 down to 12.",
+      alt: "Spam checker: a reviewed email with spammy phrases struck through and replacements underlined, and a spam risk score going from 82 to 12.",
+    },
+  ],
+  links: [
+    { label: "Open the live app", href: "https://openreachout.harshith29124.workers.dev/" },
+    { label: "View on GitHub", href: "https://github.com/HarshithNayakaL/openreachout" },
   ],
 };
 
@@ -1896,6 +1976,7 @@ const slackWeeklyReport: CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  openreachout,
   spectra,
   "personal-os-mcp": personalOsMcp,
   craftconnect,
@@ -1906,7 +1987,6 @@ export const caseStudies: Record<string, CaseStudy> = {
   cannon,
   replydesk,
   "nova-ai": novaAi,
-  "ai-notes": aiNotes,
   octo,
   "airtable-ai-company-briefs": airtableCompanyBriefs,
   "youtube-scraper-google-sheets": youtubeScraperSheets,

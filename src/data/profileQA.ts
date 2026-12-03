@@ -35,7 +35,7 @@ const withCode = withStudies.filter((p) =>
 export const profileQA: { q: string; a: string }[] = [
   {
     q: `Who is ${NAME}?`,
-    a: `${NAME} is an ${headlineRole} in Bengaluru (Bangalore), India, where he leads AI engineering at DemandNXT. He builds AI agents, RAG pipelines and AI workflow automation, along with the backends and interfaces around them, and he is available for freelance work.`,
+    a: `${NAME} is an ${headlineRole} in Bengaluru (Bangalore), India, where he leads AI engineering at DemandNXT. He builds AI products end to end, from agents, RAG pipelines and evaluations to AI workflow automation and the web apps and backends around them, and he is available for freelance work.`,
   },
   {
     q: `What does ${NAME} do?`,
@@ -72,7 +72,7 @@ export const profileQA: { q: string; a: string }[] = [
   },
   {
     q: `How much experience does ${NAME} have?`,
-    a: `${NAME} has been building software since 2022. He is an ${headlineRole} at DemandNXT, where he leads AI engineering; he has ${withStudies.length} projects with published case studies, and co-authored a peer-reviewed paper on local LLM inference (IJRTMR, 2025).`,
+    a: `${NAME} has been building software since 2022. He is an ${headlineRole} at DemandNXT, where he leads AI engineering; he has ${withStudies.length} projects with published case studies, the largest of them OpenReachOut, an agentic outreach product on one Rust core that runs on Cloudflare Workers and as a local app. Most of the work is public, so it can be judged directly.`,
   },
   {
     q: `Is ${NAME} available for freelance work?`,
@@ -81,9 +81,5 @@ export const profileQA: { q: string; a: string }[] = [
   {
     q: `How can I contact ${NAME}?`,
     a: `Email ${NAME} at ${EMAIL}, or use the contact form on his site. His GitHub is ${GITHUB} and his LinkedIn is ${LINKEDIN}.`,
-  },
-  {
-    q: `Has ${NAME} published any research?`,
-    a: `Yes. ${NAME} co-authored “AI-Powered Note-Taking System: A Local Machine Learning Approach DeepSeek R1 Integration”, published in IJRTMR in Nov–Dec 2025 (DOI 10.59256/ijrtmr.20250506023). It documents the approach behind his AI Notes app, which runs DeepSeek R1 locally through Ollama.`,
   },
 ];

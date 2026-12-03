@@ -43,8 +43,10 @@ const {
   agentSkills,
   profileDocs,
   contentDate,
-  paper,
   facts,
+  approach,
+  approachLead,
+  capabilities,
   availability,
   experience,
   headlineRole,
@@ -207,7 +209,7 @@ function setMeta(html, selector, value) {
 }
 
 /** Route-specific structured data. The homepage keeps the full @graph
- *  (Person/WebSite/ProfilePage/ItemList/ScholarlyArticle); inner pages get a
+ *  (Person/WebSite/ProfilePage/ItemList); inner pages get a
  *  leaner graph describing that page plus a breadcrumb trail. */
 function jsonLdFor(path, seo) {
   const personId = `${ORIGIN}/#person`;
@@ -645,6 +647,18 @@ function markdownFor(path, seo) {
     `- **Availability:** ${availability}`,
     `- **Contact:** ${EMAIL}`,
     "",
+    // The method, step by step, each step naming the case studies it comes
+    // from: the same section the homepage shows as "How I build".
+    "## How I build",
+    "",
+    approachLead,
+    "",
+    ...approach.flatMap((st, i) => [`${i + 1}. **${st.title}.** ${st.body} (From: ${st.from.map((sl) => `[${caseStudies[sl].title}](${abs(mdPathFor(`/work/${sl}`))})`).join(", ")}.)`]),
+    "",
+    "## What I build",
+    "",
+    ...capabilities.map((c) => `- **${c.title}:** ${c.body}`),
+    "",
     "## Selected work",
     "",
     ...projects.map((p) => {
@@ -665,12 +679,6 @@ function markdownFor(path, seo) {
     "## Questions worth asking",
     "",
     ...faqs.flatMap((f) => [`**${f.q}**`, "", f.a, ""]),
-    "## Published research",
-    "",
-    // The About section's paper, with the DOI written out: an agent asked to
-    // verify the site found the claim here with nothing to check it against.
-    `Co-author of [“${paper.title}”](${paper.url}), published in the ${paper.journal}, ${paper.issue}. DOI: ${paper.doi}. The DOI resolves to the journal's page, which lists every author.`,
-    "",
     "## Agent skills",
     "",
     "Packaged capability rather than deployed product: instructions plus executable drivers, loaded by a coding agent when a task matches.",

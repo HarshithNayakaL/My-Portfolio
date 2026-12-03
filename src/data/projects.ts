@@ -24,9 +24,23 @@ export const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as
 
 /** Ordered by how distinctive the work is, not by date: the grid, the case
  *  study nav, the API and the A2A agent all list projects in this order.
- *  Octo leads (multi-agent research on the OpenAI Agents API, live); the
- *  compact automations and the front-end prototype sit lower. */
+ *  OpenReachOut leads (the largest build, still growing), then Octo and
+ *  Maestro; the compact automations and the front-end prototype sit lower. */
 export const projects: Project[] = [
+  {
+    slug: "openreachout",
+    title: "OpenReachOut",
+    kicker: "Agentic B2B outreach, one Rust core",
+    outcome:
+      "Describe who you want to reach: Treg finds the people, Gemini scores the fit, a research agent gathers company context and your chosen model drafts the email. Every paid step waits for your confirmation and a spending ceiling, and nothing is ever sent for you.",
+    tags: ["Rust + WebAssembly", "Cloudflare Workers", "Gemini Decisions", "Agent workflow"],
+    links: [
+      { label: "Live app", href: "https://openreachout.harshith29124.workers.dev/" },
+      { label: "GitHub", href: "https://github.com/HarshithNayakaL/openreachout" },
+    ],
+    hasCaseStudy: true,
+    status: "in-progress",
+  },
   {
     slug: "octo",
     title: "Octo",
@@ -37,6 +51,19 @@ export const projects: Project[] = [
     links: [
       { label: "Live site", href: "https://octo-agents.vercel.app/" },
       { label: "GitHub", href: "https://github.com/HarshithNayakaL/octo" },
+    ],
+    hasCaseStudy: true,
+  },
+  {
+    slug: "maestro",
+    title: "Maestro",
+    kicker: "Multi-model LLM orchestration",
+    outcome:
+      "A glass-box engine that routes one task across free LLMs — conductor, thinker, worker, verifier — and returns a single verified answer with a full decision-log of every step.",
+    tags: ["LLM orchestration", "Verifier gates", "FastAPI", "Decision-log"],
+    links: [
+      { label: "Live site", href: "https://maestro-psi-neon.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/HarshithNayakaL/Maestro" },
     ],
     hasCaseStudy: true,
   },
@@ -66,6 +93,22 @@ export const projects: Project[] = [
     hasCaseStudy: true,
   },
   {
+    slug: "cannon",
+    title: "Cannon",
+    kicker: "Multi-agent, not multi-task",
+    outcome:
+      "A daily-driver multi-agent assistant where each domain gets its own specialist — own persona, own tools, own retrieval scope, isolation enforced at the query, not by convention.",
+    tags: ["Multi-agent", "RAG", "Provider fallback", "Next.js 16"],
+    links: [
+      { label: "Live site", href: "https://cannon-multi-agents.vercel.app" },
+      {
+        label: "GitHub",
+        href: "https://github.com/HarshithNayakaL/cannon-multi-agents",
+      },
+    ],
+    hasCaseStudy: true,
+  },
+  {
     slug: "brandforge",
     title: "BrandForge",
     kicker: "Self-verifying campaign engine",
@@ -78,16 +121,13 @@ export const projects: Project[] = [
     hasCaseStudy: true,
   },
   {
-    slug: "maestro",
-    title: "Maestro",
-    kicker: "Multi-model LLM orchestration",
+    slug: "craftconnect",
+    title: "CraftConnect",
+    kicker: "Gen AI Exchange Hackathon 2025",
     outcome:
-      "A glass-box engine that routes one task across free LLMs — conductor, thinker, worker, verifier — and returns a single verified answer with a full decision-log of every step.",
-    tags: ["LLM orchestration", "Verifier gates", "FastAPI", "Decision-log"],
-    links: [
-      { label: "Live site", href: "https://maestro-psi-neon.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/HarshithNayakaL/Maestro" },
-    ],
+      "A multi-modal assistant that lets artisans run an online storefront by talking and showing, not typing.",
+    tags: ["Voice + Vision", "Gemini", "Google Cloud", "Product lead"],
+    links: [{ label: "GitHub", href: "https://github.com/HarshithNayakaL/craftconnect" }],
     hasCaseStudy: true,
   },
   {
@@ -111,16 +151,6 @@ export const projects: Project[] = [
     hasCaseStudy: true,
   },
   {
-    slug: "craftconnect",
-    title: "CraftConnect",
-    kicker: "Gen AI Exchange Hackathon 2025",
-    outcome:
-      "A multi-modal assistant that lets artisans run an online storefront by talking and showing, not typing.",
-    tags: ["Voice + Vision", "Gemini", "Google Cloud", "Product lead"],
-    links: [{ label: "GitHub", href: "https://github.com/HarshithNayakaL/craftconnect" }],
-    hasCaseStudy: true,
-  },
-  {
     slug: "nova-ai",
     title: "Nova",
     kicker: "Cost-tiered model routing",
@@ -130,22 +160,6 @@ export const projects: Project[] = [
     links: [
       { label: "Live app", href: "https://custom-gpt-silk.vercel.app/" },
       { label: "GitHub", href: "https://github.com/HarshithNayakaL/nova" },
-    ],
-    hasCaseStudy: true,
-  },
-  {
-    slug: "cannon",
-    title: "Cannon",
-    kicker: "Multi-agent, not multi-task",
-    outcome:
-      "A daily-driver multi-agent assistant where each domain gets its own specialist — own persona, own tools, own retrieval scope, isolation enforced at the query, not by convention.",
-    tags: ["Multi-agent", "RAG", "Provider fallback", "Next.js 16"],
-    links: [
-      { label: "Live site", href: "https://cannon-multi-agents.vercel.app" },
-      {
-        label: "GitHub",
-        href: "https://github.com/HarshithNayakaL/cannon-multi-agents",
-      },
     ],
     hasCaseStudy: true,
   },
@@ -198,16 +212,6 @@ export const projects: Project[] = [
         href: "https://github.com/HarshithNayakaL/Whatsapp-Agent-Dashboard",
       },
     ],
-    hasCaseStudy: true,
-  },
-  {
-    slug: "ai-notes",
-    title: "AI Notes",
-    kicker: "Local inference, no server",
-    outcome:
-      "A notes app running a local LLM through Ollama, so inference never leaves the machine.",
-    tags: ["DeepSeek R1", "Ollama", "Local/self-hosted"],
-    links: [{ label: "GitHub", href: "https://github.com/HarshithNayakaL/AI-Notes-App" }],
     hasCaseStudy: true,
   },
 ];

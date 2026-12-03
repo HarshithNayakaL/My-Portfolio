@@ -1,3 +1,4 @@
+import { approach, approachLead } from "../data/approach";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "../data/projects";
@@ -57,17 +58,17 @@ export const profileDocs: Record<string, Doc> = {
     // them. This page claims it; the homepage keeps the role-and-city query, so
     // the two still answer different questions and do not compete again.
     h1: `About ${NAME}`,
-    h1Split: [`About ${NAME}`, "Portfolio, background, stack, published research and the questions people ask"],
+    h1Split: [`About ${NAME}`, "Portfolio, background, how he builds, and the questions people ask"],
     searchTitle: `${NAME} — AI Engineer Portfolio and Background`,
-    description: `The portfolio and background of ${NAME}: his role at DemandNXT, what he has built since 2022, his stack, and his co-authored IJRTMR paper.`,
+    description: `The portfolio and background of ${NAME}: his role at DemandNXT, what he has built since 2022, how he builds AI products, and his stack.`,
     intro: identitySentence,
     sections: [
       {
         h: "At a glance",
         p: [
           `${headlineRole} at ${facts.find((f) => f.k === "Company")?.v} · Bengaluru (Bangalore), India · ${availability}.`,
-          "Specialties: AI agents and multi-agent systems, RAG pipelines, AI workflow automation with n8n, and LLM apps built end to end.",
-          "Shipped: Octo, a live multi-agent research workspace on the OpenAI Agents API; SPECTRA, a live AI search visibility audit; Personal MCP OS, an 85-tool local MCP server where risky actions wait for one-time human approval; Maestro, a live open-source multi-model LLM orchestration engine; and a roughly 90-node n8n content pipeline with QA gates.",
+          "Specialties: AI products from zero to one, AI agents and multi-agent systems, evaluation with deterministic checks and cross-family LLM judges, RAG pipelines, AI workflow automation with n8n, and the web apps, backends and website migrations around them.",
+          "Shipped: OpenReachOut, an agentic lead-research and email-drafting product on one Rust core, live on Cloudflare Workers in its first iteration; Octo, a live multi-agent research workspace on the OpenAI Agents API; SPECTRA, a live AI search visibility audit; Personal MCP OS, an 85-tool local MCP server where risky actions wait for one-time human approval; Maestro, a live open-source multi-model LLM orchestration engine; and a roughly 90-node n8n content pipeline with QA gates.",
           stackSentence,
         ],
       },
@@ -105,8 +106,8 @@ export const profileDocs: Record<string, Doc> = {
         // start date is the fact, and it stays.
         h: "Everything here is checkable",
         p: [
-          "Building with code since 2022: a few years of shipping things, breaking them and learning what reliable looks like up close.",
-          "Everything stated here is checkable. Most projects are public repositories (the two internal ones, the Multi-Brand Audit Platform and the Creative-Ops Pipeline, say so on their pages), the research is a published paper with a DOI, and where a number appears it traces to something that can be read rather than taken on trust.",
+          "Building with code since 2022, and leading AI engineering at DemandNXT today. The public work runs from OpenReachOut, an agentic product on one Rust core, to Octo, a live multi-agent research workspace with 140 backend tests.",
+          "Everything stated here is checkable. Most projects are public repositories (the two internal ones, the Multi-Brand Audit Platform and the Creative-Ops Pipeline, say so on their pages), the live ones can be opened, and where a number appears it traces to something that can be read rather than taken on trust.",
         ],
       },
       {
@@ -114,10 +115,8 @@ export const profileDocs: Record<string, Doc> = {
         p: experience.map((e) => `${e.title}, ${e.org} (${e.when.toLowerCase()}). ${e.note}`),
       },
       {
-        h: "Published research",
-        p: [
-          "Co-author of “AI-Powered Note-Taking System: A Local Machine Learning Approach DeepSeek R1 Integration”, published in the International Journal of Research Trends and Multidisciplinary Research (IJRTMR), Nov–Dec 2025. It documents the local-inference approach behind the AI Notes project: summarisation running on DeepSeek R1 through Ollama, with no cloud fallback.",
-        ],
+        h: "How he builds",
+        p: [approachLead, ...approach.map((st) => `${st.title}. ${st.body}`)],
       },
     ],
     qa: { h: `Questions people ask about ${NAME}`, items: profileQA },

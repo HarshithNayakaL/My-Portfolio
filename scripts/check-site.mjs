@@ -3,7 +3,7 @@
 // Every rule below exists because the mistake it catches shipped at least
 // once: an unreplaced "__ITEMLIST__" in the homepage graph, a breadcrumb that
 // filed /about under "Legal", the old job title surviving on some surfaces
-// after a change, the paper credited to a sole author, a retired project still
+// after a change, a retired project or paper still
 // linked, and a project credited to the employer. Each fix was local; this
 // makes the class of mistake fail the build instead of reaching production.
 // It reads only dist/, so it checks what ships, not what the source intended.
@@ -172,7 +172,7 @@ for (const [route, s] of pages) {
 
 // ---- facts that must read the same everywhere
 const STALE = [
-  [/(?<![Cc]o-)\bAuthor of\b/, "the paper is co-authored"],
+  [/\/work\/ai-notes|\bAI Notes\b|IJRTMR|10\.59256/, "AI Notes and its paper were removed (410)"],
   [/blogspace|BlogSpace/, "BlogSpace was retired (410)"],
   [/seo-command-center/, "the old audit-platform URL only redirects"],
   [/select freelance/, "availability wording changed"],

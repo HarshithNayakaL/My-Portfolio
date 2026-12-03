@@ -5,7 +5,7 @@ import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "../data/projects";
 import { agentSkills } from "../data/skills";
 import { guides } from "../data/guides";
 import { faqs } from "../components/Faq";
-import { experience, headlineRole, identitySentence, paper, pitch, stack, stackSentence } from "../components/About";
+import { experience, headlineRole, identitySentence, pitch, stack, stackSentence } from "../components/About";
 import { tiles as capabilities } from "../components/Capabilities";
 import { statement as reliability } from "../components/Approach";
 import GitHubActivity from "../components/GitHubActivity";
@@ -232,20 +232,6 @@ export default function EraHome() {
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-dim">{e.note}</p>
               </li>
             ))}
-            <li>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="font-sans text-base font-semibold text-ink">Published research</h3>
-                <span className="text-sm text-dim">{paper.issue}</span>
-              </div>
-              <p className="text-sm text-dim">IJRTMR</p>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-dim">
-                Co-author of{" "}
-                <a href={paper.url} target="_blank" rel="noreferrer noopener" className="era-inline-link">
-                  “{paper.title}”
-                </a>
-                , the local-inference approach behind the AI Notes project. DOI {paper.doi}.
-              </p>
-            </li>
           </ol>
         </Section>
 

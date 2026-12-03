@@ -67,6 +67,7 @@ const ORIGIN = "https://harshith-nayaka-l-portfolio.vercel.app";
  */
 const API_COLLECTIONS = new Set(["profile", "projects", "case-studies", "faqs", "skills"]);
 const PROJECT_SLUGS = new Set([
+  "openreachout",
   "spectra",
   "personal-os-mcp",
   "brandforge",
@@ -77,7 +78,6 @@ const PROJECT_SLUGS = new Set([
   "cannon",
   "replydesk",
   "nova-ai",
-  "ai-notes",
   "octo",
   "airtable-ai-company-briefs",
   "youtube-scraper-google-sheets",
@@ -88,9 +88,10 @@ const PROJECT_SLUGS = new Set([
 const GUIDE_PAGES: [slug: string, title: string][] = [
   ["production-ready-llm-agents", "What makes an LLM agent production-ready"],
   ["grounded-llm-answers", "How to stop ungrounded answers in LLM and RAG pipelines"],
-  ["running-llms-locally", "Running LLMs locally: when to keep AI on your own machine"],
+  ["llm-apps-without-api-keys", "Building LLM apps that run, test and demo with no API keys"],
 ];
 const CASE_STUDY_SLUGS = new Set([
+  "openreachout",
   "spectra",
   "personal-os-mcp",
   "craftconnect",
@@ -100,7 +101,6 @@ const CASE_STUDY_SLUGS = new Set([
   "replydesk",
   "cannon",
   "nova-ai",
-  "ai-notes",
   "maestro",
   "octo",
   "airtable-ai-company-briefs",
@@ -1468,8 +1468,10 @@ async function handleAsk(request: Request, url: URL): Promise<Response> {
  * Mode audit in September 2026 was still describing BlogSpace from it. 410
  * says the page is gone on purpose, which is the fastest way out of the index.
  * A renamed page (seo-command-center -> brand-audit-platform) keeps its 301.
+ * AI Notes left in December 2026, when the portfolio narrowed to its
+ * strongest work.
  */
-const RETIRED = /^\/work\/(blogspace)(\/index\.md|\.md)?$/;
+const RETIRED = /^\/work\/(blogspace|ai-notes)(\/index\.md|\.md)?$/;
 
 function gone(): Response {
   const body =

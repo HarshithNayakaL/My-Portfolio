@@ -39,6 +39,16 @@
       "permanent": true
     },
     {
+      "source": "/guides/running-llms-locally",
+      "destination": "/guides/llm-apps-without-api-keys",
+      "permanent": true
+    },
+    {
+      "source": "/guides/running-llms-locally/index.md",
+      "destination": "/guides/llm-apps-without-api-keys/index.md",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

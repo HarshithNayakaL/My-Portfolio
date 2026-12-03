@@ -228,91 +228,92 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: "running-llms-locally",
-    title: "Running LLMs locally: when to keep AI on your own machine",
-    searchTitle: "When to run an LLM locally",
-    kicker: "Local and keyless AI, from the projects",
+    slug: "llm-apps-without-api-keys",
+    title: "Building LLM apps that run, test and demo with no API keys",
+    searchTitle: "LLM apps that run with no API keys",
+    kicker: "Keyless and local AI, from the projects",
     metaDescription:
-      "When to run an LLM locally rather than through an API, what it asks of you, and how to build AI apps that still run with no API keys at all.",
+      "How to build LLM apps that boot, pass their tests and demo with no API keys, keep keys off the client, and keep actions on the user's own machine.",
     summary:
-      "Keep the model on your own machine when the data shouldn't leave it or the tool has to work offline. AI Notes runs DeepSeek R1 locally through Ollama, so notes never reach an external API and the app works offline once the model is pulled; the paper I co-authored on it reports 87% user satisfaction on summarisation with responses in 1.9 to 3.8 seconds. Below: what local inference buys you, what it asks of you, and how to build AI apps that still run with no keys at all.",
+      "Give every external dependency a working stand-in, and say when the stand-in is in use. Cannon boots, builds and passes its full test suite with no provider key and no database; OpenReachOut tests every paid provider against local HTTP fixtures and ships a labelled demo that makes no provider calls. Below: what each project does without keys, how to keep demo output from passing for real output, and where the keys and the actions should live when they are real.",
     published: "2026-10-29T08:02:52Z",
     sections: [
       {
-        h: "Where each project's model runs",
+        h: "What each project does with no API key",
         p: [
-          "These projects put the model in different places. Of the five, only AI Notes keeps it on the user's machine; the rest call hosted models, and every one can still be run or reviewed in some form with no API key.",
+          "Every one of these projects calls hosted models in production, and every one can still be run, tested or reviewed in some form with no API key.",
         ],
-        from: ["ai-notes", "cannon", "maestro", "brandforge", "spectra"],
+        from: ["cannon", "maestro", "openreachout", "brandforge", "spectra"],
         table: {
           caption: "Where each project's model runs, and what works with no API key",
           head: ["Project", "Model", "Runs on", "With no API key"],
           rows: [
-            ["AI Notes", "DeepSeek R1 through Ollama", "The user's own machine", "Works offline once the model is pulled"],
             ["Cannon", "Groq (gpt-oss-120b, Kimi K2), with Gemini 3.6 Flash as fallback", "Hosted APIs", "Boots, builds and passes its full test suite on a scripted model"],
             ["Maestro", "qwen3.6-27b does the work, gpt-oss-120b checks it", "Hosted APIs", "A mock provider runs the full flow, dashboard and tests offline"],
+            ["OpenReachOut", "Gemini Decision 1 scores; OpenAI, Gemini, Claude or a compatible model drafts", "Hosted APIs, called from a Cloudflare Worker or a local Rust server", "A labelled demo runs the whole workflow on fictional people with no provider calls"],
             ["BrandForge", "Gemini 3.8 Flash", "A hosted API; credentials stay in its API process", "Can be reviewed from local fixtures that say they are fixtures"],
             ["SPECTRA", "Gemini 3.1 Flash Lite by default", "A hosted API", "Its deterministic half still runs"],
           ],
         },
       },
       {
-        h: "What local inference buys you",
-        p: [
-          "In AI Notes there is no API endpoint receiving your notes, because there is no external call at all. Summarising, improving writing, expanding an idea, generating questions and extracting keywords all happen on the user's own machine. Privacy isn't a policy promise there; it's the architecture.",
-          "It also removes two dependencies: once the model is pulled, the AI features keep working with no internet, and they don't depend on a server being up or a bill being paid.",
-        ],
-        from: ["ai-notes"],
-      },
-      {
-        h: "What it asks of you",
-        p: [
-          "The model has to be pulled once and runs on the user's machine, so that machine sets the ceiling on what you can run. AI Notes is deliberately small, plain HTML, CSS and JavaScript with notes stored in the browser, and it's a focused build proving the local pattern rather than a feature-complete notes product. Local inference fits private, single-user tools; a service many people share is a different decision.",
-        ],
-        from: ["ai-notes"],
-      },
-      {
-        h: "Keep the actions local too",
-        p: [
-          "Local inference is half of it if the tool also acts. Personal MCP OS keeps execution on the machine: its core binds to loopback and requires a token on every endpoint, the phone reaches it through an adb reverse tunnel so there is no LAN listener and no cloud relay, and credentials are encrypted at rest with Windows DPAPI and Android Keystore. Nothing exports cookies, passwords or auth headers, so an MCP client can work the machine without any of it leaving or passing through a hosted service.",
-        ],
-        from: ["personal-os-mcp"],
-      },
-      {
         h: "Build it to run with no keys at all",
         p: [
           "Cannon boots, builds, passes its full test suite and serves a working demo with no provider key and no database: a scripted model stands in for inference, a deterministic lexical embedder for embeddings and a process-local store for Postgres. That lets CI run true end-to-end tests with zero secrets against the production code path instead of a mocked shortcut, and real inference and storage become opt-in upgrades.",
-          "Maestro ships a mock provider so the full flow, dashboard and tests run offline. BrandForge can be reviewed from local fixtures with no keys and no network, and the fixtures say they're fixtures so a demo can't pass for a real result. SPECTRA's deterministic half still runs without a Gemini key.",
+          "Maestro ships a mock provider so the full flow, dashboard and tests run offline. SPECTRA's deterministic half still runs without a Gemini key.",
         ],
-        from: ["cannon", "maestro", "brandforge", "spectra"],
+        from: ["cannon", "maestro", "spectra"],
+      },
+      {
+        h: "Test the real HTTP path, not a mocked function",
+        p: [
+          "OpenReachOut's provider adapters are tested through their real HTTP client code against local fixture servers. The fixtures check what each provider would receive: Treg's authentication, strict filters, cost-ceiling header and idempotency key; the OpenAI, Gemini and Claude authentication headers and structured-output request shapes; and how refusals and incomplete output are rejected. At its 1 December 2026 acceptance, 20 of these Rust integration tests passed, including one that submits an uncertain request and checks no duplicate POST is sent.",
+          "Say what that proves and what it doesn't. Fixtures establish that the request is shaped right and the response is handled right; they do not establish that a real account authenticates or that the data is good. OpenReachOut's own acceptance report says so, and says no paid cloud call was made.",
+        ],
+        from: ["openreachout"],
+      },
+      {
+        h: "A demo must never pass for a real result",
+        p: [
+          "OpenReachOut's demo returns at most six fictional people at reserved .example domains, does not pretend they match whatever was asked for, and drafts from deterministic templates. Demo and live are never silently swapped: a missing key in live mode produces a setup message rather than fictional records, and a list keeps the mode it was made in for good.",
+          "BrandForge can be reviewed from local fixtures with no keys and no network, and the fixtures say they are fixtures, so a demo can't be mistaken for what the pipeline produced.",
+        ],
+        from: ["openreachout", "brandforge"],
       },
       {
         h: "When you do call a hosted model, keep the keys off the client",
         p: [
-          "In Nova, the provider key stays in a serverless function and the browser never holds a credential; chat threads live in local storage rather than on a server. BrandForge keeps both model credentials in its API process only, and Octo locks its paid provider on the server behind an access word that never reaches the browser bundle.",
+          "In Nova, the provider key stays in a serverless function and the browser never holds a credential; chat threads live in local storage rather than on a server. BrandForge keeps both model credentials in its API process only, and Octo locks its paid provider on the server behind an access word that never reaches the browser bundle. OpenReachOut configures every provider key, and the base URL of a compatible endpoint, on the server only; Settings shows whether a key is configured, never the key.",
         ],
-        from: ["nova-ai", "brandforge", "octo"],
+        from: ["nova-ai", "brandforge", "octo", "openreachout"],
+      },
+      {
+        h: "Keep the actions local too",
+        p: [
+          "If the tool also acts, where the actions run matters as much as where the model runs. Personal MCP OS keeps execution on the machine: its core binds to loopback and requires a token on every endpoint, the phone reaches it through an adb reverse tunnel so there is no LAN listener and no cloud relay, and credentials are encrypted at rest with Windows DPAPI and Android Keystore. Nothing exports cookies, passwords or auth headers, so an MCP client can work the machine without any of it leaving or passing through a hosted service.",
+        ],
+        from: ["personal-os-mcp"],
       },
       {
         h: "Self-hosting the app and self-hosting the model are separate choices",
         p: [
-          "Octo is a self-hosted, single-workspace app that runs locally on Node's built-in SQLite or on Vercel with Neon Postgres, yet it calls hosted models: gpt-6-astra through the OpenAI Agents API, and Gemini 3.8 Flash. Where the app runs and where the model runs are two decisions. Make the first on who needs to use it, and the second on whether the data can leave the machine.",
+          "Octo is a self-hosted, single-workspace app that runs locally on Node's built-in SQLite or on Vercel with Neon Postgres, yet it calls hosted models: gpt-6-astra through the OpenAI Agents API, and Gemini 3.8 Flash. OpenReachOut runs either as one Rust process on a local SQLite file or as a Cloudflare Worker on D1, from the same Rust rules, and calls hosted providers either way. Where the app runs and where the model runs are two decisions. Make the first on who needs to use it, and the second on whether the data can leave the machine.",
         ],
-        from: ["octo"],
+        from: ["octo", "openreachout"],
       },
     ],
     questions: [
       {
-        q: "Is a local LLM fast enough to be useful?",
-        a: "For focused tasks, yes. AI Notes, built by Harshith Nayaka L, runs DeepSeek R1 locally through Ollama; the paper he co-authored on it reports response times of 1.9 to 3.8 seconds and 87% user satisfaction on summarisation.",
-      },
-      {
-        q: "When should you run an LLM locally instead of through an API?",
-        a: "When the data shouldn't leave the machine or the tool has to work offline. Harshith Nayaka L's AI Notes keeps inference on the user's machine for exactly those reasons; a service many people share, or a model your hardware can't run, points to a hosted API instead.",
-      },
-      {
         q: "How do you test an LLM app without API keys?",
         a: "Give every external dependency a working stand-in. Cannon, built by Harshith Nayaka L, boots, builds and passes its full test suite with no provider key or database, using a scripted model, a deterministic embedder and a process-local store, so CI tests the real code path with zero secrets.",
+      },
+      {
+        q: "How do you test paid API integrations without spending money?",
+        a: "Run the real HTTP client against local fixture servers. OpenReachOut, built by Harshith Nayaka L, tests its Treg, OpenAI, Gemini and Claude adapters this way, checking authentication headers, cost-ceiling and idempotency headers, structured-output request shapes and the rejection of refusals and incomplete output, without a paid call.",
+      },
+      {
+        q: "How do you stop demo data from being mistaken for real output?",
+        a: "Label it and never swap it silently. In OpenReachOut, built by Harshith Nayaka L, the demo uses at most six fictional people at reserved .example domains and makes no provider calls, a missing key in live mode shows a setup message rather than fictional records, and every list keeps the mode it was made in.",
       },
     ],
   },

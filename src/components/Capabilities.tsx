@@ -11,38 +11,40 @@ type Tile = {
   feature?: boolean; // wider tiles get the tinted treatment
 };
 
-/** Exported for the era homepage, which lists the same six. */
+/** Exported for the era homepage, which lists the same six. The titles are
+ *  also the Person schema's knowsAbout (index.html), which check-site.mjs
+ *  requires to be visible on the page. */
 export const tiles: Tile[] = [
   {
-    title: "AI agents & orchestration",
-    body: "Multi-step, tool-using agents that reason, call tools, and recover from failure — not a single prompt.",
+    title: "AI products, zero to one",
+    body: "A product taken from a blank repo to something people use: the model, the backend, the interface and the deploy. OpenReachOut and Octo were each built this way by one engineer.",
     span: "lg:col-span-2",
     feature: true,
   },
   {
-    title: "RAG & retrieval",
-    body: "Retrieval pipelines that ground answers in real data, validated before anything reaches a user.",
+    title: "Agents and orchestration",
+    body: "Tool-using agents with a director, specialists and a verifier, where every handoff is typed and checked before the next step runs.",
     span: "lg:col-span-1",
   },
   {
-    title: "AI apps, end to end",
-    body: "The whole thing shipped: the model, the backend, and the interface a person uses.",
+    title: "Evals and LLM-as-a-judge",
+    body: "Judges from a different model family, deterministic checks wherever a rule can decide, and test suites that run with no API keys.",
     span: "lg:col-span-1",
   },
   {
-    title: "Output reliability",
-    body: "The same correct shape back every time, so the rest of the system can trust it.",
+    title: "RAG and retrieval",
+    body: "Retrieval scoped in the database query rather than the prompt, with the chunks an answer used shown beside it.",
     span: "lg:col-span-1",
   },
   {
-    title: "Backend & infra",
-    body: "Production APIs and backends the AI layer runs on — FastAPI, Node, Postgres, serverless.",
+    title: "Web apps, backends and migrations",
+    body: "React, Next.js, FastAPI, Node and Rust backends on Postgres, SQLite or Cloudflare, and moving a legacy WordPress site to Astro with a CMS the team can edit.",
     span: "lg:col-span-2",
     feature: true,
   },
   {
     title: "Workflow automation",
-    body: "Automating the glue work between tools with n8n. One tool in the kit, not the whole toolbox.",
+    body: "n8n and API workflows with QA gates, idempotent writes and error alerts, run on real accounts rather than demo data.",
     span: "lg:col-span-1",
   },
 ];

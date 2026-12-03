@@ -1,23 +1,23 @@
 {
   "group:home": {
-    "modified": "2026-11-30T15:36:51Z",
-    "fingerprint": "007edeb48a7f23da"
+    "modified": "2026-12-03T03:37:16Z",
+    "fingerprint": "9be3c6744d8db28c"
   },
   "group:work": {
-    "modified": "2026-11-30T15:35:29Z",
-    "fingerprint": "af91115216f315e2"
+    "modified": "2026-12-03T03:37:16Z",
+    "fingerprint": "34f1f3a3a9a4251e"
   },
   "group:guides": {
-    "modified": "2026-11-30T15:35:29Z",
-    "fingerprint": "64a311603892b56a"
+    "modified": "2026-12-03T03:37:16Z",
+    "fingerprint": "29157a9d33bd432e"
   },
   "group:legal": {
     "modified": "2026-10-12T03:21:37Z",
     "fingerprint": "b9eab21200aaf9b3"
   },
   "group:profile": {
-    "modified": "2026-11-30T15:35:29Z",
-    "fingerprint": "8a3376ebb8d2dbfb"
+    "modified": "2026-12-03T03:37:16Z",
+    "fingerprint": "ed91396dcb1562a7"
   },
   "/work/craftconnect": {
     "modified": "2026-10-10T20:41:31Z",
@@ -39,9 +39,9 @@
     "modified": "2026-11-15T08:27:12Z",
     "fingerprint": "c3500dcd6cb9dce8"
   },
-  "/work/ai-notes": {
-    "modified": "2026-10-11T09:40:15Z",
-    "fingerprint": "dec5016a702b29bc"
+  "/work/openreachout": {
+    "modified": "2026-12-03T03:36:27Z",
+    "fingerprint": "47d14b50c03bf326"
   },
   "/work/maestro": {
     "modified": "2026-10-29T08:15:51Z",
@@ -87,8 +87,8 @@
     "modified": "2026-10-29T10:04:21Z",
     "fingerprint": "7c574fc99ffb7a6a"
   },
-  "/guides/running-llms-locally": {
-    "modified": "2026-11-23T07:30:38Z",
-    "fingerprint": "05b528d1c1ee5bde"
+  "/guides/llm-apps-without-api-keys": {
+    "modified": "2026-12-03T03:36:27Z",
+    "fingerprint": "db476bda763bf113"
   }
 }

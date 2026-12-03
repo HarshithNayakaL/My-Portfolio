@@ -1,17 +1,6 @@
 import Reveal from "./Reveal";
 import { NAME } from "../data/projects";
 
-/** Resolvable DOI — the citable identifier, not just a publisher page link.
- *  Exported for the homepage markdown twin, which an agent checking the
- *  paper reads instead of this section. */
-export const paper = {
-  title: "AI-Powered Note-Taking System: A Local Machine Learning Approach DeepSeek R1 Integration",
-  journal: "International Journal of Research Trends and Multidisciplinary Research (IJRTMR)",
-  issue: "Nov–Dec 2025",
-  doi: "10.59256/ijrtmr.20250506023",
-  url: "https://www.doi.org/10.59256/ijrtmr.20250506023",
-};
-
 /**
  * The identity facts, exported because the markdown twins need exactly these
  * and a second copy would drift. Everything here is rendered visibly on the
@@ -61,7 +50,7 @@ export const facts = [
  * Person schema, word for word. Every clause is a fact stated elsewhere on
  * the site; nothing here is new.
  */
-export const identitySentence = `${NAME} is an ${headlineRole} in Bengaluru (Bangalore), India. He leads AI engineering at DemandNXT, where he owns AI work across the company's six B2B brands. He builds AI agents, RAG pipelines and AI workflow automation, and is available for freelance work.`;
+export const identitySentence = `${NAME} is an ${headlineRole} in Bengaluru (Bangalore), India. He leads AI engineering at DemandNXT, where he owns AI work across the company's six B2B brands. He builds AI products end to end, from agents, RAG pipelines and evaluations to AI workflow automation and the web apps and backends around them, and is available for freelance work.`;
 
 /**
  * The stack, stated once in words. AI Mode fans a question like "AI engineer
@@ -205,9 +194,8 @@ export default function About() {
               </p>
               <p>{stackSentence}</p>
               <p>
-                I've been building with code since 2022: a few years of
-                actually shipping things, breaking them, and learning what
-                reliable looks like up close.
+                I've been building with code since 2022, and today I lead AI
+                engineering at DemandNXT.
               </p>
               <p>
                 What I care about is the unglamorous part: making AI systems
@@ -235,30 +223,6 @@ export default function About() {
               </ol>
             </div>
 
-            {/* Published research. Real, citable proof-of-work — and the
-                academic counterpart to the AI Notes case study. */}
-            <div className="mt-10 border-t border-line pt-6">
-              <h3 className="font-sans text-[max(12px,0.8125rem)] font-semibold text-dim">
-                Published research
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-dim">
-                Co-author of{" "}
-                <a
-                  href={paper.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="font-medium text-accent-ink underline decoration-line underline-offset-4 transition-colors hover:text-ink"
-                >
-                  “{paper.title}”
-                </a>
-                , published in the {paper.journal}, {paper.issue}. It documents
-                the local-inference approach behind the AI Notes project —
-                running the model on-device so notes never leave the machine.
-              </p>
-              <p className="mt-2 text-[max(12px,0.8125rem)] text-faint">
-                DOI: {paper.doi}
-              </p>
-            </div>
           </div>
         </Reveal>
       </div>
