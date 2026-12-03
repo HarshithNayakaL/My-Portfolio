@@ -197,35 +197,51 @@ export default function EraHome() {
             and role beside it, a short line naming the work, how to reach
             me, and the page's sections as rows. */}
         <section aria-labelledby="era-name" className="era-hero">
-          <div className="era-id">
-            <span className="era-avatar">
-              {/* A 360px copy for the 64px avatar, with the full photo still
-                  in the srcset: it is the image the structured data names. */}
-              <img
-                src="/profile-360.webp"
-                srcSet="/profile-360.webp 360w, /profile.jpg 640w"
-                sizes="72px"
-                alt={NAME}
-                width={72}
-                height={72}
-              />
-            </span>
-            <div className="min-w-0">
-              <Greeting />
-              <h1 id="era-name" className="text-[2.1rem] leading-[1.05] tracking-tight text-ink md:text-[2.4rem]">
-                {NAME}
-              </h1>
-              <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[0.9375rem] text-dim">
-                <span className="text-ink">{headlineRole}</span>
-                <span aria-hidden>·</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span aria-hidden className="era-mark" />
-                  Bengaluru, India{time ? ` · ${time}` : ""}
-                </span>
-              </p>
-            </div>
+          {/* One photo, two framings: taped down as a polaroid on desktop,
+              a small round avatar on a phone (the reference's wireframe). */}
+          <figure className="era-photo">
+            <span aria-hidden className="era-tape" />
+            {/* A 360px copy, with the full photo still in the srcset: it is
+                the image the structured data names. */}
+            <img
+              src="/profile-360.webp"
+              srcSet="/profile-360.webp 360w, /profile.jpg 640w"
+              sizes="(max-width: 640px) 60px, 180px"
+              alt={NAME}
+              width={180}
+              height={180}
+            />
+            <figcaption aria-hidden>harshith</figcaption>
+          </figure>
+          <div className="era-hero-name min-w-0">
+            <Greeting />
+            <h1 id="era-name" className="text-[2.1rem] leading-[1.05] tracking-tight text-ink sm:text-[2.75rem] md:text-[3.25rem]">
+              {NAME}
+            </h1>
+            <p className="era-role mt-1 text-ink">{headlineRole}</p>
+            <p className="mt-1 flex items-center gap-2 text-sm text-dim">
+              <span aria-hidden className="era-mark" />
+              Bengaluru, India{time ? ` · ${time}` : ""}
+            </p>
           </div>
+          {/* Desktop: the links as pills beside the photo. A phone says the
+              same thing as a sentence below the intro instead. */}
+          <ul className="era-hero-links flex flex-wrap gap-2">
+            {[
+              { label: "GitHub", href: GITHUB, icon: <GitHubMark /> },
+              { label: "LinkedIn", href: LINKEDIN, icon: <LinkedInMark /> },
+              { label: "Email", href: `mailto:${EMAIL}`, icon: <MailMark /> },
+            ].map((l) => (
+              <li key={l.label}>
+                <a href={l.href} className="era-pill" {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer noopener" } : {})}>
+                  {l.icon}
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
+          <div className="era-hero-intro">
           <p className="era-intro">
             I build AI products from zero to one, like{" "}
             {featured.map((p, k) => (
@@ -245,6 +261,7 @@ export default function EraHome() {
             <a href={LINKEDIN} target="_blank" rel="noreferrer noopener" className="era-inline-link">LinkedIn</a> or by{" "}
             <a href={`mailto:${EMAIL}`} className="era-inline-link">email</a>.
           </p>
+          </div>
 
           {/* The positioning: Poppins with only "production." in the serif,
               as AGENTS.md sets the hero headline. A <p>, not a heading: the

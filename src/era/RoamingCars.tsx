@@ -30,7 +30,7 @@ const PAD = 8;
 // whole panels, so a car never threads a card between two lines of its text.
 const SOLID =
   "img, svg, video, canvas, input, textarea, select, button, table, details, " +
-  ".hg, .era-avatar, .era-object, .era-box, .era-caps, .era-chips, .wk-card, .pv-bezel, .enq, .qc, .era-garage, .deck, " +
+  ".hg, .era-photo, .era-object, .era-box, .era-caps, .era-chips, .wk-card, .pv-bezel, .enq, .qc, .era-garage, .deck, " +
   // The section heading bands, hairline to hairline: a car sits in the gap
   // above one, not across its line.
   ".era-section > :first-child";

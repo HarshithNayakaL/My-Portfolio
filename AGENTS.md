@@ -181,12 +181,15 @@ fix the cause — do not weaken the check.
   with empty alt, while case study pages use `/shots/`. The moving characters ignore
   `prefers-reduced-motion`, for the reason given in `OneeCompanion`.
 - **The December 2026 merge.** The era page took its finish from
-  sumitsharma.pro without copying its look. The hero follows its wireframe
-  under the helmet band (the band stands where its dithered sky does): a
-  72px round photo with greeting, name and role beside it, one line naming
+  sumitsharma.pro without copying its look. The hero is one block with two
+  framings (the owner liked the reference's mobile layout, not its
+  desktop): above 640px it is the era hero, the photo taped down as a
+  polaroid beside the large name, pill links, then the Poppins headline; on
+  a phone it is the reference's wireframe under the helmet band, a 60px
+  round photo with greeting, name and role beside it, one line naming
   OpenReachOut, Octo and Maestro with small icon squares, how to reach the
-  owner, the Poppins headline, and the page's sections as "Collections"
-  rows, label left and note right (stacked on a phone). Also: warm paper tokens, one easing
+  owner, the headline, and the page's sections as "Collections" rows.
+  Also: warm paper tokens, one easing
   curve for every transition (`--ease`, cubic-bezier(0.23, 1, 0.32, 1)) at
   0.15s to 0.5s, section headings that clear from a blur as they arrive and
   rows that stagger in (`useSectionReveal` in `EraHome`; nothing is hidden
