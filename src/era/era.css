@@ -109,100 +109,47 @@
 .era-inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .era-inline-link:hover { text-decoration-color: currentColor; }
 
-/* ── banner: the helmets on display ─────────────────────────────────
-   Each cell is a bay: a back wall with a spotlight from above, a shelf with
-   a lit top surface and a darker front edge, and the helmet standing on it
-   with a contact shadow and a reflection in the gloss. Square throughout.
-   Measurements: wall 120px, shelf 30px (top surface 16, front 14), helmet
-   64 x 77 standing 9px into the top surface. */
+/* ── banner: the helmets ────────────────────────────────────────────
+   Six helmets in a row on the page itself: no wall, shelf or grid, just a
+   soft contact shadow under each, so the band reads as objects set down on
+   the paper rather than a display case. Helmet 64 x 77 in a 104px cell. */
 .hg {
-  --wall: color-mix(in srgb, var(--ink) 9%, var(--elevated));
-  --spot: rgba(255, 255, 255, 0.95);
-  --shelf-top: color-mix(in srgb, var(--ink) 9%, var(--elevated));
-  --shelf-front: color-mix(in srgb, var(--ink) 16%, var(--elevated));
-  --edge: rgba(255, 255, 255, 0.9);
-  --grid: color-mix(in srgb, var(--ink) 16%, transparent);
   --anchor: var(--accent);
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--grid);
-  background: var(--wall);
-  overflow: hidden;
 }
-.dark .hg {
-  --wall: #0f1114;
-  --spot: rgba(255, 255, 255, 0.12);
-  --shelf-top: #1d2026;
-  --shelf-front: #0d0f12;
-  --edge: rgba(255, 255, 255, 0.12);
-}
-.hg-cell { position: relative; height: 150px; overflow: hidden; }
-.hg-wall {
-  position: absolute;
-  inset: 0 0 30px 0;
-  /* The spotlight: a cone of light from the top edge, brightest where the
-     helmet stands. */
-  background:
-    radial-gradient(ellipse 46% 95% at 50% 0%, var(--spot), transparent 72%),
-    linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--ink) 4%, transparent));
-}
-.hg-cell + .hg-cell .hg-wall { border-left: 1px solid var(--grid); }
-.hg-shelf {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 30px;
-  background: linear-gradient(to bottom, var(--shelf-top) 0 16px, var(--shelf-front) 16px);
-  box-shadow: inset 0 1px 0 var(--edge), inset 0 -1px 0 color-mix(in srgb, var(--ink) 10%, transparent);
-}
-/* A soft lit patch on the shelf under each spotlight. */
-.hg-shelf::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 14px 0;
-  background: radial-gradient(ellipse 40% 100% at 50% 30%, var(--spot), transparent 75%);
-  opacity: 0.7;
-}
-.hg-helmet,
-.hg-reflect {
-  position: absolute;
-  left: 50%;
-  margin-left: -32px;
-}
+.hg-cell { position: relative; height: 104px; }
 .hg-helmet {
+  position: absolute;
   z-index: 2;
-  top: 52px; /* 150 - 30 + 9 - 77 */
+  left: 50%;
+  top: 14px;
+  margin-left: -32px;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.12));
   transition: transform 0.45s var(--ease);
-}
-.hg-reflect {
-  z-index: 1;
-  top: 129px; /* the helmet's foot, mirrored downward */
-  transform: scaleY(-1);
-  opacity: 0.28;
-  -webkit-mask-image: linear-gradient(to top, #000, transparent 26%);
-  mask-image: linear-gradient(to top, #000, transparent 26%);
-  transition: transform 0.45s var(--ease), opacity 0.45s;
 }
 .hg-shadow {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 124px;
-  width: 58px;
-  height: 9px;
-  margin-left: -29px;
+  top: 86px;
+  width: 56px;
+  height: 10px;
+  margin-left: -28px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.38), transparent);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.3), transparent);
   transition: transform 0.45s var(--ease), opacity 0.45s;
 }
+.dark .hg-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); }
 /* Selected on hover: a bounding box with corner handles. */
 .hg-box {
   position: absolute;
   z-index: 3;
   left: 50%;
-  top: 46px;
+  top: 8px;
   width: 80px;
   height: 88px;
   margin-left: -40px;
@@ -224,7 +171,7 @@
 .hg-cap {
   position: absolute;
   z-index: 4;
-  top: 10px;
+  top: -22px;
   left: 50%;
   padding: 0.25rem 0.55rem;
   border-radius: 5px;
@@ -246,27 +193,20 @@
 .hg-cap::before { content: attr(data-name); font-weight: 600; }
 .hg-cap::after { content: " · " attr(data-team); }
 .hg-cell:hover .hg-helmet { transform: translateY(-5px); }
-.hg-cell:hover .hg-reflect { transform: translateY(5px) scaleY(-1); opacity: 0.18; }
 .hg-cell:hover .hg-shadow { transform: scale(0.8); opacity: 0.6; }
 .hg-cell:hover .hg-box,
 .hg-cell:hover .hg-cap { opacity: 1; }
 .hg-cell:hover .hg-cap { transform: translate(-50%, 0); }
-/* A phone keeps the same single row of six, scaled to fit: helmet 44 x 53
-   standing 7px into a 22px shelf (top 12, front 10) in a 112px bay. */
+/* A phone keeps the single row of six, scaled to fit: helmet 44 x 53. */
 @media (max-width: 640px) {
-  .hg-cell { height: 112px; }
-  .hg-wall { inset: 0 0 22px 0; }
-  .hg-shelf { height: 22px; background: linear-gradient(to bottom, var(--shelf-top) 0 12px, var(--shelf-front) 12px); }
-  .hg-shelf::before { inset: 0 0 10px 0; }
-  .hg-helmet, .hg-reflect { width: 44px; height: 53px; margin-left: -22px; }
-  .hg-helmet { top: 44px; }
-  .hg-reflect { top: 97px; }
-  .hg-shadow { top: 93px; width: 40px; height: 7px; margin-left: -20px; }
-  .hg-box { top: 38px; width: 56px; height: 64px; margin-left: -28px; }
+  .hg-cell { height: 74px; }
+  .hg-helmet { width: 44px; height: 53px; margin-left: -22px; top: 8px; }
+  .hg-shadow { top: 60px; width: 40px; height: 8px; margin-left: -20px; }
+  .hg-box { top: 3px; width: 56px; height: 64px; margin-left: -28px; }
   .hg-cap { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hg-helmet, .hg-reflect, .hg-shadow { transition: none; }
+  .hg-helmet, .hg-shadow { transition: none; }
 }
 
 /* Images in the margin objects, prints and parked row fill their box. */
@@ -278,9 +218,8 @@
 }
 
 /* ── hero ───────────────────────────────────────────────────────────
-   Two framings of one hero. Desktop keeps the era layout: the photo taped
-   down as a polaroid, the name large beside it, the links as pills, then
-   the headline. A phone takes sumitsharma.pro's mobile wireframe: a small
+   Two framings of one hero. Desktop: the round photo beside the large
+   name, the links as pills, then the headline. A phone takes sumitsharma.pro's mobile wireframe: a small
    round photo with the name beside it, a line naming the work, how to reach
    me, the headline, and the page's sections as rows. The intro line and the
    rows are phone-only; the pills are desktop-only. */
@@ -289,10 +228,9 @@
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas: "photo name" "photo links" "pitch pitch";
   align-content: center;
-  column-gap: 2.25rem;
-  row-gap: 1.25rem;
-  margin-top: 2.5rem;
-  padding-left: 0.5rem;
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  margin-top: 2rem;
 }
 .era-photo { grid-area: photo; align-self: center; }
 .era-hero-name { grid-area: name; align-self: end; }
@@ -302,47 +240,29 @@
 .era-collections { grid-area: coll; display: none; }
 .era-role { font-size: 1.125rem; }
 
+/* The photo as the reference has it: round, in a thin ring, tilting a
+   little under the pointer. 88px beside the large name on desktop. */
 .era-photo {
-  position: relative;
   flex: 0 0 auto;
-  width: 176px;
+  width: 88px;
+  height: 88px;
   margin: 0;
-  padding: 10px 10px 0;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 16px 28px -16px rgba(0, 0, 0, 0.45);
-  transform: rotate(-4deg);
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--elevated);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 22px -12px rgba(0, 0, 0, 0.4);
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 .era-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+  height: 100%;
+  border-radius: 999px;
   object-fit: cover;
   object-position: center 22%;
 }
-.era-photo figcaption {
-  padding: 0.55rem 0 0.7rem;
-  text-align: center;
-  font-size: max(12px, 0.8125rem);
-  color: #55595f;
-}
 @media (hover: hover) {
-  .era-photo:hover { transform: rotate(-1.5deg) translateY(-3px); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 22px 34px -18px rgba(0, 0, 0, 0.5); }
-}
-/* A strip of masking tape: translucent, with torn ends. */
-.era-tape {
-  position: absolute;
-  z-index: 1;
-  top: -13px;
-  left: 50%;
-  width: 86px;
-  height: 26px;
-  margin-left: -43px;
-  background: rgba(233, 219, 172, 0.78);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  transform: rotate(-3deg);
-  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 2%, 82% 2%, 88% 10%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 98%, 18% 98%, 12% 90%, 6% 100%, 0 92%, 3% 50%);
+  .era-photo:hover { transform: rotate(-6deg) scale(1.05); box-shadow: 0 0 0 1px var(--line-strong), 0 14px 26px -14px rgba(0, 0, 0, 0.5); }
 }
 
 .era-intro { margin: 0; font-size: 1.0625rem; line-height: 1.75; color: var(--dim); }
@@ -405,18 +325,7 @@
   .era-collections { display: block; margin-top: 0.5rem; }
   .era-hero-pitch { margin-top: 0.5rem; }
   .era-role { font-size: 0.9375rem; }
-  .era-photo {
-    width: 60px;
-    height: 60px;
-    padding: 3px;
-    border-radius: 999px;
-    background: var(--elevated);
-    box-shadow: 0 0 0 1px var(--line), 0 8px 18px -10px rgba(0, 0, 0, 0.35);
-    transform: none;
-  }
-  .era-photo img { height: 100%; border-radius: 999px; }
-  .era-photo .era-tape,
-  .era-photo figcaption { display: none; }
+  .era-photo { width: 60px; height: 60px; }
 }
 /* The mark beside a live thing: the nav logo's rounded square, flat, no
    glow. */

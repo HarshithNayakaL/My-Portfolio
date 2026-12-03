@@ -1,9 +1,9 @@
 /**
- * The banner: six helmets on display, Ferrari to Ferrari. Each stands in its
- * own lit bay: a back wall with a spotlight falling on it, a glossy shelf it
- * stands on, a contact shadow and a faint reflection. Hovering one selects
- * it the way a drawing tool does (a bounding box with corner handles) and
- * names the driver and team.
+ * The banner: six helmets in a row, Ferrari to Ferrari, standing straight on
+ * the page with a soft shadow under each. They used to sit in lit bays (a
+ * wall, a spotlight, a glossy shelf); the owner preferred them without the
+ * display case. Hovering one selects it the way a drawing tool does (a
+ * bounding box with corner handles) and names the driver and team.
  */
 const helmets = [
   { id: "schumacher", name: "Schumacher", team: "Ferrari" },
@@ -25,12 +25,8 @@ export default function HelmetGrid() {
     <ul className="hg" aria-hidden>
       {helmets.map((h) => (
         <li key={h.id} className="hg-cell">
-          <span aria-hidden className="hg-wall">
-            <span className="hg-box"><i /><i /><i /><i /></span>
-          </span>
-          <span aria-hidden className="hg-shelf" />
+          <span aria-hidden className="hg-box"><i /><i /><i /><i /></span>
           <span aria-hidden className="hg-shadow" />
-          <img src={`/era/helmet-${h.id}.webp`} alt="" aria-hidden width={W} height={H} decoding="async" {...{ fetchpriority: "low" }} className="hg-reflect" />
           <img
             src={`/era/helmet-${h.id}.webp`}
             alt=""

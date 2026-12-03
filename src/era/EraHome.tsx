@@ -204,21 +204,18 @@ export default function EraHome() {
             and role beside it, a short line naming the work, how to reach
             me, and the page's sections as rows. */}
         <section aria-labelledby="era-name" className="era-hero">
-          {/* One photo, two framings: taped down as a polaroid on desktop,
-              a small round avatar on a phone (the reference's wireframe). */}
+          {/* Round, as the reference has it: 88px on desktop, 60px on a phone. */}
           <figure className="era-photo">
-            <span aria-hidden className="era-tape" />
             {/* A 360px copy, with the full photo still in the srcset: it is
                 the image the structured data names. */}
             <img
               src="/profile-360.webp"
               srcSet="/profile-360.webp 360w, /profile.jpg 640w"
-              sizes="(max-width: 640px) 60px, 180px"
+              sizes="(max-width: 640px) 60px, 88px"
               alt={NAME}
-              width={180}
-              height={180}
+              width={88}
+              height={88}
             />
-            <figcaption aria-hidden>harshith</figcaption>
           </figure>
           <div className="era-hero-name min-w-0">
             <Greeting />

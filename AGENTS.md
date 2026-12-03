@@ -168,8 +168,10 @@ fix the cause — do not weaken the check.
   `era.css`) and a case study is `EraCaseStudy.tsx` (`case.css`, loaded with
   the main stylesheet, not the lazy chunk, or the prerendered page draws
   unstyled and jumps). One railed column; section headings sit in hairline
-  bands across the window. The decoration is period objects: the helmet
-  display, the digicam in the margin, the Pioneer-style head unit, cars
+  bands across the window. The decoration is period objects: six helmets
+  standing on the page (no display case behind them; the owner had the lit
+  bays and shelf removed), a small digicam in the margin (112px; at 170 it
+  outweighed the page), the Pioneer-style head unit, cars
   crossing the screen, Rossi along the footer with Stoner chasing him. (The
   rally-car CD albums and the tyre cursor were removed at the owner's
   request; don't bring them back.)
@@ -183,10 +185,11 @@ fix the cause — do not weaken the check.
 - **The December 2026 merge.** The era page took its finish from
   sumitsharma.pro without copying its look. The hero is one block with two
   framings (the owner liked the reference's mobile layout, not its
-  desktop): above 640px it is the era hero, the photo taped down as a
-  polaroid beside the large name, pill links, then the Poppins headline; on
-  a phone it is the reference's wireframe under the helmet band, a 60px
-  round photo with greeting, name and role beside it, one line naming
+  desktop): the photo is round, as the reference has it, everywhere (88px
+  on desktop, 60px on a phone; the taped polaroid is gone). Above 640px the
+  large name, pill links and the Poppins headline sit beside and below it;
+  on a phone it is the reference's wireframe under the helmet band, with
+  greeting, name and role beside the photo, one line naming
   OpenReachOut, Octo and Maestro with small icon squares, how to reach the
   owner, the headline, and the page's sections as "Collections" rows.
   Also: warm paper tokens, one easing

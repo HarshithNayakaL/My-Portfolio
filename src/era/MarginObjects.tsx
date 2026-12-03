@@ -14,7 +14,8 @@ import { useState, type CSSProperties } from "react";
  */
 type Spot = { side: "l" | "r"; top: number; x: number; rot: number };
 
-const CAMERA: Spot & { w: number } = { side: "l", top: 190, x: 0, rot: -11, w: 170 };
+// 112px: at 170 it outweighed the page beside it.
+const CAMERA: Spot & { w: number } = { side: "l", top: 210, x: 0, rot: -11, w: 112 };
 
 const LINES = ["You look good.", "Hold that smile.", "Looking sharp.", "Nice shot."];
 
