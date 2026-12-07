@@ -63,11 +63,18 @@ export default function Nav() {
       {/* The pill positions itself rather than sitting inside a flex header:
           one element, one place its geometry is defined. */}
       <div className="nav-pill">
-      <nav className="flex w-full items-center justify-between rounded-full py-2">
+      {/* From 640px the links sit in the bar's true centre: a three-column
+          grid with equal outer columns. With justify-between they were spaced
+          evenly instead, and since "harshith" is twice as wide as the theme
+          toggle, the row sat 20 to 30px right of centre and read as crooked.
+          A phone keeps justify-between, with the logo's square given the
+          toggle's 36px box so the two ends match and the row centres anyway;
+          equal grid columns would not leave the toggle room there. */}
+      <nav className="flex w-full items-center justify-between rounded-full py-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
           onClick={() => pathname === "/" && goTo("top")}
-          className="group flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight text-ink"
+          className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 justify-self-start text-[15px] font-semibold tracking-tight text-ink sm:h-auto sm:w-auto sm:justify-start"
           aria-label="Harshith, home"
         >
           <span
@@ -99,7 +106,7 @@ export default function Nav() {
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1 justify-self-end">
           <span className="hidden h-5 w-px bg-line sm:inline-block" aria-hidden />
           <ThemeToggle />
         </div>
