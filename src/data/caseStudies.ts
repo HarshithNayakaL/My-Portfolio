@@ -707,15 +707,15 @@ const openreachout: CaseStudy = {
   kicker: "Agentic B2B outreach",
   searchKicker: "Agentic lead research and email drafting",
   outcome:
-    "Describe who you want to reach, review real leads with their evidence, and draft personal introductions with the model you choose. Four agents do the work; every paid step waits for a confirmation and a spending ceiling, and nothing is sent for you.",
+    "Describe who you want to reach, or paste one LinkedIn profile, and get real leads with their evidence, verified contact details and personal openers in the model you choose. Agents do the work; every paid step waits for a confirmation and a spending ceiling, and nothing is sent for you.",
   inProgress:
-    "First iteration. Every provider integration (Treg, Gemini Decision 1, the Antigravity research agent, and OpenAI, Gemini, Claude or a compatible model for drafts) is tested against local HTTP fixtures, but no paid provider call has been made yet, so live data quality and provider authentication are not verified. The product is still being built out.",
+    "Still being built out. The app's acceptance report (1 December 2026) records the provider integrations tested against local HTTP fixtures and no paid provider call; it has not been updated since, so live data quality is not verified here. The security checks below were run against the deployed Worker.",
   meta: [
     { label: "Type", value: "Lead research to personal email drafts" },
-    { label: "Runs on", value: "Cloudflare Workers free plan, or locally as one Rust process" },
-    { label: "Providers", value: "Treg, Gemini Decision 1, Antigravity agent, your choice of drafting model" },
+    { label: "Runs on", value: "Cloudflare Workers free plan; a local Rust build on its own branch" },
+    { label: "Providers", value: "Treg (people, email, phone, Crunchbase, LinkedIn), Gemini, optional Firecrawl, your choice of drafting model" },
     { label: "Role", value: "Solo build" },
-    { label: "Status", value: "Live on Cloudflare, first iteration" },
+    { label: "Status", value: "Live on Cloudflare, sign-in with Google or a password" },
   ],
   problem: [
     "Outbound research is two bad options. Do it by hand in a spreadsheet and a chatbot, and every lead costs twenty minutes of copying. Hand it to a sales-engagement suite, and it connects to your mailbox, sends on a schedule, and spends on lookups you never looked at.",
@@ -723,8 +723,9 @@ const openreachout: CaseStudy = {
   ],
   build: [
     "OpenReachOut takes a plain-language brief, such as founders of B2B SaaS startups in India with 10 to 50 people, and runs it through four steps. Find searches Treg's people data with strict filters under a ceiling you confirm. Score optionally sends each candidate to Gemini Decision 1, which answers three typed questions: match probability, fit from 0 to 3, and confidence. Enrich looks up business emails only for the shortlist you pick. Draft writes a personal introduction with OpenAI, Gemini, Claude or any OpenAI-compatible model, and you edit it, then copy it, export CSV, or open it in Gmail, Outlook or your mail app.",
+    "Around that loop sit the lead tools. Phone lookup finds a number, checks the line is live and, when the lead has a LinkedIn link, checks the number belongs to that person. Company profiles pull one Crunchbase record per company: description, headquarters, headcount, founding year, funding and industries. LinkedIn lookup starts from a single profile link and gathers the person, their recent posts, their company and its news, an optional work email and the company homepage, then has Gemini write three openers (warm, direct and a question), each naming the post, news item or page it draws on. Every paid job shows live progress, cancel and resume, a call-by-call timeline and what each provider actually charged.",
     "Before drafting, an Antigravity agent can research up to five companies in the background, restricted to Google Search and URL Context, with no access to the app's keys, files or mailbox. Its notes and sources come back for review: you edit them and approve them, and unapproved notes never enter a drafting request.",
-    "One Rust crate holds the business rules: the brief interpreter, validation, Treg request bodies, the qualification policy and scoring, AI request bodies and response parsing, compose links, CSV safety and the agent safety checks. It compiles natively for a local Axum app on SQLite and to WebAssembly for a TypeScript Cloudflare Worker on D1, so both backends share the same behaviour, checks and API responses. The React frontend (Vite, Tailwind v4, shadcn components on Base UI) is the same for both.",
+    "One Rust crate holds the business rules: the brief interpreter, validation, Treg request bodies, the qualification policy and scoring, AI request bodies and response parsing, compose links and CSV safety. It compiles to WebAssembly inside a TypeScript Cloudflare Worker that owns the routes, sign-in, the D1 database and the background job runner; the original single-process build, the same crate compiled natively into an Axum server on SQLite, stays on its own branch for running locally. The React frontend (Vite, Tailwind v4, shadcn components on Base UI) serves both.",
     "A spam checker reviews any email before it goes out. Gemini returns a 0 to 100 spam-risk score, ranked issues and up to eight find-and-replace edits, and three agents (deliverability, tone and clarity) apply them on the page.",
   ],
   pipelineIntro:
@@ -754,7 +755,8 @@ const openreachout: CaseStudy = {
     {
       title: "Enrich",
       nodes: [
-        { id: "emails", label: "Email lookup", detail: "Shortlist only, cached", kind: "input" },
+        { id: "emails", label: "Email and phone lookup", detail: "Shortlist only, cached", kind: "input" },
+        { id: "company", label: "Company profile", detail: "Crunchbase via Treg", kind: "input" },
         { id: "agent", label: "Research agent", detail: "Antigravity, in the background", kind: "model" },
         { id: "review", label: "Context review", detail: "Approved notes only", kind: "gate" },
       ],
@@ -789,6 +791,14 @@ const openreachout: CaseStudy = {
       body: "Gemini returns structured JSON with up to eight find-and-replace edits. The server keeps only edits that match the original text word for word and do not overlap, so the agents on the page can change a phrase you wrote but cannot slip in a sentence you didn't. A fallback model is used only when the primary returns 404, 429 or 503, and emails are not stored.",
     },
     {
+      title: "An opener shows what it is based on",
+      body: "LinkedIn lookup asks Gemini for three openers in structured output, and naming a source is a required field: a post, a news item, the website, the profile or the company, by index. The prompt forbids inventing posts, news or numbers, and with no posts or news it must personalise from role and company alone rather than pretend to have read anything. The source is shown next to each opener, so the person can check the hook before sending; the app shows it, it does not verify it.",
+    },
+    {
+      title: "Sign-in that can't be guessed, outlived or locked",
+      body: "Password guessing is capped at 5 attempts a minute per address and 60 overall, so an attacker can't lock the owner out. Sessions are random tokens stored hashed, last 8 hours and travel in an HttpOnly, SameSite=Strict __Host- cookie; changing the password or the Google client secret ends every session at once. Google sign-in uses OpenID Connect with PKCE and a state check, and admits only verified emails on an allowlist. The Gemini features have daily caps: 100 spam checks and 50 LinkedIn lookups.",
+    },
+    {
       title: "Nothing sends, and demo data can't pass for live",
       body: "There is no mailbox connection and no sending engine: a draft opens as a Gmail, Outlook or mailto compose link, or exports as CSV with spreadsheet formulas escaped. The labelled demo returns at most six fictional people at reserved .example domains and makes no provider calls; demo and live are never silently swapped, and a list keeps its original mode for good.",
     },
@@ -796,15 +806,15 @@ const openreachout: CaseStudy = {
   results: [
     {
       label: "Live",
-      body: "Deployed on Cloudflare's free plan at openreachout.harshith29124.workers.dev, with a landing page, the research dashboard and the spam checker. Saved work is behind an owner password, stored as a hash, with HttpOnly, SameSite=Strict sessions.",
+      body: "Deployed on Cloudflare's free plan at openreachout.harshith29124.workers.dev: a landing page, a login page with Google and password sign-in, and a workspace for research, lists, drafts, the spam checker and LinkedIn lookup. A push to main deploys it, and new database columns are added by the Worker itself on the first request after a deploy.",
     },
     {
       label: "Tested",
-      body: "At the 1 December 2026 acceptance, 20 Rust integration tests passed against local HTTP fixtures, covering qualification and explicit enrichment, low-fit blocking, cache reuse and expiry, agent background polling, unapproved-context exclusion, cancellation without a provider request and an uncertain submission without a duplicate POST. Formatting and Clippy with warnings as errors passed, and the labelled demo flow was verified in a browser, including a 390 x 844 phone viewport.",
+      body: "At the 1 December 2026 acceptance, 20 Rust integration tests passed against local HTTP fixtures, covering qualification and explicit enrichment, low-fit blocking, cache reuse and expiry, agent background polling, unapproved-context exclusion, cancellation without a provider request and an uncertain submission without a duplicate POST. Formatting and Clippy with warnings as errors passed, and the labelled demo flow was verified in a browser, including a 390 x 844 phone viewport. Against the running Worker, all 23 private API routes refuse a request without a session, and npm audit reports no known vulnerabilities in the Worker or the frontend.",
     },
     {
       label: "Honest scope",
-      body: "No paid cloud call has been made: Treg, Gemini Decision 1, the Antigravity agent and every drafting provider are verified against fixtures only. Signed-in Gmail and Outlook compose windows were not verified. It is a single-owner app, not a multi-tenant service.",
+      body: "The acceptance report records no paid cloud call and has not been updated for the lead tools added since, so the quality of live results is not claimed here. A found email or phone is the provider's best match, not a guarantee; the app shows the verdict and source for each. It is a single-owner workspace: everyone who signs in shares the same lists, drafts and budget.",
     },
   ],
   tech: [
@@ -824,6 +834,8 @@ const openreachout: CaseStudy = {
     "Antigravity Agent (Gemini Interactions)",
     "OpenAI Responses API",
     "Claude",
+    "Firecrawl",
+    "Google sign-in (OpenID Connect)",
   ],
   questions: [
     {
@@ -836,44 +848,56 @@ const openreachout: CaseStudy = {
     },
   ],
   metaDescription:
-    "Agentic lead research and personal email drafts: one Rust core on Cloudflare Workers and locally, Gemini scoring, an approval gate on every paid step.",
+    "Agentic lead research, LinkedIn lookup and cited email openers on one Rust core in a Cloudflare Worker, with an approval gate on every paid step.",
   shot: {
-    src: "/shots/openreachout-hero.e94ea19c.webp",
-    small: "/shots/openreachout-hero-640.d348aa7a.webp",
+    src: "/shots/openreachout-hero.416e445b.webp",
+    small: "/shots/openreachout-hero-640.33e6488b.webp",
     width: 1600,
     height: 1000,
-    alt: "OpenReachOut landing page: the headline 'Find the right people. Write the email they'll read.' over a blue dithered sky, with a brief box reading 'Who do you want to reach?' and chips for SaaS founders, Agency owners and Sales leaders.",
+    alt: "OpenReachOut landing page with the headline 'Find the right people. Write the email they'll read.', a brief box, and a pill announcing LinkedIn lookup and the spam checker.",
   },
   gallery: [
     {
-      src: "/shots/openreachout-hero.e94ea19c.webp",
-      small: "/shots/openreachout-hero-640.d348aa7a.webp",
-      caption: "The landing page: describe an audience, review real leads with their evidence.",
-      alt: "OpenReachOut landing page with the headline 'Find the right people. Write the email they'll read.' and a brief box.",
+      src: "/shots/openreachout-hero.416e445b.webp",
+      small: "/shots/openreachout-hero-640.33e6488b.webp",
+      caption: "The landing page: describe an audience, or paste a LinkedIn profile.",
+      alt: "OpenReachOut landing page with the headline 'Find the right people. Write the email they'll read.', a brief box, and a pill announcing LinkedIn lookup and the spam checker.",
     },
     {
-      src: "/shots/openreachout-dashboard.656e1266.webp",
-      small: "/shots/openreachout-dashboard-640.e97e2ac0.webp",
-      caption: "The research workspace, with the five-step pipeline and its connections.",
-      alt: "OpenReachOut research dashboard: a greeting, the brief box with lead counts, a spam checker card, overview and workload tiles, and a Research pipeline panel listing Find, Score, Enrich, Context and Draft.",
+      src: "/shots/openreachout-dashboard.db4c0e37.webp",
+      small: "/shots/openreachout-dashboard-640.4ea57c2d.webp",
+      caption: "The research workspace, with LinkedIn lookup and the spam checker in the sidebar.",
+      alt: "OpenReachOut research workspace: a greeting, the brief box with lead counts, a spam checker card, overview and workload tiles, a Research pipeline panel listing Find, Score, Enrich, Context and Draft, and LinkedIn lookup in the sidebar.",
     },
     {
-      src: "/shots/openreachout-workflow.aa8bc07a.webp",
-      small: "/shots/openreachout-workflow-640.95eb8cb4.webp",
-      caption: "Example data: a draft, the leads it found, and the spending ceiling beside them.",
-      alt: "Labelled example data: a draft card for Aarav Mehta, a list of 24 B2B SaaS founders in India with email status, and a spending ceiling card showing $0.42 of $1.00, above logos for Treg, Gemini, OpenAI, Claude, Gmail, Outlook and CSV.",
+      src: "/shots/openreachout-linkedin.f3aa6f47.webp",
+      small: "/shots/openreachout-linkedin-640.2875d11b.webp",
+      caption: "LinkedIn lookup: one profile link in, an opener built on a real post out (example data).",
+      alt: "LinkedIn lookup section with example data: a prospect card showing a recent post and company news, and a warm opener marked as based on their post.",
     },
     {
-      src: "/shots/openreachout-how.8e4efb8c.webp",
-      small: "/shots/openreachout-how-640.7fa87a05.webp",
-      caption: "Four agents, one job each, and every paid step waits for a yes.",
-      alt: "How it works: four cards headed Find, Score, Enrich and Draft under the heading 'Every paid step waits for your yes'.",
+      src: "/shots/openreachout-plan.0e93fcf5.webp",
+      small: "/shots/openreachout-plan-640.90841a36.webp",
+      caption: "The agent workflow: review the plan and its cost before anything runs.",
+      alt: "Agent workflow section: a four-step plan to reach 25 SaaS founders in India, each step with its price, and a Run plan button under the heading 'Plan it. Approve it. Watch it happen.'",
     },
     {
-      src: "/shots/openreachout-spam.486487bb.webp",
-      small: "/shots/openreachout-spam-640.eb39347b.webp",
-      caption: "The spam checker: edits that match your words exactly, spam risk 82 down to 12.",
-      alt: "Spam checker: a reviewed email with spammy phrases struck through and replacements underlined, and a spam risk score going from 82 to 12.",
+      src: "/shots/openreachout-mission.a1e2f93e.webp",
+      small: "/shots/openreachout-mission-640.162802d6.webp",
+      caption: "Mission control: every call on a timeline, and where the money went.",
+      alt: "Mission control section: an agent graph of finder, qualifier, enricher and writer, a flame graph of a research run, and a 'Where the money went' breakdown per agent.",
+    },
+    {
+      src: "/shots/openreachout-review.26a391a4.webp",
+      small: "/shots/openreachout-review-640.9d3164a8.webp",
+      caption: "Agent review: each suggested edit shows who made it and what it cost.",
+      alt: "Agent review section: a draft email with suggested edits from Writer, Researcher and Editor agents, each labelled with its cost, under 'Agents suggest. You accept what reads like you.'",
+    },
+    {
+      src: "/shots/openreachout-spam.8da99b4f.webp",
+      small: "/shots/openreachout-spam-640.df964edc.webp",
+      caption: "The spam checker: exact edits to your own words, spam risk 82 down to 12.",
+      alt: "Spam checker section: a reviewed email with spammy phrases struck through and replacements underlined, and a spam risk score going from 82 to 12.",
     },
   ],
   links: [

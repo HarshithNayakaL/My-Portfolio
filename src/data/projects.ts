@@ -32,8 +32,8 @@ export const projects: Project[] = [
     title: "OpenReachOut",
     kicker: "Agentic B2B outreach, one Rust core",
     outcome:
-      "Describe who you want to reach: Treg finds the people, Gemini scores the fit, a research agent gathers company context and your chosen model drafts the email. Every paid step waits for your confirmation and a spending ceiling, and nothing is ever sent for you.",
-    tags: ["Rust + WebAssembly", "Cloudflare Workers", "Gemini Decisions", "Agent workflow"],
+      "Describe who you want to reach, or paste one LinkedIn profile: agents find the people, their emails and phones, score the fit, research the company and draft openers that cite a real post. Every paid step waits for your confirmation and a spending ceiling, and nothing is ever sent for you.",
+    tags: ["Rust + WebAssembly", "Cloudflare Workers", "LinkedIn lookup", "Agent workflow"],
     links: [
       { label: "Live app", href: "https://openreachout.harshith29124.workers.dev/" },
       { label: "GitHub", href: "https://github.com/HarshithNayakaL/openreachout" },

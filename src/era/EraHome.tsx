@@ -329,10 +329,11 @@ export default function EraHome() {
               ))}
             </ul>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-dim">
-              One Rust rules core runs natively in a local Axum app and as WebAssembly in a Cloudflare Worker,
-              with Treg for people data, Gemini Decision 1 for scoring and an Antigravity agent for company
-              research. The first iteration is complete; the provider integrations are tested against local
-              fixtures, and the work continues.
+              Newly added: LinkedIn lookup, which turns one profile link into the person, their posts and
+              company news and three openers that each name the post they build on; phone lookup with a live
+              line check; Crunchbase company profiles; a call-by-call timeline with real costs for every run;
+              and Google sign-in. One Rust rules core runs as WebAssembly in a Cloudflare Worker, and the work
+              continues.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Link to={`/work/${lead.slug}`} className="era-pill era-pill-dark">Read the case study</Link>
