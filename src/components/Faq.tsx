@@ -51,7 +51,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long have you been doing this?",
-    a: "Since 2022. Today I lead AI engineering at DemandNXT across six B2B brands, and my public work runs from OpenReachOut, an agentic outreach product built on one Rust core, to Octo, a live multi-agent research workspace. Most of it is open source, so you can judge the work rather than the years.",
+    a: "Long enough to have moved fast: I've been building with LLMs since the early ChatGPT days, and at DemandNXT I was promoted from AI Workflow Engineer to AI Engineer and now lead AI engineering across its six B2B brands. Alongside that I build AI automations and apps for clients. Most of my own work is open source, so you can judge the work rather than the years.",
   },
   {
     q: "What's your tech stack, and can you work with the tools we already use?",
@@ -84,6 +84,10 @@ export const faqs: { q: string; a: string }[] = [
   {
     q: "Is it safe to let an AI agent use my computer?",
     a: "Only if it can't approve itself. My Personal MCP OS lets an AI client use the filesystem, shell, browser and an Android phone, but anything risky stops and waits for a human, and that approval works once, for that exact action, and expires in five minutes. Every browser click counts as risky, and nothing is reachable from outside the machine.",
+  },
+  {
+    q: "Have you worked with clients?",
+    a: "Yes. Alongside DemandNXT I build AI automations, agents and apps for clients. Those projects belong to the businesses I built them for, so they aren't shown here; the public work on this site is my own, built to the same standard, and you can read every line of it.",
   },
   {
     q: "Can an AI agent do sales prospecting without running up costs or spamming people?",

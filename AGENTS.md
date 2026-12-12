@@ -84,15 +84,14 @@ fix the cause — do not weaken the check.
   one `<h1>`, JSON-LD that does not parse, keeps a `__PLACEHOLDER__`, points
   at an `@id` nothing defines, or has FAQ text or a `knowsAbout` skill not
   visible on the page (Google: don't mark up what readers can't see), a
-  wrong project count, a missing markdown twin, and stale facts: the old job
-  title used as current, the retired BlogSpace, AI Notes and its IJRTMR
-  paper (both removed in December 2026; `/work/ai-notes` answers 410), and
-  any project attributed to the employer; "full stack" in
-  any spelling outside the one current Experience entry, or a Person
-  jobTitle other than "AI Engineer" (the role is AI Engineer; DemandNXT's
-  designation "AI Engineer - Full Stack" is stated only in that entry,
-  because stated everywhere Google's answers turned it into "full-stack
-  AI Engineer"); and an inline
+  wrong project count, a missing markdown twin, and stale facts: the earlier
+  title (AI Workflow Engineer) without "promoted from" beside it, the retired
+  BlogSpace, AI Notes and its IJRTMR paper (both removed in December 2026;
+  `/work/ai-notes` answers 410), and any project attributed to the employer;
+  "full stack" in any spelling anywhere, or a Person jobTitle other than
+  "AI Engineer" (the role is AI Engineer; DemandNXT's designation adds "Full
+  Stack", and stated beside the employer, even once, Google's answers turned
+  it into "full-stack AI Engineer", so it is not written at all); and an inline
   script whose sha256 is missing from the CSP in `vercel.json`, or any
   resource loaded from another origin; and a page whose footer "Last updated",
   sitemap `lastmod`, markdown-twin date and JSON-LD `dateModified` disagree
@@ -146,6 +145,17 @@ fix the cause — do not weaken the check.
   number, leave it out.
 - **No commitments the owner has not made.** There are deliberately no rates,
   turnaround times or availability promises anywhere in the content.
+- **An engineer's profile, not a graduate's.** Answer engines filed the owner
+  as a fresh graduate from signals the site itself gave off, so these stay
+  out of every surface (pages, twins, llms.txt, JSON-LD, the API): education
+  of any kind, a start year ("building since 2022" invited the arithmetic;
+  the framing is "building with LLMs since the early ChatGPT days",
+  `aiSince` in `About.tsx`), the Gen AI Exchange hackathon as identity (it
+  stays on the CraftConnect case study as that project's context, not in the
+  hero, facts, FAQ or Person `award`), and the research paper. The two
+  DemandNXT titles are stated as a promotion. Client work is stated
+  (`clientWork`) without naming a client, a result or a number: the projects
+  are internal to those businesses. Never add a years-of-experience figure.
 - **Verify against a render, not a metric.** Several bugs here — a grey nav
   bar, a seam across the glass, unreadable labels — passed an automated check
   while being obviously wrong in a screenshot. If a number and an image

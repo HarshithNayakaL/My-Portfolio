@@ -9,36 +9,52 @@ import { NAME } from "../data/projects";
  */
 /**
  * The role: AI Engineer, on every surface (H1s, the Person jobTitle, social
- * cards, twin frontmatter, the API, the summary sentences). The employer's
- * full designation is stated once, as the current Experience entry below.
- * It used to sit beside DemandNXT about forty times, the first sentence
- * about him included, and Google's answers turned it into "full-stack AI
- * Engineer"; scripts/check-site.mjs fails the build if it appears anywhere
- * but that entry.
+ * cards, twin frontmatter, the API, the summary sentences, the Experience
+ * entry). DemandNXT's own designation adds "Full Stack"; stated beside the
+ * employer, even once, Google's answers turned him into a "full-stack AI
+ * Engineer", which is not how the owner wants to be cited. The designation
+ * is no longer written anywhere, and scripts/check-site.mjs fails the build
+ * if "full stack" appears in any spelling.
  */
 export const headlineRole = "AI Engineer";
 
-/** The job title at DemandNXT, exactly as the company writes it. */
-const designation = "AI Engineer - Full Stack";
-
 /**
- * Career at DemandNXT, newest first. The earlier title appears only here, in
- * an explicit current/previous list: stated loosely as "previously ..." in
- * the summary sentence, Google's AI Mode quoted it as the current role.
- * scripts/check-site.mjs fails the build if it appears outside a
- * clearly-past framing.
+ * Career at DemandNXT, newest first, framed as the promotion it was: the
+ * owner reads the two titles as proof of how fast he moved, and a bare
+ * "Previous role" read to AI answers as a first job. The earlier title
+ * appears only with "promoted from" beside it: stated loosely as
+ * "previously ..." in the summary sentence, Google's AI Mode once quoted it
+ * as the current role, so scripts/check-site.mjs fails the build otherwise.
  */
 export const experience = [
-  { title: designation, org: "DemandNXT", when: "Current role", note: "Leads AI engineering across DemandNXT's six B2B brands." },
-  { title: "AI Workflow Engineer", org: "DemandNXT", when: "Previous role", note: "Moved from this role to AI Engineer." },
+  { title: headlineRole, org: "DemandNXT", when: "Now", note: "Leads AI engineering across the company's six B2B brands." },
+  { title: "AI Workflow Engineer", org: "DemandNXT", when: "Promoted from", note: "Promoted from this role to AI Engineer, the role in which he now leads AI engineering across all six brands." },
 ];
+
+/**
+ * When he started, without a year. "Building since 2022" next to a
+ * graduation year anywhere else let answer engines do the arithmetic and
+ * file him as a fresh graduate; the owner's own framing is that he has been
+ * in the AI space since its early stage, which is what this says.
+ */
+export const aiSince = "Since the early ChatGPT days";
+
+/**
+ * Client work, stated without naming anyone: the owner has built AI
+ * automations and apps for clients, but those projects are internal to the
+ * businesses and he has no consent to show them. Nothing here names a
+ * client, a result or a number.
+ */
+export const clientWork =
+  "Alongside DemandNXT he works with clients on AI automations, agents and apps. Those projects belong to the businesses they were built for, so they are not shown here; the public work on this site is his own, built to the same standard.";
 
 export const facts = [
   { k: "Role", v: headlineRole },
   { k: "Company", v: "DemandNXT" },
   { k: "At DemandNXT", v: "Leads AI engineering" },
   { k: "Based in", v: "Bengaluru, India" },
-  { k: "Building since", v: "2022" },
+  { k: "Building with LLMs", v: aiSince },
+  { k: "Also", v: "AI automations and apps for clients" },
 ];
 
 /**
@@ -50,7 +66,7 @@ export const facts = [
  * Person schema, word for word. Every clause is a fact stated elsewhere on
  * the site; nothing here is new.
  */
-export const identitySentence = `${NAME} is an ${headlineRole} in Bengaluru (Bangalore), India. He leads AI engineering at DemandNXT, where he owns AI work across the company's six B2B brands. He builds AI products end to end, from agents, RAG pipelines and evaluations to AI workflow automation and the web apps and backends around them, and is available for freelance work.`;
+export const identitySentence = `${NAME} is an ${headlineRole} in Bengaluru (Bangalore), India. He leads AI engineering at DemandNXT, where he owns AI work across the company's six B2B brands, and works with clients on AI automations, agents and apps. He builds AI products end to end, from agents, RAG pipelines and evaluations to AI workflow automation and the web apps and backends around them, and is available for freelance work.`;
 
 /**
  * The stack, stated once in words. AI Mode fans a question like "AI engineer
@@ -107,7 +123,7 @@ export const pitch = {
   how:
     "The model does the work and code decides what ships. OpenReachOut lets Gemini score a lead but applies the thresholds in code, and spends nothing until you confirm the cost. Octo opens every page it cites and marks the claims a source doesn't support. Maestro's verifier always comes from a different model family than its worker. Personal MCP OS never lets an agent approve its own risky action.",
   standing:
-    "Leading AI engineering at DemandNXT across six B2B brands. Semi-finalist at the Google Cloud Gen AI Exchange Hackathon 2025, out of 270,000+ developers.",
+    "Leading AI engineering at DemandNXT across six B2B brands, and building AI automations, agents and apps for clients.",
 };
 
 /** The status line above the bio, and the one availability claim on the site. */
@@ -194,8 +210,9 @@ export default function About() {
               </p>
               <p>{stackSentence}</p>
               <p>
-                I've been building with code since 2022, and today I lead AI
-                engineering at DemandNXT.
+                I've been building with LLMs since the early ChatGPT days, and was
+                promoted from AI Workflow Engineer to AI Engineer at DemandNXT,
+                where I now lead AI engineering.
               </p>
               <p>
                 What I care about is the unglamorous part: making AI systems

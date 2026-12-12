@@ -14,7 +14,7 @@ export { agentSkills } from "./data/skills";
 // Page copy the markdown versions are generated from. Re-exported rather than
 // retyped so /work/maestro/index.md and the rendered page can never disagree.
 export { faqs } from "./components/Faq";
-export { facts, availability, headlineRole, experience, identitySentence, pitch, stack, stackList, stackSentence } from "./components/About";
+export { facts, aiSince, clientWork, availability, headlineRole, experience, identitySentence, pitch, stack, stackList, stackSentence } from "./components/About";
 export { approach, approachLead } from "./data/approach";
 export { tiles as capabilities } from "./components/Capabilities";
 export { legalDocs, LEGAL_UPDATED } from "./pages/Legal";

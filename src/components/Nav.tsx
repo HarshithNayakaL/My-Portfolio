@@ -8,14 +8,14 @@ import ThemeToggle from "./ThemeToggle";
  * a fixed-height stadium with `overflow: hidden` and a circular control pinned
  * to its right end, so a row that does not fit is cut off rather than wrapped.
  *
- * Only Capabilities drops now, and only below the width where Agent Skills
- * already covers the same ground. Everything else is carried at every size by
+ * Only Work with me drops now, below the width where the bar can't carry it;
+ * its section is one scroll below the hero anyway. Everything else is carried at every size by
  * scaling the type and padding down instead — see `.nav-pill .nav-link` in
  * index.css for the measurements.
  */
 const sections = [
   { id: "work", label: "Work", from: "" },
-  { id: "capabilities", label: "Capabilities", from: "hidden md:inline-block" },
+  { id: "capabilities", label: "Work with me", from: "hidden md:inline-block" },
   { id: "skills", label: "Agent Skills", from: "" },
   { id: "about", label: "About", from: "" },
   { id: "contact", label: "Contact", from: "" },

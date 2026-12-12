@@ -50,6 +50,7 @@ const projectIcon: Record<string, string> = {
 const featured = ["openreachout", "octo", "maestro"].map((s) => projects.find((p) => p.slug === s)!);
 const collections = [
   { label: "Now building", note: "OpenReachOut, the largest build", href: "#now" },
+  { label: "Work with me", note: "AI automations, agents and apps", href: "#capabilities" },
   { label: "How I build", note: "Six steps, each from real work", href: "#approach" },
   { label: "Work", note: `${projects.filter((p) => p.hasCaseStudy).length} case studies`, href: "#work" },
   { label: "Guides", note: "Patterns the projects share", href: "#guides" },
@@ -347,6 +348,36 @@ export default function EraHome() {
           </div>
         </Section>
 
+        {/* For someone deciding whether to bring me a problem: what people
+            bring, the kinds of build, and how it goes. No rates, turnaround or
+            availability promises (AGENTS.md: no commitments the owner has not
+            made). The id is the nav's target. */}
+        <Section id="capabilities" title="Work with me">
+          <p className="text-[1.0625rem] leading-relaxed text-ink">
+            Bring me the AI work you need done: a process that should run itself, a product or agent that needs
+            building, a site that needs moving, or an AI feature that isn't behaving. I've done this for clients
+            alongside DemandNXT; their projects stay private, and the public work on this page is built to the
+            same standard.
+          </p>
+          <ul className="era-caps">
+            {capabilities.map((c) => (
+              <li key={c.title}>
+                <h3 className="font-sans text-base font-semibold text-ink">{c.title}</h3>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-dim">{c.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[0.9375rem] leading-relaxed text-dim">
+            How it goes: you describe how the work runs today and what a good result looks like. I tell you how
+            I'd structure it and which parts are most likely to break, then build it in the open and hand it over
+            with the source, the tests and the reasoning. {reliability}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a href="#contact" className="era-pill era-pill-dark">Start a conversation</a>
+            <a href="#approach" className="era-pill">See how I build</a>
+          </div>
+        </Section>
+
         <Section id="about" title="About">
           <div className="space-y-4 text-[1.0625rem] leading-relaxed text-dim">
             <p className="text-ink">{identitySentence}</p>
@@ -355,10 +386,16 @@ export default function EraHome() {
                 names DemandNXT's site because "the company website" was read
                 by Google AI Mode as this portfolio moving to Astro. */}
             <p>
-              At DemandNXT I lead AI engineering: AI work across the company's six B2B brands runs through me,
-              from the agents and pipelines to how they ship. I'm also leading the migration of DemandNXT's own
-              website off legacy WordPress onto a codebase built with Astro, with CloudCannon and Payload CMS
-              for the team's editing.
+              At DemandNXT I was promoted from AI Workflow Engineer to AI Engineer, and I now lead AI
+              engineering: AI work across the company's six B2B brands runs through me, from the agents and
+              pipelines to how they ship. I'm also leading the migration of DemandNXT's own website off legacy
+              WordPress onto a codebase built with Astro, with CloudCannon and Payload CMS for the team's
+              editing.
+            </p>
+            <p>
+              Alongside DemandNXT I work with clients on AI automations, agents and apps. Those projects belong
+              to the businesses they were built for, so they aren't shown here; the public work on this page is
+              my own, built to the same standard.
             </p>
             {/* Octo leads, with what it actually does under load. AI Mode,
                 reading only the old line naming Octo and Maestro side by side,
@@ -439,20 +476,6 @@ export default function EraHome() {
                   <Link to={`/guides/${g.slug}`} className="era-inline-link">{g.title}</Link>
                 </h3>
                 <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-dim">{g.metaDescription}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        {/* What the live homepage's Capabilities and reliability sections said,
-            in this page's style. The id is the nav's "Capabilities" target. */}
-        <Section id="capabilities" title="What I build">
-          <p className="text-[1.0625rem] leading-relaxed text-ink">{reliability}</p>
-          <ul className="era-caps">
-            {capabilities.map((c) => (
-              <li key={c.title}>
-                <h3 className="font-sans text-base font-semibold text-ink">{c.title}</h3>
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-dim">{c.body}</p>
               </li>
             ))}
           </ul>

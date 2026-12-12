@@ -11,7 +11,7 @@ const updatedFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: 
 
 const nav = [
   { id: "work", label: "Work" },
-  { id: "capabilities", label: "Capabilities" },
+  { id: "capabilities", label: "Work with me" },
   { id: "skills", label: "Agent Skills" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },

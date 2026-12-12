@@ -2,7 +2,7 @@ import { approach, approachLead } from "../data/approach";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "../data/projects";
-import { facts, availability, headlineRole, identitySentence, stackSentence, experience } from "../components/About";
+import { facts, aiSince, availability, headlineRole, identitySentence, stackSentence, experience, clientWork } from "../components/About";
 import { caseStudies } from "../data/caseStudies";
 import { profileQA } from "../data/profileQA";
 import AllStudies from "../components/AllStudies";
@@ -60,7 +60,7 @@ export const profileDocs: Record<string, Doc> = {
     h1: `About ${NAME}`,
     h1Split: [`About ${NAME}`, "Portfolio, background, how he builds, and the questions people ask"],
     searchTitle: `${NAME} — AI Engineer Portfolio and Background`,
-    description: `The portfolio and background of ${NAME}: his role at DemandNXT, what he has built since 2022, how he builds AI products, and his stack.`,
+    description: `The portfolio and background of ${NAME}: his role at DemandNXT, what he has built, how he builds AI products, his client work and his stack.`,
     intro: identitySentence,
     sections: [
       {
@@ -77,8 +77,8 @@ export const profileDocs: Record<string, Doc> = {
         p: [
           `Role: ${headlineRole} at ${facts.find((f) => f.k === "Company")?.v}. Based in ${
             facts.find((f) => f.k === "Based in")?.v
-          }. Building since ${facts.find((f) => f.k === "Building since")?.v}. ${availability}.`,
-          "The work is AI agents, retrieval pipelines and AI applications built end to end — the model, the backend, and the interface around them. At DemandNXT he leads AI engineering: production AI systems and pipelines for marketing and creative operations across its six B2B brands. He is also migrating DemandNXT's own website from legacy WordPress to a codebase built with Astro.",
+          }. Building with LLMs ${aiSince.charAt(0).toLowerCase() + aiSince.slice(1)}. ${availability}.`,
+          "The work is AI agents, retrieval pipelines and AI applications built end to end — the model, the backend, and the interface around them. At DemandNXT he leads AI engineering across its six B2B brands, promoted from AI Workflow Engineer to AI Engineer. Alongside that he works with clients on AI automations, agents and apps. He is also migrating DemandNXT's own website from legacy WordPress to a codebase built with Astro.",
         ],
       },
       {
@@ -106,13 +106,17 @@ export const profileDocs: Record<string, Doc> = {
         // start date is the fact, and it stays.
         h: "Everything here is checkable",
         p: [
-          "Building with code since 2022, and leading AI engineering at DemandNXT today. The public work runs from OpenReachOut, an agentic product on one Rust core, to Octo, a live multi-agent research workspace with 140 backend tests.",
+          "Building with LLMs since the early ChatGPT days, promoted from AI Workflow Engineer to AI Engineer at DemandNXT, and leading its AI engineering today. The public work runs from OpenReachOut, an agentic product on one Rust core, to Octo, a live multi-agent research workspace with 140 backend tests.",
           "Everything stated here is checkable. Most projects are public repositories (the two internal ones, the Multi-Brand Audit Platform and the Creative-Ops Pipeline, say so on their pages), the live ones can be opened, and where a number appears it traces to something that can be read rather than taken on trust.",
         ],
       },
       {
+        h: "Client work",
+        p: [clientWork],
+      },
+      {
         h: "Experience",
-        p: experience.map((e) => `${e.title}, ${e.org} (${e.when.toLowerCase()}). ${e.note}`),
+        p: experience.map((e) => (e.when === "Now" ? `${e.title}, ${e.org}, now. ${e.note}` : `${e.title}, ${e.org}. ${e.note}`)),
       },
       {
         h: "How he builds",

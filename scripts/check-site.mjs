@@ -179,18 +179,18 @@ const STALE = [
   // Either order: "at DemandNXT ... BrandForge" and "BrandForge ... at DemandNXT".
   [/built at DemandNXT|at DemandNXT[^.]{0,60}\b(BrandForge|Maestro|Cannon|SPECTRA|Creative-Ops|audit platform)\b|\b(BrandForge|Maestro|Cannon|SPECTRA|Creative-Ops|audit platform)\b[^.]{0,60}at DemandNXT/, "no project is attributed to the employer"],
 ];
-// The earlier job title may appear only where it is unmistakably past: the
-// Experience entries ("Previous role") and the line saying he moved from it.
-// Loosely framed as "previously ..." in the summary, Google's AI Mode quoted
-// it as the current role, so anything else fails the build.
+// The earlier job title may appear only as the promotion it was: "promoted
+// from AI Workflow Engineer". Loosely framed as "previously ..." in the
+// summary, Google's AI Mode once quoted it as the current role, and a bare
+// "Previous role" label read to AI answers as a first job; anything else
+// fails the build.
 const RETIRED_TITLE = /AI Workflow Engineer/gi;
-// The role is AI Engineer. DemandNXT's designation, "AI Engineer - Full
-// Stack", is stated once, as the current Experience entry; stated beside the
-// employer everywhere, Google's answers made him a "full-stack AI Engineer".
-// So "full stack" in any spelling fails unless it is that exact title next
-// to its "Current role" label.
+// The role is AI Engineer. DemandNXT's designation adds "Full Stack"; stated
+// beside the employer, even once, Google's answers made him a "full-stack AI
+// Engineer". It is no longer written anywhere, so "full stack" in any
+// spelling fails the build.
 const DESIGNATION = /full[ -]?stack/gi;
-const PAST_FRAMING = /Previous role|moved (?:into this role )?from|Moved from this role/i;
+const PAST_FRAMING = /promoted from/i;
 for (const f of files.filter((f) => TEXT.test(f))) {
   const s = read(f);
   for (const [re, why] of STALE) {
@@ -200,12 +200,10 @@ for (const f of files.filter((f) => TEXT.test(f))) {
   for (const m of s.matchAll(RETIRED_TITLE)) {
     // Wide enough to span the HTML markup between a title and its label.
     const around = s.slice(Math.max(0, m.index - 140), m.index + 360);
-    if (!PAST_FRAMING.test(around)) fail("stale fact", `${rel(f)}: "${m[0]}" outside an explicit previous-role framing`);
+    if (!PAST_FRAMING.test(around)) fail("stale fact", `${rel(f)}: "${m[0]}" without "promoted from" beside it`);
   }
   for (const m of s.matchAll(DESIGNATION)) {
-    const exact = m[0] === "Full Stack" && s.slice(m.index - 14, m.index) === "AI Engineer - ";
-    const around = s.slice(Math.max(0, m.index - 140), m.index + 200);
-    if (!exact || !/current role/i.test(around)) fail("stale fact", `${rel(f)}: "${m[0]}" outside the Experience entry (the role is AI Engineer)`);
+    fail("stale fact", `${rel(f)}: "${m[0]}" (the role is AI Engineer; the designation is not written anywhere)`);
   }
 }
 

@@ -123,7 +123,7 @@ export const projects: Project[] = [
   {
     slug: "craftconnect",
     title: "CraftConnect",
-    kicker: "Gen AI Exchange Hackathon 2025",
+    kicker: "Multi-modal artisan assistant",
     outcome:
       "A multi-modal assistant that lets artisans run an online storefront by talking and showing, not typing.",
     tags: ["Voice + Vision", "Gemini", "Google Cloud", "Product lead"],

@@ -1,6 +1,6 @@
 import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "./projects";
 import { caseStudies } from "./caseStudies";
-import { availability, headlineRole, stackList } from "../components/About";
+import { availability, headlineRole, stackList, clientWork } from "../components/About";
 
 /**
  * The follow-up questions people ask an AI about a person, answered the way
@@ -39,11 +39,11 @@ export const profileQA: { q: string; a: string }[] = [
   },
   {
     q: `What does ${NAME} do?`,
-    a: `${NAME} builds AI systems that have to hold up in production: AI agents and multi-agent systems, RAG pipelines, AI workflow automation with n8n, and LLM apps built end to end, backend and interface included. At DemandNXT he builds AI systems and pipelines for marketing and creative operations.`,
+    a: `${NAME} builds AI systems that have to hold up in production: AI agents and multi-agent systems, RAG pipelines, AI workflow automation with n8n, and LLM apps built end to end, backend and interface included. At DemandNXT he leads AI engineering across six B2B brands, and he works with clients on AI automations, agents and apps.`,
   },
   {
     q: `What is ${NAME}'s current job title?`,
-    a: `${NAME} is an ${headlineRole} at DemandNXT in Bengaluru; in practice he leads the company's AI engineering, across DemandNXT's six B2B brands. He moved into this role from his previous role at DemandNXT, AI Workflow Engineer.`,
+    a: `${NAME} is an ${headlineRole} at DemandNXT in Bengaluru; in practice he leads the company's AI engineering, across DemandNXT's six B2B brands. He was promoted from AI Workflow Engineer to AI Engineer at DemandNXT.`,
   },
   {
     q: `Where is ${NAME} based?`,
@@ -72,7 +72,11 @@ export const profileQA: { q: string; a: string }[] = [
   },
   {
     q: `How much experience does ${NAME} have?`,
-    a: `${NAME} has been building software since 2022. He is an ${headlineRole} at DemandNXT, where he leads AI engineering; he has ${withStudies.length} projects with published case studies, the largest of them OpenReachOut, an agentic outreach product on one Rust core that runs on Cloudflare Workers and as a local app. Most of the work is public, so it can be judged directly.`,
+    a: `${NAME} has been building with LLMs since the early ChatGPT days. At DemandNXT he was promoted from AI Workflow Engineer to ${headlineRole} and leads the company's AI engineering across six B2B brands; he also builds AI automations and apps for clients. He has ${withStudies.length} projects with published case studies, the largest of them OpenReachOut, an agentic outreach product on one Rust core in a Cloudflare Worker. Most of the work is public, so it can be judged directly.`,
+  },
+  {
+    q: `Has ${NAME} worked with clients?`,
+    a: `Yes. ${clientWork}`,
   },
   {
     q: `Is ${NAME} available for freelance work?`,
