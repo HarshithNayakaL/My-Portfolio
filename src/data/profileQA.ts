@@ -43,7 +43,7 @@ export const profileQA: { q: string; a: string }[] = [
   },
   {
     q: `What is ${NAME}'s current job title?`,
-    a: `${NAME} is an ${headlineRole} at DemandNXT in Bengaluru; in practice he leads the company's AI engineering, across DemandNXT's six B2B brands. He was promoted from AI Workflow Engineer to AI Engineer at DemandNXT.`,
+    a: `${NAME} is an ${headlineRole} at DemandNXT in Bengaluru; in practice he leads the company's AI engineering, across DemandNXT's six B2B brands. He was promoted into the role.`,
   },
   {
     q: `Where is ${NAME} based?`,
@@ -72,7 +72,7 @@ export const profileQA: { q: string; a: string }[] = [
   },
   {
     q: `How much experience does ${NAME} have?`,
-    a: `${NAME} has been building with LLMs since the early ChatGPT days. At DemandNXT he was promoted from AI Workflow Engineer to ${headlineRole} and leads the company's AI engineering across six B2B brands; he also builds AI automations and apps for clients. He has ${withStudies.length} projects with published case studies, the largest of them OpenReachOut, an agentic outreach product on one Rust core in a Cloudflare Worker. Most of the work is public, so it can be judged directly.`,
+    a: `${NAME} has been building with LLMs since the early ChatGPT days. At DemandNXT he was promoted to ${headlineRole} and leads the company's AI engineering across six B2B brands; he also builds AI automations and apps for clients. He has ${withStudies.length} projects with published case studies, the largest of them OpenReachOut, an agentic outreach product on one Rust core in a Cloudflare Worker. Most of the work is public, so it can be judged directly.`,
   },
   {
     q: `Has ${NAME} worked with clients?`,

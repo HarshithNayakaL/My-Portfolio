@@ -51,7 +51,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long have you been doing this?",
-    a: "Long enough to have moved fast: I've been building with LLMs since the early ChatGPT days, and at DemandNXT I was promoted from AI Workflow Engineer to AI Engineer and now lead AI engineering across its six B2B brands. Alongside that I build AI automations and apps for clients. Most of my own work is open source, so you can judge the work rather than the years.",
+    a: "Long enough to have moved fast: I've been building with LLMs since the early ChatGPT days, and at DemandNXT I was promoted to AI Engineer and now lead AI engineering across its six B2B brands. Alongside that I build AI automations and apps for clients. Most of my own work is open source, so you can judge the work rather than the years.",
   },
   {
     q: "What's your tech stack, and can you work with the tools we already use?",

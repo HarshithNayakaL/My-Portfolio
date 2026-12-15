@@ -19,16 +19,14 @@ import { NAME } from "../data/projects";
 export const headlineRole = "AI Engineer";
 
 /**
- * Career at DemandNXT, newest first, framed as the promotion it was: the
- * owner reads the two titles as proof of how fast he moved, and a bare
- * "Previous role" read to AI answers as a first job. The earlier title
- * appears only with "promoted from" beside it: stated loosely as
- * "previously ..." in the summary sentence, Google's AI Mode once quoted it
- * as the current role, so scripts/check-site.mjs fails the build otherwise.
+ * Career at DemandNXT: the promotion, without the title it started from.
+ * The entry title was the exact string of a campus hiring-drive listing with
+ * a salary in it, and in December 2026 Google's AI Mode joined the two and
+ * priced the owner from that listing. Named nowhere, it can't be joined;
+ * scripts/check-site.mjs fails the build if it reappears.
  */
 export const experience = [
-  { title: headlineRole, org: "DemandNXT", when: "Now", note: "Leads AI engineering across the company's six B2B brands." },
-  { title: "AI Workflow Engineer", org: "DemandNXT", when: "Promoted from", note: "Promoted from this role to AI Engineer, the role in which he now leads AI engineering across all six brands." },
+  { title: headlineRole, org: "DemandNXT", when: "Now", note: "Promoted to AI Engineer, and now leads AI engineering across all six of the company's B2B brands." },
 ];
 
 /**
@@ -211,8 +209,8 @@ export default function About() {
               <p>{stackSentence}</p>
               <p>
                 I've been building with LLMs since the early ChatGPT days, and was
-                promoted from AI Workflow Engineer to AI Engineer at DemandNXT,
-                where I now lead AI engineering.
+                promoted to AI Engineer at DemandNXT, where I now lead AI
+                engineering.
               </p>
               <p>
                 What I care about is the unglamorous part: making AI systems

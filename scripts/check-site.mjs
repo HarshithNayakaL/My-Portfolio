@@ -179,18 +179,22 @@ const STALE = [
   // Either order: "at DemandNXT ... BrandForge" and "BrandForge ... at DemandNXT".
   [/built at DemandNXT|at DemandNXT[^.]{0,60}\b(BrandForge|Maestro|Cannon|SPECTRA|Creative-Ops|audit platform)\b|\b(BrandForge|Maestro|Cannon|SPECTRA|Creative-Ops|audit platform)\b[^.]{0,60}at DemandNXT/, "no project is attributed to the employer"],
 ];
-// The earlier job title may appear only as the promotion it was: "promoted
-// from AI Workflow Engineer". Loosely framed as "previously ..." in the
-// summary, Google's AI Mode once quoted it as the current role, and a bare
-// "Previous role" label read to AI answers as a first job; anything else
-// fails the build.
+// The earlier job title is written nowhere. It was the exact string of a
+// campus hiring-drive listing with a salary in it, and in December 2026
+// Google's AI Mode joined the two and priced the owner from that listing.
+// The promotion is still stated, without the title it started from.
 const RETIRED_TITLE = /AI Workflow Engineer/gi;
+// An engineer's profile, not a graduate's: no college, university, degree,
+// graduation or campus, and no pay figure of any kind. AI Mode built a
+// "2026 graduate, ~₹5 LPA" answer out of exactly these words found on other
+// sites; none of them may come from this one.
+const PRIVATE =
+  /rajarajeswari|\bRRCE\b|\bVTU\b|visvesvaraya|\bcollege\b|\buniversity\b|\bgraduat(?:e|ed|ion)\b|\bB\.?\s?E\.?\s(?:in\s)?CSE\b|\bdegree\b|\bcampus\b|\bfresher\b|\bLPA\b|lakhs? per annum|\bCTC\b|\bsalary\b|\bstipend\b/gi;
 // The role is AI Engineer. DemandNXT's designation adds "Full Stack"; stated
 // beside the employer, even once, Google's answers made him a "full-stack AI
 // Engineer". It is no longer written anywhere, so "full stack" in any
 // spelling fails the build.
 const DESIGNATION = /full[ -]?stack/gi;
-const PAST_FRAMING = /promoted from/i;
 for (const f of files.filter((f) => TEXT.test(f))) {
   const s = read(f);
   for (const [re, why] of STALE) {
@@ -198,9 +202,10 @@ for (const f of files.filter((f) => TEXT.test(f))) {
     if (m) fail("stale fact", `${rel(f)}: "${m[0]}" (${why})`);
   }
   for (const m of s.matchAll(RETIRED_TITLE)) {
-    // Wide enough to span the HTML markup between a title and its label.
-    const around = s.slice(Math.max(0, m.index - 140), m.index + 360);
-    if (!PAST_FRAMING.test(around)) fail("stale fact", `${rel(f)}: "${m[0]}" without "promoted from" beside it`);
+    fail("stale fact", `${rel(f)}: "${m[0]}" (the earlier title is not written anywhere)`);
+  }
+  for (const m of s.matchAll(PRIVATE)) {
+    fail("private", `${rel(f)}: "${m[0]}" (no education or pay on any surface)`);
   }
   for (const m of s.matchAll(DESIGNATION)) {
     fail("stale fact", `${rel(f)}: "${m[0]}" (the role is AI Engineer; the designation is not written anywhere)`);

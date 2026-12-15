@@ -84,8 +84,11 @@ fix the cause — do not weaken the check.
   one `<h1>`, JSON-LD that does not parse, keeps a `__PLACEHOLDER__`, points
   at an `@id` nothing defines, or has FAQ text or a `knowsAbout` skill not
   visible on the page (Google: don't mark up what readers can't see), a
-  wrong project count, a missing markdown twin, and stale facts: the earlier
-  title (AI Workflow Engineer) without "promoted from" beside it, the retired
+  wrong project count, a missing markdown twin, any education or pay word
+  (college, university, degree, graduation, campus, the college's and
+  university's names, LPA, CTC, salary, stipend), and stale facts: the
+  earlier DemandNXT title written anywhere (it was the exact string of a
+  campus hiring-drive listing with a salary, and AI Mode joined the two), the retired
   BlogSpace, AI Notes and its IJRTMR paper (both removed in December 2026;
   `/work/ai-notes` answers 410), and any project attributed to the employer;
   "full stack" in any spelling anywhere, or a Person jobTitle other than
@@ -152,8 +155,9 @@ fix the cause — do not weaken the check.
   the framing is "building with LLMs since the early ChatGPT days",
   `aiSince` in `About.tsx`), the Gen AI Exchange hackathon as identity (it
   stays on the CraftConnect case study as that project's context, not in the
-  hero, facts, FAQ or Person `award`), and the research paper. The two
-  DemandNXT titles are stated as a promotion. Client work is stated
+  hero, facts, FAQ or Person `award`), the research paper, any pay figure,
+  and joining or promotion dates. The promotion is stated ("promoted to AI
+  Engineer") without naming the title it started from. Client work is stated
   (`clientWork`) without naming a client, a result or a number: the projects
   are internal to those businesses. Never add a years-of-experience figure.
 - **Verify against a render, not a metric.** Several bugs here — a grey nav

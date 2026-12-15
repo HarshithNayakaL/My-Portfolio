@@ -386,7 +386,7 @@ export default function EraHome() {
                 names DemandNXT's site because "the company website" was read
                 by Google AI Mode as this portfolio moving to Astro. */}
             <p>
-              At DemandNXT I was promoted from AI Workflow Engineer to AI Engineer, and I now lead AI
+              At DemandNXT I was promoted to AI Engineer, and I now lead AI
               engineering: AI work across the company's six B2B brands runs through me, from the agents and
               pipelines to how they ship. I'm also leading the migration of DemandNXT's own website off legacy
               WordPress onto a codebase built with Astro, with CloudCannon and Payload CMS for the team's

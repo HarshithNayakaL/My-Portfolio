@@ -78,7 +78,7 @@ export const profileDocs: Record<string, Doc> = {
           `Role: ${headlineRole} at ${facts.find((f) => f.k === "Company")?.v}. Based in ${
             facts.find((f) => f.k === "Based in")?.v
           }. Building with LLMs ${aiSince.charAt(0).toLowerCase() + aiSince.slice(1)}. ${availability}.`,
-          "The work is AI agents, retrieval pipelines and AI applications built end to end — the model, the backend, and the interface around them. At DemandNXT he leads AI engineering across its six B2B brands, promoted from AI Workflow Engineer to AI Engineer. Alongside that he works with clients on AI automations, agents and apps. He is also migrating DemandNXT's own website from legacy WordPress to a codebase built with Astro.",
+          "The work is AI agents, retrieval pipelines and AI applications built end to end — the model, the backend, and the interface around them. At DemandNXT he was promoted to AI Engineer and leads AI engineering across its six B2B brands. Alongside that he works with clients on AI automations, agents and apps. He is also migrating DemandNXT's own website from legacy WordPress to a codebase built with Astro.",
         ],
       },
       {
@@ -106,7 +106,7 @@ export const profileDocs: Record<string, Doc> = {
         // start date is the fact, and it stays.
         h: "Everything here is checkable",
         p: [
-          "Building with LLMs since the early ChatGPT days, promoted from AI Workflow Engineer to AI Engineer at DemandNXT, and leading its AI engineering today. The public work runs from OpenReachOut, an agentic product on one Rust core, to Octo, a live multi-agent research workspace with 140 backend tests.",
+          "Building with LLMs since the early ChatGPT days, promoted to AI Engineer at DemandNXT, and leading its AI engineering today. The public work runs from OpenReachOut, an agentic product on one Rust core, to Octo, a live multi-agent research workspace with 140 backend tests.",
           "Everything stated here is checkable. Most projects are public repositories (the two internal ones, the Multi-Brand Audit Platform and the Creative-Ops Pipeline, say so on their pages), the live ones can be opened, and where a number appears it traces to something that can be read rather than taken on trust.",
         ],
       },
