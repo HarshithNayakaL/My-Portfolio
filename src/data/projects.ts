@@ -121,16 +121,6 @@ export const projects: Project[] = [
     hasCaseStudy: true,
   },
   {
-    slug: "craftconnect",
-    title: "CraftConnect",
-    kicker: "Multi-modal artisan assistant",
-    outcome:
-      "A multi-modal assistant that lets artisans run an online storefront by talking and showing, not typing.",
-    tags: ["Voice + Vision", "Gemini", "Google Cloud", "Product lead"],
-    links: [{ label: "GitHub", href: "https://github.com/HarshithNayakaL/craftconnect" }],
-    hasCaseStudy: true,
-  },
-  {
     slug: "brand-audit-platform",
     title: "Multi-Brand Audit Platform",
     kicker: "Internal tooling, in production",
@@ -196,21 +186,6 @@ export const projects: Project[] = [
     tags: ["n8n", "Slack", "Google Sheets", "Data checks"],
     links: [
       { label: "GitHub", href: "https://github.com/HarshithNayakaL/slack-weekly-report-bot-n8n" },
-    ],
-    hasCaseStudy: true,
-  },
-  {
-    slug: "replydesk",
-    title: "ReplyDesk",
-    kicker: "WhatsApp lead agent",
-    outcome:
-      "An interactive prototype of a WhatsApp lead agent: simulate an inbound lead and watch it get a first reply in ~8 seconds, with a live dashboard for the lead feed, pipeline, and response-time KPIs.",
-    tags: ["WhatsApp", "Lead automation", "Real-time dashboard", "Agent"],
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/HarshithNayakaL/Whatsapp-Agent-Dashboard",
-      },
     ],
     hasCaseStudy: true,
   },

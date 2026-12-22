@@ -1,15 +1,15 @@
 {
   "group:home": {
-    "modified": "2026-12-15T07:10:57Z",
-    "fingerprint": "b1c98262ee993562"
+    "modified": "2026-12-22T03:02:54Z",
+    "fingerprint": "d1a484595486ac4d"
   },
   "group:work": {
-    "modified": "2026-12-15T07:10:57Z",
-    "fingerprint": "96b3919c893996fd"
+    "modified": "2026-12-22T03:02:54Z",
+    "fingerprint": "172711f1fc3a5c45"
   },
   "group:guides": {
-    "modified": "2026-12-15T07:10:57Z",
-    "fingerprint": "c5d755d3998a99f8"
+    "modified": "2026-12-22T03:02:54Z",
+    "fingerprint": "338c3acf9980784c"
   },
   "group:legal": {
     "modified": "2026-10-12T03:21:37Z",
@@ -18,10 +18,6 @@
   "group:profile": {
     "modified": "2026-12-15T07:10:57Z",
     "fingerprint": "7d43638aa29eb9b6"
-  },
-  "/work/craftconnect": {
-    "modified": "2026-10-10T20:41:31Z",
-    "fingerprint": "d65176aed18d3bac"
   },
   "/work/creative-ops-pipeline": {
     "modified": "2026-09-23T04:34:49Z",
@@ -50,10 +46,6 @@
   "/work/cannon": {
     "modified": "2026-10-14T03:27:25Z",
     "fingerprint": "59086347f86c0796"
-  },
-  "/work/replydesk": {
-    "modified": "2026-10-14T03:27:25Z",
-    "fingerprint": "c624c64c7015a3ad"
   },
   "/work/spectra": {
     "modified": "2026-10-10T20:41:31Z",
@@ -84,8 +76,8 @@
     "fingerprint": "4f12cb897e8883eb"
   },
   "/guides/grounded-llm-answers": {
-    "modified": "2026-10-29T10:04:21Z",
-    "fingerprint": "7c574fc99ffb7a6a"
+    "modified": "2026-12-22T03:02:54Z",
+    "fingerprint": "4b82cba62a9a3231"
   },
   "/guides/llm-apps-without-api-keys": {
     "modified": "2026-12-03T03:36:27Z",

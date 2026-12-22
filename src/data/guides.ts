@@ -151,9 +151,9 @@ export const guides: Guide[] = [
         h: "Read the source instead of the model's memory",
         p: [
           "A model asked about a company recalls a stereotype of its category rather than the company itself. BrandForge doesn't ask: a bounded crawl reads the brand's own site, and every conclusion Gemini 3.8 Flash draws from it is tagged observed, meaning backed by a specific piece of evidence on a specific page, or inferred, meaning the model generalised. The interface shows that distinction instead of flattening it, so a reviewer can see which claims are grounded.",
-          "CraftConnect applies the same idea to two inputs. A product photo and a spoken description are analysed separately and then reconciled; when they disagree, say the voice says silk but the image reads cotton, the system surfaces the conflict rather than silently guessing.",
+          "OpenReachOut applies it to people. Its LinkedIn lookup gathers the person's recent posts, their company and its news before anything is written, and each opener it drafts must name the post, news item or page it draws on. With no posts or news to go on, it personalises from role and company alone rather than pretend to have read anything.",
         ],
-        from: ["brandforge", "craftconnect"],
+        from: ["brandforge", "openreachout"],
       },
       {
         h: "Every claim keeps its evidence",
@@ -189,9 +189,9 @@ export const guides: Guide[] = [
       {
         h: "The output has a fixed shape, and it's checked",
         p: [
-          "CraftConnect doesn't ask a model to write a listing. It asks it to fill a defined structure: title, description, category, tags and price band, which is what makes the result usable by the rest of the app instead of a paragraph someone still has to parse. The Creative-Ops Pipeline treats the requested schema as a hope rather than a guarantee and validates every output before acting on it.",
+          "OpenReachOut doesn't ask a model whether a lead is a good fit. It asks Gemini Decision 1 three typed questions, a match probability, a fit score from 0 to 3 and a confidence, and gets numbers back rather than prose; a missing, malformed or out-of-range answer cannot approve a paid step. The Creative-Ops Pipeline treats the requested schema as a hope rather than a guarantee and validates every output before acting on it.",
         ],
-        from: ["craftconnect", "creative-ops-pipeline"],
+        from: ["openreachout", "creative-ops-pipeline"],
       },
       {
         h: "When grounding fails, say so",

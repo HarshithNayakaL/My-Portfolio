@@ -173,6 +173,9 @@ for (const [route, s] of pages) {
 // ---- facts that must read the same everywhere
 const STALE = [
   [/\/work\/ai-notes|\bAI Notes\b|IJRTMR|10\.59256/, "AI Notes and its paper were removed (410)"],
+  // Removed as not strong enough to show, at the owner's request; the
+  // hackathon went with CraftConnect, its only remaining mention.
+  [/\/work\/(craftconnect|replydesk)|\bCraftConnect\b|\bReplyDesk\b|Gen AI Exchange|\bhackathon\b/i, "CraftConnect and ReplyDesk were removed (410)"],
   [/blogspace|BlogSpace/, "BlogSpace was retired (410)"],
   [/seo-command-center/, "the old audit-platform URL only redirects"],
   [/select freelance/, "availability wording changed"],

@@ -153,9 +153,9 @@ fix the cause — do not weaken the check.
   out of every surface (pages, twins, llms.txt, JSON-LD, the API): education
   of any kind, a start year ("building since 2022" invited the arithmetic;
   the framing is "building with LLMs since the early ChatGPT days",
-  `aiSince` in `About.tsx`), the Gen AI Exchange hackathon as identity (it
-  stays on the CraftConnect case study as that project's context, not in the
-  hero, facts, FAQ or Person `award`), the research paper, any pay figure,
+  `aiSince` in `About.tsx`), any hackathon (CraftConnect, its project, was
+  removed with ReplyDesk in December 2026 as not strong enough to show; both
+  answer 410 and check-site fails if either returns), the research paper, any pay figure,
   and joining or promotion dates. The promotion is stated ("promoted to AI
   Engineer") without naming the title it started from. Client work is stated
   (`clientWork`) without naming a client, a result or a number: the projects

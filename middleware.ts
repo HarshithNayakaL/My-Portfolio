@@ -73,10 +73,8 @@ const PROJECT_SLUGS = new Set([
   "brandforge",
   "brand-audit-platform",
   "creative-ops-pipeline",
-  "craftconnect",
   "maestro",
   "cannon",
-  "replydesk",
   "nova-ai",
   "octo",
   "airtable-ai-company-briefs",
@@ -94,11 +92,9 @@ const CASE_STUDY_SLUGS = new Set([
   "openreachout",
   "spectra",
   "personal-os-mcp",
-  "craftconnect",
   "brandforge",
   "brand-audit-platform",
   "creative-ops-pipeline",
-  "replydesk",
   "cannon",
   "nova-ai",
   "maestro",
@@ -1468,10 +1464,10 @@ async function handleAsk(request: Request, url: URL): Promise<Response> {
  * Mode audit in September 2026 was still describing BlogSpace from it. 410
  * says the page is gone on purpose, which is the fastest way out of the index.
  * A renamed page (seo-command-center -> brand-audit-platform) keeps its 301.
- * AI Notes left in December 2026, when the portfolio narrowed to its
- * strongest work.
+ * AI Notes, CraftConnect and ReplyDesk left in December 2026, when the
+ * portfolio narrowed to its strongest work.
  */
-const RETIRED = /^\/work\/(blogspace|ai-notes)(\/index\.md|\.md)?$/;
+const RETIRED = /^\/work\/(blogspace|ai-notes|craftconnect|replydesk)(\/index\.md|\.md)?$/;
 
 function gone(): Response {
   const body =

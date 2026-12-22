@@ -42,10 +42,6 @@ export const faqs: { q: string; a: string }[] = [
     a: "Yes. At DemandNXT I build AI systems for marketing and creative teams, and the shape is usually the same: a brief goes in, content comes out, and most of the work is the checking in between. The public projects here show that pattern. The Creative-Ops Pipeline is about 90 n8n nodes that send each request to the right model, force the output into a fixed structure and stop bad output at QA gates instead of shipping it. BrandForge goes further: it reads a brand from its own website, generates a six-shot campaign, and repairs or blocks any image that doesn't match the real product.",
   },
   {
-    q: "Can you build a WhatsApp bot for my business?",
-    a: "I've built the front half of one. ReplyDesk is an interactive prototype of a WhatsApp lead agent that answers every new lead in about eight seconds, with a live dashboard for the lead feed, pipeline and response times. It isn't connected to WhatsApp in production yet, and the case study says so plainly.",
-  },
-  {
     q: "What's the difference between an AI engineer and a regular backend developer?",
     a: "Mostly what happens when things go wrong. A normal backend either works or throws an error; a model always gives you an answer, including when it's wrong. So on top of the usual building, the job is sending each request to the right model, checking output instead of trusting it, having a second model verify the first, and making the hundredth run behave like the first.",
   },
