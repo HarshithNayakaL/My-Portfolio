@@ -868,12 +868,12 @@ let MCP_TOOLS, DOCS_MCP_TOOLS, MCP_ICONS, MCP_VERSIONS, A2A_SKILLS, A2A_VERSIONS
 // negotiation rule, so the card is generated from the code that serves the
 // tools rather than from a second list that could drift.
 {
-  const { transformSync } = await import("esbuild");
+  const { stripTypeScriptTypes } = await import("node:module");
   const src = (await readFile(join(ROOT, "middleware.ts"), "utf8")).replace(
     /^import[^;]+from "@vercel\/edge";$/m,
     "const rewrite = () => {}, next = () => {};",
   );
-  const js = transformSync(src, { loader: "ts", format: "esm" }).code;
+  const js = stripTypeScriptTypes(src);
   ({ MCP_TOOLS, DOCS_MCP_TOOLS, MCP_ICONS, MCP_VERSIONS, A2A_SKILLS, A2A_VERSIONS, NLWEB_VERSION } = await import(
     `data:text/javascript;base64,${Buffer.from(js).toString("base64")}`
   ));

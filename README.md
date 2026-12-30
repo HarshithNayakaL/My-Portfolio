@@ -16,10 +16,10 @@ The visual design and the rules that keep it consistent are in
 
 ## Stack
 
-- Vite + React 18 + TypeScript
+- Vite 8 + React 19 + TypeScript 7, on Node 26
 - Tailwind CSS v4 (`@tailwindcss/vite`); all theme tokens live in `src/index.css`
 - React Router for case-study and legal routes
-- Self-hosted fonts via `@fontsource`: Inter Variable (body and labels), Instrument
+- Self-hosted fonts in `public/fonts`: Inter Variable (body and labels), Instrument
   Serif (display headings), Poppins (hero headline) — served from `public/fonts`, preloaded in `index.html`
 - Phosphor icons
 - `@bible-strong/avatar-core` for the mascot's geometry

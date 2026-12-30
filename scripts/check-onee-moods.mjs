@@ -10,7 +10,7 @@
  * Run with `npm run verify:onee`.
  */
 import { readFileSync } from "node:fs";
-import { transformSync } from "esbuild";
+import { stripTypeScriptTypes } from "node:module";
 
 const root = new URL("../", import.meta.url);
 const definition = JSON.parse(readFileSync(new URL("src/data/onee.avatar.json", root), "utf8"));
@@ -18,7 +18,7 @@ const definition = JSON.parse(readFileSync(new URL("src/data/onee.avatar.json", 
 // oneeBehaviour imports nothing at runtime — only a type — so stripping the
 // types leaves a module Node can import directly.
 const source = readFileSync(new URL("src/lib/oneeBehaviour.ts", root), "utf8");
-const js = transformSync(source, { loader: "ts", format: "esm" }).code;
+const js = stripTypeScriptTypes(source);
 const { readMood } = await import(
   `data:text/javascript;base64,${Buffer.from(js).toString("base64")}`
 );

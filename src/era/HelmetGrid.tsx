@@ -34,7 +34,7 @@ export default function HelmetGrid() {
             height={H}
             decoding="async"
             // The page's text and photo come first; these are decoration.
-            {...{ fetchpriority: "low" }}
+            fetchPriority="low"
             className="hg-helmet"
           />
           {/* The label lives in attributes and CSS draws it: as text, Google's

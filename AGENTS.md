@@ -138,6 +138,12 @@ fix the cause — do not weaken the check.
 - Don't turn on Vercel's AI-bot blocking or bot protection for the whole
   site: it shuts out the answer engines the agent surface exists for.
 - `npm audit` should report nothing. `/.well-known/security.txt` is generated.
+- Keep every package and Node on the latest release (`npm outdated`; Node is
+  the current LTS, `engines` in `package.json`). Two limits. `.npmrc` refuses
+  releases under three days old, because hijacked npm releases are usually
+  pulled within that time. And `@bible-strong/avatar-core` stays pinned at
+  0.1.0: version 1 drops each character's own expressions and animations, so
+  upgrading would delete Onee's.
 
 ## Git
 

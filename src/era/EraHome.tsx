@@ -56,7 +56,7 @@ const collections = [
  * prerendered HTML has no reveal class, so without JavaScript everything is
  * simply there.
  */
-function useSectionReveal(root: React.RefObject<HTMLElement>) {
+function useSectionReveal(root: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = root.current;
     if (!el || typeof IntersectionObserver === "undefined") return;

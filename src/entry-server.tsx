@@ -64,6 +64,11 @@ export function render(url: string): Promise<string> {
         <App />
       </StaticRouter>,
       {
+        // React 19 moves any Suspense boundary over this size out of place,
+        // into a hidden div an inline script swaps in. That is for streaming;
+        // here it left the page's content hidden without JavaScript (and the
+        // CSP blocks the script). Everything stays where it belongs instead.
+        progressiveChunkSize: Number.MAX_SAFE_INTEGER,
         onAllReady() {
           pipe(sink);
         },

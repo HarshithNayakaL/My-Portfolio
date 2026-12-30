@@ -10,13 +10,13 @@
  * Run with `npm run verify:negotiation`.
  */
 import { readFileSync } from "node:fs";
-import { transformSync } from "esbuild";
+import { stripTypeScriptTypes } from "node:module";
 
 const root = new URL("../", import.meta.url);
 const src = readFileSync(new URL("middleware.ts", root), "utf8")
   // The decision is pure; the Vercel runtime import around it is not needed.
   .replace(/^import[^;]+from "@vercel\/edge";$/m, "const rewrite = () => {}, next = () => {};");
-const js = transformSync(src, { loader: "ts", format: "esm" }).code;
+const js = stripTypeScriptTypes(src);
 const { servesMarkdown } = await import(
   `data:text/javascript;base64,${Buffer.from(js).toString("base64")}`
 );
