@@ -32,7 +32,7 @@ export const projects: Project[] = [
     title: "OpenReachOut",
     kicker: "Agentic B2B outreach, one Rust core",
     outcome:
-      "Describe who you want to reach, or paste one LinkedIn profile: agents find the people, their emails and phones, score the fit, research the company and draft openers that cite a real post. Every paid step waits for your confirmation and a spending ceiling, and nothing is ever sent for you.",
+      "Describe who you want to reach, or paste one LinkedIn profile: agents find the people, their emails and phones, score the fit, research the company and draft openers that cite a real post, then the emails you confirm go out from your own Gmail. Every paid step waits for your confirmation and a spending ceiling.",
     tags: ["Rust + WebAssembly", "Cloudflare Workers", "LinkedIn lookup", "Agent workflow"],
     links: [
       { label: "Live app", href: "https://openreachout.harshith29124.workers.dev/" },

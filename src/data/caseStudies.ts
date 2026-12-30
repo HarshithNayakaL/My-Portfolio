@@ -586,7 +586,7 @@ const openreachout: CaseStudy = {
   kicker: "Agentic B2B outreach",
   searchKicker: "Agentic lead research and email drafting",
   outcome:
-    "Describe who you want to reach, or paste one LinkedIn profile, and get real leads with their evidence, verified contact details and personal openers in the model you choose. Agents do the work; every paid step waits for a confirmation and a spending ceiling, and nothing is sent for you.",
+    "Describe who you want to reach, or paste one LinkedIn profile, and get real leads with their evidence, verified contact details and personal openers in the model you choose, sent from your own Gmail once you confirm. Agents do the work; every paid step waits for a confirmation and a spending ceiling.",
   inProgress:
     "Still being built out. The app's acceptance report (1 December 2026) records the provider integrations tested against local HTTP fixtures and no paid provider call; it has not been updated since, so live data quality is not verified here. The security checks below were run against the deployed Worker.",
   meta: [
@@ -597,11 +597,11 @@ const openreachout: CaseStudy = {
     { label: "Status", value: "Live on Cloudflare, sign-in with Google or a password" },
   ],
   problem: [
-    "Outbound research is two bad options. Do it by hand in a spreadsheet and a chatbot, and every lead costs twenty minutes of copying. Hand it to a sales-engagement suite, and it connects to your mailbox, sends on a schedule, and spends on lookups you never looked at.",
+    "Outbound research is two bad options. Do it by hand in a spreadsheet and a chatbot, and every lead costs twenty minutes of copying. Hand it to a sales-engagement suite, and it sends on a schedule and spends on lookups you never looked at.",
     "An agentic version has its own failure modes. People search and email finding are billed per call, so a retried request can charge twice. A model that scores fit sounds confident whether or not it is. And an agent that researches a company returns suggestions, not facts, which must never reach an email unread.",
   ],
   build: [
-    "OpenReachOut takes a plain-language brief, such as founders of B2B SaaS startups in India with 10 to 50 people, and runs it through four steps. Find searches Treg's people data with strict filters under a ceiling you confirm. Score optionally sends each candidate to Gemini Decision 1, which answers three typed questions: match probability, fit from 0 to 3, and confidence. Enrich looks up business emails only for the shortlist you pick. Draft writes a personal introduction with OpenAI, Gemini, Claude or any OpenAI-compatible model, and you edit it, then copy it, export CSV, or open it in Gmail, Outlook or your mail app.",
+    "OpenReachOut takes a plain-language brief, such as founders of B2B SaaS startups in India with 10 to 50 people, and runs it through four steps. Find searches Treg's people data with strict filters under a ceiling you confirm. Score optionally sends each candidate to Gemini Decision 1, which answers three typed questions: match probability, fit from 0 to 3, and confidence. Enrich looks up business emails only for the shortlist you pick. Draft writes a personal introduction with OpenAI, Gemini, Claude or any OpenAI-compatible model, and you edit it, then send it from your connected Gmail, copy it, export CSV, or open it in Gmail, Outlook or your mail app.",
     "Around that loop sit the lead tools. Phone lookup finds a number, checks the line is live and, when the lead has a LinkedIn link, checks the number belongs to that person. Company profiles pull one Crunchbase record per company: description, headquarters, headcount, founding year, funding and industries. LinkedIn lookup starts from a single profile link and gathers the person, their recent posts, their company and its news, an optional work email and the company homepage, then has Gemini write three openers (warm, direct and a question), each naming the post, news item or page it draws on. Every paid job shows live progress, cancel and resume, a call-by-call timeline and what each provider actually charged.",
     "Before drafting, an Antigravity agent can research up to five companies in the background, restricted to Google Search and URL Context, with no access to the app's keys, files or mailbox. Its notes and sources come back for review: you edit them and approve them, and unapproved notes never enter a drafting request.",
     "One Rust crate holds the business rules: the brief interpreter, validation, Treg request bodies, the qualification policy and scoring, AI request bodies and response parsing, compose links and CSV safety. It compiles to WebAssembly inside a TypeScript Cloudflare Worker that owns the routes, sign-in, the D1 database and the background job runner; the original single-process build, the same crate compiled natively into an Axum server on SQLite, stays on its own branch for running locally. The React frontend (Vite, Tailwind v4, shadcn components on Base UI) serves both.",
@@ -644,7 +644,7 @@ const openreachout: CaseStudy = {
       title: "Draft",
       nodes: [
         { id: "draft", label: "Drafting model", detail: "OpenAI, Gemini, Claude or compatible", kind: "model" },
-        { id: "handoff", label: "Your email app", detail: "Compose link or CSV, never sent", kind: "output" },
+        { id: "handoff", label: "Your Gmail", detail: "Sent once you confirm, or CSV", kind: "output" },
       ],
     },
   ],
@@ -678,8 +678,8 @@ const openreachout: CaseStudy = {
       body: "Password guessing is capped at 5 attempts a minute per address and 60 overall, so an attacker can't lock the owner out. Sessions are random tokens stored hashed, last 8 hours and travel in an HttpOnly, SameSite=Strict __Host- cookie; changing the password or the Google client secret ends every session at once. Google sign-in uses OpenID Connect with PKCE and a state check, and admits only verified emails on an allowlist. The Gemini features have daily caps: 100 spam checks and 50 LinkedIn lookups.",
     },
     {
-      title: "Nothing sends, and demo data can't pass for live",
-      body: "There is no mailbox connection and no sending engine: a draft opens as a Gmail, Outlook or mailto compose link, or exports as CSV with spreadsheet formulas escaped. The labelled demo returns at most six fictional people at reserved .example domains and makes no provider calls; demo and live are never silently swapped, and a list keeps its original mode for good.",
+      title: "Sending is confirmed, and demo data can't pass for live",
+      body: "Gmail connects with send-only access, so the app can't read your mail. Every send is a batch you confirm: emails go out one at a time from your own address, under a daily cap, and a do-not-contact list is always skipped. An email whose outcome is unknown after a crash is never sent again automatically. A draft can also open as a Gmail, Outlook or mailto compose link, or export as CSV with spreadsheet formulas escaped. The labelled demo returns at most six fictional people at reserved .example domains and makes no provider calls; demo and live are never silently swapped, and a list keeps its original mode for good.",
     },
   ],
   results: [

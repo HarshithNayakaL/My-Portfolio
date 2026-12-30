@@ -87,7 +87,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can an AI agent do sales prospecting without running up costs or spamming people?",
-    a: "Yes, if every paid step needs a yes and nothing sends on its own. In my OpenReachOut, agents find people with Treg, Gemini scores their fit and a research agent gathers company context, but each paid step is a separate job under a spending ceiling the server enforces, a retried request reuses its idempotency key so nothing is charged twice, and drafts open in your own email app. There is no mailbox connection at all.",
+    a: "Yes, if every paid step and every send needs a yes. In my OpenReachOut, agents find people with Treg, Gemini scores their fit and a research agent gathers company context, but each paid step is a separate job under a spending ceiling the server enforces, a retried request reuses its idempotency key so nothing is charged twice, and the emails you confirm go out one at a time from your own Gmail. The app's access to it is send-only, so it can't read your mail.",
   },
   {
     q: "Do you use LLM-as-a-judge to evaluate AI output?",
