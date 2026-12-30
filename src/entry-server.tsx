@@ -8,13 +8,12 @@ import App from "./App";
 // and one bundle for the build step to import.
 export { routeSeo, allRoutes, ORIGIN } from "./data/seo";
 export { caseStudies } from "./data/caseStudies";
-export { guides } from "./data/guides";
 export { projects, NAME, EMAIL, GITHUB, LINKEDIN, SITE_REPO } from "./data/projects";
 export { agentSkills } from "./data/skills";
 // Page copy the markdown versions are generated from. Re-exported rather than
-// retyped so /work/maestro/index.md and the rendered page can never disagree.
+// retyped so /work/octo/index.md and the rendered page can never disagree.
 export { faqs } from "./components/Faq";
-export { facts, aiSince, clientWork, availability, headlineRole, experience, identitySentence, pitch, stack, stackList, stackSentence } from "./components/About";
+export { facts, availability, headlineRole, experience, identitySentence, onGitHub, pitch, stack, stackList, stackSentence } from "./components/About";
 export { approach, approachLead } from "./data/approach";
 export { tiles as capabilities } from "./components/Capabilities";
 export { legalDocs, LEGAL_UPDATED } from "./pages/Legal";

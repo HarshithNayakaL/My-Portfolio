@@ -1,86 +1,26 @@
 {
   "group:home": {
-    "modified": "2026-12-30T14:47:11Z",
-    "fingerprint": "9937eb6b1371828d"
+    "modified": "2026-12-30T15:04:19Z",
+    "fingerprint": "43c46a4a37348c5b"
   },
   "group:work": {
-    "modified": "2026-12-30T14:47:11Z",
-    "fingerprint": "e918ad4c2667f2dd"
-  },
-  "group:guides": {
-    "modified": "2026-12-30T14:47:11Z",
-    "fingerprint": "4fcd13062031964c"
+    "modified": "2026-12-30T15:04:19Z",
+    "fingerprint": "8430d3a8f4bb3ef4"
   },
   "group:legal": {
     "modified": "2026-10-12T03:21:37Z",
     "fingerprint": "b9eab21200aaf9b3"
   },
   "group:profile": {
-    "modified": "2026-12-15T07:10:57Z",
-    "fingerprint": "7d43638aa29eb9b6"
-  },
-  "/work/creative-ops-pipeline": {
-    "modified": "2026-09-23T04:34:49Z",
-    "fingerprint": "fb28197dfd8f39c1"
-  },
-  "/work/brandforge": {
-    "modified": "2026-10-10T19:27:37Z",
-    "fingerprint": "d4b50336ac400e8b"
-  },
-  "/work/brand-audit-platform": {
-    "modified": "2026-09-28T03:47:33Z",
-    "fingerprint": "d0f2a1969dd5da4f"
-  },
-  "/work/nova-ai": {
-    "modified": "2026-11-15T08:27:12Z",
-    "fingerprint": "c3500dcd6cb9dce8"
+    "modified": "2026-12-30T15:04:19Z",
+    "fingerprint": "964e71f5243a22ba"
   },
   "/work/openreachout": {
-    "modified": "2026-12-30T14:47:11Z",
-    "fingerprint": "57633d4e10eac05f"
-  },
-  "/work/maestro": {
-    "modified": "2026-10-29T08:15:51Z",
-    "fingerprint": "b4e2332b665b83ef"
-  },
-  "/work/cannon": {
-    "modified": "2026-10-14T03:27:25Z",
-    "fingerprint": "59086347f86c0796"
-  },
-  "/work/spectra": {
-    "modified": "2026-10-10T20:41:31Z",
-    "fingerprint": "5dcdf624bb5bcd26"
-  },
-  "/work/personal-os-mcp": {
-    "modified": "2026-10-30T05:51:46Z",
-    "fingerprint": "72e500b625e6f176"
+    "modified": "2026-12-30T15:04:19Z",
+    "fingerprint": "597ff22b1fd179ed"
   },
   "/work/octo": {
-    "modified": "2026-11-30T15:29:45Z",
-    "fingerprint": "6c57e7a1180d0088"
-  },
-  "/work/airtable-ai-company-briefs": {
-    "modified": "2026-10-04T16:52:10Z",
-    "fingerprint": "bad10466b3b80f5f"
-  },
-  "/work/youtube-scraper-google-sheets": {
-    "modified": "2026-10-04T16:52:10Z",
-    "fingerprint": "d2b6829664a15f24"
-  },
-  "/work/slack-weekly-report-bot": {
-    "modified": "2026-10-04T16:52:10Z",
-    "fingerprint": "7d47094152ececba"
-  },
-  "/guides/production-ready-llm-agents": {
-    "modified": "2026-10-29T10:04:21Z",
-    "fingerprint": "4f12cb897e8883eb"
-  },
-  "/guides/grounded-llm-answers": {
-    "modified": "2026-12-22T03:02:54Z",
-    "fingerprint": "4b82cba62a9a3231"
-  },
-  "/guides/llm-apps-without-api-keys": {
-    "modified": "2026-12-03T03:36:27Z",
-    "fingerprint": "db476bda763bf113"
+    "modified": "2026-12-30T15:04:19Z",
+    "fingerprint": "868a5893539c0437"
   }
 }

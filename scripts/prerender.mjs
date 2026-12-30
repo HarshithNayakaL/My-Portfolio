@@ -33,7 +33,6 @@ const {
   allRoutes,
   ORIGIN,
   caseStudies,
-  guides,
   projects,
   NAME,
   EMAIL,
@@ -62,15 +61,15 @@ let template = await readFile(join(DIST, "index.html"), "utf8");
 // UTC, so a timestamp near midnight names the same month on every machine.
 const monthYear = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 
-// The homepage's work cards load their screenshots from /era/shots/, a copy
+// The homepage loads its product screenshots from /era/shots/, a copy
 // of the same hashed files under the path robots.txt keeps out of Google
 // Images: with them indexable, Google showed a project screenshot instead of
 // the profile photo for questions about the owner. Case study pages keep
 // /shots/, where the screenshot is the right image.
 await mkdir(join(DIST, "era/shots"), { recursive: true });
 for (const cs of Object.values(caseStudies)) {
-  const file = cs.shot && (cs.shot.small ?? cs.shot.src);
-  if (file) await copyFile(join(DIST, file), join(DIST, "era", file));
+  // The full-size file: the homepage draws it across the whole column.
+  if (cs.shot) await copyFile(join(DIST, cs.shot.src), join(DIST, "era", cs.shot.src));
   // The homepage's slideshow of the lead project, same reasoning.
   for (const g of cs.gallery ?? []) {
     for (const f of [g.src, g.small]) await copyFile(join(DIST, f), join(DIST, "era", f));
@@ -116,12 +115,12 @@ for (const cs of Object.values(caseStudies)) {
   }
 }
 
-// ------------------------------- generate the Selected-work ItemList schema
+// ------------------------------- generate the products ItemList schema
 //
 // This used to be a hand-maintained array in index.html duplicating
 // `projects`, and it rotted exactly the way a duplicated list does: it still
-// advertised /work/creative-ops-pipeline to search engines after that route
-// had been retired, so the structured data pointed at a redirect. It is now
+// advertised a retired project to search engines after its route
+// was gone, so the structured data pointed at a redirect. It is now
 // generated from the same array the page renders, in the same order, and
 // cannot disagree with it.
 {
@@ -133,7 +132,7 @@ for (const cs of Object.values(caseStudies)) {
       url: `${ORIGIN}/work/${p.slug}`,
       name: `${p.title} — ${p.outcome.replace(/\s+/g, " ").trim()}`,
     }));
-  const list = { "@type": "ItemList", name: "Selected work", itemListElement: items };
+  const list = { "@type": "ItemList", name: "Products", itemListElement: items };
   if (!template.includes('"__ITEMLIST__"')) {
     throw new Error("prerender: __ITEMLIST__ marker missing from index.html");
   }
@@ -219,7 +218,6 @@ function jsonLdFor(path, seo) {
   const personId = `${ORIGIN}/#person`;
   const slug = path.startsWith("/work/") ? path.slice("/work/".length) : null;
   const cs = slug ? caseStudies[slug] : null;
-  const guide = path.startsWith("/guides/") ? guides.find((g) => `/guides/${g.slug}` === path) : null;
 
   // Two levels: every page here sits directly under the homepage. This used
   // to insert a middle level named "Work" for case studies and "Legal" for
@@ -234,7 +232,7 @@ function jsonLdFor(path, seo) {
       {
         "@type": "ListItem",
         position: 2,
-        name: cs ? cs.title : guide ? guide.title : profileDoc ? profileDoc.title : seo.title.split(" | ")[0],
+        name: cs ? cs.title : profileDoc ? profileDoc.title : seo.title.split(" | ")[0],
         item: seo.canonical,
       },
     ],
@@ -336,41 +334,6 @@ function jsonLdFor(path, seo) {
     });
   }
 
-  if (guide) {
-    graph.unshift({
-      "@type": "Article",
-      "@id": `${seo.canonical}#article`,
-      headline: guide.title,
-      name: guide.title,
-      description: guide.summary,
-      author: { "@id": personId },
-      mainEntityOfPage: seo.canonical,
-      url: seo.canonical,
-      inLanguage: "en",
-      datePublished: guide.published,
-      dateModified: contentDate(path),
-      isPartOf: { "@id": `${ORIGIN}/#website` },
-      // The case studies each section is taken from, as the page links them.
-      citation: [...new Set(guide.sections.flatMap((s) => s.from))].map((s) => ({
-        "@type": "CreativeWork",
-        name: caseStudies[s].title,
-        url: `${ORIGIN}/work/${s}`,
-      })),
-      image: { "@type": "ImageObject", url: `${ORIGIN}/og-image.png`, width: 1200, height: 630 },
-    });
-    graph.push({
-      "@type": "FAQPage",
-      "@id": `${seo.canonical}#questions`,
-      url: seo.canonical,
-      mainEntity: guide.questions.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    });
-    graph.unshift({ "@type": "Person", "@id": personId, name: NAME, url: `${ORIGIN}/` });
-  }
-
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 }
 
@@ -458,8 +421,8 @@ function applySeo(html, path, seo, appHtml) {
 //
 // llms.txt v2 asks for a clean markdown version of any page an agent might
 // need, served at the page's own URL. Routes here have no file extension, so
-// the spec's rule for those applies: append index.md. /work/maestro therefore
-// answers at /work/maestro/index.md.
+// the spec's rule for those applies: append index.md. /work/octo therefore
+// answers at /work/octo/index.md.
 //
 // These are generated from the same modules the React pages render from, so a
 // page and its markdown twin cannot drift apart.
@@ -494,7 +457,7 @@ function caseStudyBody(cs, depth) {
     for (const item of cs.howItWorks) L.push(`**${item.title}**`, "", item.body, "");
   }
   if (cs.results?.length) {
-    L.push(`${h} What it changed`, "");
+    L.push(`${h} Where it stands`, "");
     for (const r of cs.results) L.push(`**${r.label}:** ${r.body}`, "");
   }
   if (cs.questions?.length) {
@@ -516,35 +479,6 @@ function caseStudyBody(cs, depth) {
   return L;
 }
 
-/** Guide body, with headings starting at `depth`. Every case study a section
- *  draws on is linked as markdown, so an agent can follow a claim to its
- *  source without leaving the agent-readable surface. */
-function guideBody(g, depth) {
-  const h = "#".repeat(depth);
-  const md = (slug) => `[${caseStudies[slug].title}](${ORIGIN}/work/${slug}/index.md)`;
-  return [
-    ...g.sections.flatMap((s) => [
-      `${h} ${s.h}`,
-      "",
-      ...s.p.flatMap((p) => [p, ""]),
-      ...(s.table
-        ? [
-            `${s.table.caption}:`,
-            "",
-            `| ${s.table.head.join(" | ")} |`,
-            `| ${s.table.head.map(() => "---").join(" | ")} |`,
-            ...s.table.rows.map((r) => `| ${r.join(" | ")} |`),
-            "",
-          ]
-        : []),
-      ...(s.from.length ? [`From the case ${s.from.length > 1 ? "studies" : "study"}: ${s.from.map(md).join(", ")}.`, ""] : []),
-    ]),
-    `${h} Questions this answers`,
-    "",
-    ...g.questions.flatMap((q) => [`${h}# ${q.q}`, "", q.a, ""]),
-  ];
-}
-
 function markdownFor(path, seo) {
   const abs = (p) => `${ORIGIN}${p}`;
   const slug = path.startsWith("/work/") ? path.slice("/work/".length) : null;
@@ -560,20 +494,6 @@ function markdownFor(path, seo) {
       `Canonical page: ${seo.canonical}`,
       "",
       ...caseStudyBody(cs, 2),
-    ].join("\n");
-  }
-
-  const guide = path.startsWith("/guides/") ? guides.find((g) => `/guides/${g.slug}` === path) : null;
-  if (guide) {
-    return [
-      `# ${guide.title}`,
-      "",
-      `> ${guide.summary}`,
-      "",
-      `Guide by ${NAME}, ${headlineRole}, Bengaluru, India.`,
-      `Canonical page: ${seo.canonical}`,
-      "",
-      ...guideBody(guide, 2),
     ].join("\n");
   }
 
@@ -659,11 +579,11 @@ function markdownFor(path, seo) {
     "",
     ...approach.flatMap((st, i) => [`${i + 1}. **${st.title}.** ${st.body} (From: ${st.from.map((sl) => `[${caseStudies[sl].title}](${abs(mdPathFor(`/work/${sl}`))})`).join(", ")}.)`]),
     "",
-    "## What I build",
+    "## Work with me",
     "",
     ...capabilities.map((c) => `- **${c.title}:** ${c.body}`),
     "",
-    "## Selected work",
+    "## Products",
     "",
     ...projects.map((p) => {
       const md = p.hasCaseStudy ? abs(mdPathFor(`/work/${p.slug}`)) : null;
@@ -679,6 +599,8 @@ function markdownFor(path, seo) {
         (links ? ` ${links}` : "")
       );
     }),
+    "",
+    `Everything else he has published is on GitHub: ${GITHUB}`,
     "",
     "## Questions worth asking",
     "",
@@ -740,9 +662,6 @@ function frontmatter(path, seo) {
     `last-updated: ${yaml(contentDate(path))}`,
     ...(path.startsWith("/work/") && caseStudies[path.slice(6)]
       ? [`published: ${yaml(caseStudies[path.slice(6)].published)}`]
-      : []),
-    ...(path.startsWith("/guides/")
-      ? [`published: ${yaml(guides.find((g) => `/guides/${g.slug}` === path)?.published ?? "")}`]
       : []),
     `author: ${yaml(NAME)}`,
     // The identity fields an answer engine needs to place this person, on
@@ -815,7 +734,7 @@ for (const path of allRoutes) {
 <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0">That page isn't here.</h1>
 <p style="font-size:1.05rem;line-height:1.6;color:var(--dim,#565b67);margin:0">The address may be mistyped, or the page may have moved. Everything this site publishes is listed below.</p>
 <ul style="list-style:none;padding:0;margin:.5rem 0 0;display:flex;flex-direction:column;gap:.6rem;font-size:1rem">
-<li><a href="/" style="color:var(--accent-ink,#b4530a)">Home</a> — selected work, capabilities and contact</li>
+<li><a href="/" style="color:var(--accent-ink,#b4530a)">Home</a> — products, how to work with me, and contact</li>
 <li><a href="/sitemap.xml" style="color:var(--accent-ink,#b4530a)">/sitemap.xml</a> — every page on this site</li>
 <li><a href="/llms.txt" style="color:var(--accent-ink,#b4530a)">/llms.txt</a> — the index written for agents</li>
 <li><a href="/llms-full.txt" style="color:var(--accent-ink,#b4530a)">/llms-full.txt</a> — every case study in one file</li>
@@ -854,7 +773,7 @@ for (const path of allRoutes) {
 // "Discovered - currently not indexed".
 //
 const priorityFor = (path) =>
-  path === "/" ? "1.0" : path.startsWith("/work/") ? "0.9" : path.startsWith("/guides/") ? "0.8" : "0.3";
+  path === "/" ? "1.0" : path.startsWith("/work/") ? "0.9" : "0.3";
 
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -978,22 +897,6 @@ const full = [
   "",
   ...Object.entries(caseStudies).map(([slug, cs]) =>
     caseStudyMarkdown(slug, cs),
-  ),
-  // The guides: the case studies' shared patterns, by question. Their
-  // sections already link the studies above, so nothing is said twice.
-  ...guides.map((g) =>
-    [
-      `## Guide: ${g.title}`,
-      "",
-      `URL: ${ORIGIN}/guides/${g.slug}`,
-      `Markdown: ${ORIGIN}/guides/${g.slug}/index.md`,
-      "",
-      g.summary,
-      "",
-      ...guideBody(g, 3),
-      "---",
-      "",
-    ].join("\n"),
   ),
   // The FAQ was the one body of text on the site missing from this file,
   // and it is the most answer-shaped text there is: questions in the words

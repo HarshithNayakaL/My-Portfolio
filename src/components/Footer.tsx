@@ -87,8 +87,8 @@ export default function Footer() {
               {NAME}
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-dim">
-              {headlineRole} at DemandNXT — agents, RAG, and production-grade
-              AI systems.
+              {headlineRole} at DemandNXT, and technical partner for AI
+              products, agentic systems and software factories.
             </p>
           </div>
 

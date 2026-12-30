@@ -1,6 +1,5 @@
 import { profileDocs } from "../pages/Profile";
 import { caseStudies } from "./caseStudies";
-import { guides } from "./guides";
 import { NAME } from "./projects";
 
 /** Canonical origin. Every canonical/OG URL is built from this one constant,
@@ -39,12 +38,12 @@ export const routeSeo: Record<string, RouteSeo> = {
     // one query and Google alternated between them. /about now answers who he
     // is, /contact how to hire him; only this page claims the role and city.
     // It keeps the exact phrase the previous title ranked for.
-    title: `${NAME} — AI Engineer in Bengaluru | AI Agents, RAG & n8n Automation`,
+    title: `${NAME} — AI Engineer in Bengaluru | AI Products and Agentic Systems`,
     // "Portfolio" leads, because it is the noun every people-list query turns
     // on and the title cannot carry it without crowding out the role-and-city
     // phrase this page already ranks for.
     description:
-      `Portfolio of ${NAME}, AI Engineer in Bengaluru (Bangalore): AI agents and RAG systems where the model does the work and code decides what ships.`,
+      `Portfolio of ${NAME}, AI Engineer in Bengaluru (Bangalore) and technical partner: AI products, agentic systems and software factories, end to end.`,
     canonical: abs("/"),
     ogType: "profile",
   },
@@ -59,17 +58,6 @@ for (const [slug, cs] of Object.entries(caseStudies)) {
     title: `${cs.title} — ${cs.searchKicker ?? cs.kicker} | ${NAME}`,
     description: cs.metaDescription,
     canonical: abs(`/work/${slug}`),
-    ogType: "article",
-  };
-}
-
-// Guides: the case studies' shared patterns, written up by question. The
-// question-shaped title is the point, so it leads, with the name after it.
-for (const g of guides) {
-  routeSeo[`/guides/${g.slug}`] = {
-    title: `${g.searchTitle ?? g.title} | ${NAME}`,
-    description: g.metaDescription,
-    canonical: abs(`/guides/${g.slug}`),
     ogType: "article",
   };
 }

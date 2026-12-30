@@ -52,7 +52,7 @@ export function useWebMcpTools() {
     const opts = { signal: controller.signal };
 
     // projects.ts rather than the case studies themselves: every page runs
-    // this hook, and importing caseStudies here put all eleven write-ups
+    // this hook, and importing caseStudies here put every write-up
     // (the largest module in the app) into the bundle every visitor loads.
     // build-api fails the build if hasCaseStudy and the case studies disagree.
     const withCaseStudies = projects.filter((p) => p.hasCaseStudy);

@@ -17,7 +17,7 @@ export type DeckSlide = { src: string; small: string; caption: string; alt: stri
  *
  * `decorative` is for the homepage, which loads screenshots from /era/ with
  * empty alt so Google Images never takes one as the page's picture of the
- * owner (see WorkGrid); the case study page passes real alt text and /shots/.
+ * owner; the case study page passes real alt text and /shots/.
  */
 const DEPTH = 3;
 const INTERVAL = 4200;

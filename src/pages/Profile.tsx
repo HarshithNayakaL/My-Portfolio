@@ -2,10 +2,9 @@ import { approach, approachLead } from "../data/approach";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "../data/projects";
-import { facts, aiSince, availability, headlineRole, identitySentence, stackSentence, experience, clientWork } from "../components/About";
-import { caseStudies } from "../data/caseStudies";
+import { tiles as capabilities } from "../components/Capabilities";
+import { facts, availability, headlineRole, identitySentence, stackSentence, experience, clientWork } from "../components/About";
 import { profileQA } from "../data/profileQA";
-import AllStudies from "../components/AllStudies";
 
 /**
  * /about and /contact: the entity anchors.
@@ -39,8 +38,6 @@ type Doc = {
   qa?: { h: string; items: { q: string; a: string }[] };
 };
 
-const shipped = projects.filter((p) => p.hasCaseStudy).length;
-
 export const profileDocs: Record<string, Doc> = {
   about: {
     title: "About",
@@ -58,57 +55,35 @@ export const profileDocs: Record<string, Doc> = {
     // them. This page claims it; the homepage keeps the role-and-city query, so
     // the two still answer different questions and do not compete again.
     h1: `About ${NAME}`,
-    h1Split: [`About ${NAME}`, "Portfolio, background, how he builds, and the questions people ask"],
+    h1Split: [`About ${NAME}`, "The products, the background, how he builds, and the questions people ask"],
     searchTitle: `${NAME} — AI Engineer Portfolio and Background`,
-    description: `The portfolio and background of ${NAME}: his role at DemandNXT, what he has built, how he builds AI products, his client work and his stack.`,
+    description: `The portfolio and background of ${NAME}: the AI products he builds, his role at DemandNXT, how he works as a technical partner, and his stack.`,
     intro: identitySentence,
     sections: [
       {
         h: "At a glance",
         p: [
           `${headlineRole} at ${facts.find((f) => f.k === "Company")?.v} · Bengaluru (Bangalore), India · ${availability}.`,
-          "Specialties: AI products from zero to one, AI agents and multi-agent systems, evaluation with deterministic checks and cross-family LLM judges, RAG pipelines, AI workflow automation with n8n, and the web apps, backends and website migrations around them.",
-          "Shipped: OpenReachOut, an agentic lead-research and email-drafting product on one Rust core, live on Cloudflare Workers in its first iteration; Octo, a live multi-agent research workspace on the OpenAI Agents API; SPECTRA, a live AI search visibility audit; Personal MCP OS, an 85-tool local MCP server where risky actions wait for one-time human approval; Maestro, a live open-source multi-model LLM orchestration engine; and a roughly 90-node n8n content pipeline with QA gates.",
-          stackSentence,
+          "He builds AI products from the idea to the deploy. At DemandNXT he was promoted to AI Engineer and leads AI engineering across its six B2B brands. Outside it he builds his own products and takes on freelance work as a technical partner.",
+          "He is heading toward product engineering: deciding what is worth building and who it is for, as well as building it.",
         ],
       },
       {
-        h: "The short version",
+        // One line per product, name first: the shape a list answer quotes,
+        // taken from the same data as the homepage so it cannot drift.
+        h: "The products",
         p: [
-          `Role: ${headlineRole} at ${facts.find((f) => f.k === "Company")?.v}. Based in ${
-            facts.find((f) => f.k === "Based in")?.v
-          }. Building with LLMs ${aiSince.charAt(0).toLowerCase() + aiSince.slice(1)}. ${availability}.`,
-          "The work is AI agents, retrieval pipelines and AI applications built end to end — the model, the backend, and the interface around them. At DemandNXT he was promoted to AI Engineer and leads AI engineering across its six B2B brands. Alongside that he works with clients on AI automations, agents and apps. He is also migrating DemandNXT's own website from legacy WordPress to a codebase built with Astro.",
+          ...projects.map((pr) => `${pr.title}: ${pr.outcome}`),
+          `Everything else he has published is on GitHub: ${GITHUB}.`,
         ],
       },
       {
-        // One line per project, name first: the shape a list answer quotes
-        // ("built BrandForge, a …"), taken from the same data as the
-        // homepage grid so it cannot drift.
-        h: "Selected work, one line each",
-        p: projects
-          .filter((pr) => pr.hasCaseStudy)
-          .map(
-            (pr) =>
-              `${pr.title} (${caseStudies[pr.slug]?.searchKicker ?? pr.kicker}): ${pr.outcome}`,
-          ),
+        h: "What people bring him in for",
+        p: capabilities.map((c) => `${c.title}. ${c.body.replace("I take the technical side", "He takes the technical side")}`),
       },
       {
-        h: "What the work actually is",
-        p: [
-          "Most of the engineering in an AI system is not the model. It is everything that assumes the model can be wrong: routing a request before spending on it, constraining output to a schema and validating it anyway, having a second model on a different family verify the first, isolating agents so context cannot leak between them, and keeping a decision log that can be replayed after something goes wrong.",
-          `That is the difference between a demo that works once and a system a business can lean on, and it is most of the job. There are ${shipped} case studies on this site and each one is a version of that argument with the code attached.`,
-        ],
-      },
-      {
-        // This used to add "not years of production ML research". AI Mode
-        // quoted that clause back as the reason to leave me off a list; the
-        // start date is the fact, and it stays.
-        h: "Everything here is checkable",
-        p: [
-          "Building with LLMs since the early ChatGPT days, promoted to AI Engineer at DemandNXT, and leading its AI engineering today. The public work runs from OpenReachOut, an agentic product on one Rust core, to Octo, a live multi-agent research workspace with 140 backend tests.",
-          "Everything stated here is checkable. Most projects are public repositories (the two internal ones, the Multi-Brand Audit Platform and the Creative-Ops Pipeline, say so on their pages), the live ones can be opened, and where a number appears it traces to something that can be read rather than taken on trust.",
-        ],
+        h: "Stack",
+        p: [stackSentence],
       },
       {
         h: "Client work",
@@ -127,19 +102,19 @@ export const profileDocs: Record<string, Doc> = {
   },
   contact: {
     title: "Contact",
-    h1: `Hire ${NAME} for freelance AI work`,
-    // The hiring page: "hire" and "freelance" with the specialties, but not
+    h1: `Bring in ${NAME} as your technical partner`,
+    // The hiring page: "hire" and "technical partner" with the offer, but not
     // "AI Engineer in Bengaluru", which is the homepage's query (see
     // src/data/seo.ts). Availability for freelance work is stated on the site.
-    searchTitle: `Hire ${NAME} for Freelance AI Work — Agents, RAG, n8n`,
-    description: `Hire ${NAME} for freelance AI work: AI agents, RAG pipelines and n8n automation. ${availability}. Email ${EMAIL}.`,
+    searchTitle: `Hire ${NAME} — Technical Partner for AI Products`,
+    description: `Hire ${NAME} as a freelance technical partner: in-house products, end-to-end agentic systems and software factories. Email ${EMAIL}.`,
     intro: `${identitySentence} Email is the direct route, and the form on the homepage reaches the same inbox.`,
     sections: [
       {
         h: "How to reach me",
         p: [
           `Email: ${EMAIL}. This is the fastest route and the one I read.`,
-          `GitHub: ${GITHUB} — most of the work described on this site is public there.`,
+          `GitHub: ${GITHUB}. The rest of my public work is there.`,
           `LinkedIn: ${LINKEDIN}.`,
         ],
       },
@@ -155,8 +130,8 @@ export const profileDocs: Record<string, Doc> = {
       {
         h: "What helps in a first message",
         p: [
-          "The rough steps of the process as it works today, and what a good outcome looks like. Not a specification — a specification written before anyone understands the failure modes usually describes the wrong system.",
-          "If there is an existing stack, naming it saves a round trip. Provider choice is a wiring decision rather than an architectural one: shipped work here runs on OpenAI, Gemini, Groq, Llama, DeepSeek and fully local inference.",
+          "What you want to exist, who it is for, how the work runs today, and what a good outcome looks like. Not a specification: one written before anyone understands where it breaks usually describes the wrong system.",
+          "If there is an existing stack, naming it saves a round trip. Which model or cloud you use is a wiring decision rather than an architectural one.",
         ],
       },
     ],
@@ -208,7 +183,6 @@ export default function Profile({ doc }: { doc: "about" | "contact" }) {
             </div>
           </section>
         )}
-        {doc === "about" && <AllStudies className="border-t border-line pt-8" />}
       </div>
     </article>
   );

@@ -26,7 +26,7 @@ export const config = {
   matcher: ["/((?!assets/|fonts/|icons/|shots/|_vercel/).*)"],
 };
 
-const PAGE_ROUTE = /^\/$|^\/(about|contact)$|^\/(work|guides)\/[a-z0-9-]+$|^\/legal\/[a-z0-9-]+$/;
+const PAGE_ROUTE = /^\/$|^\/(about|contact)$|^\/work\/[a-z0-9-]+$|^\/legal\/[a-z0-9-]+$/;
 
 /**
  * `<route>.md` as well as `<route>/index.md`.
@@ -66,43 +66,8 @@ const ORIGIN = "https://harshith-nayaka-l-portfolio.vercel.app";
  * fails the build if either set drifts from the data.
  */
 const API_COLLECTIONS = new Set(["profile", "projects", "case-studies", "faqs", "skills"]);
-const PROJECT_SLUGS = new Set([
-  "openreachout",
-  "spectra",
-  "personal-os-mcp",
-  "brandforge",
-  "brand-audit-platform",
-  "creative-ops-pipeline",
-  "maestro",
-  "cannon",
-  "nova-ai",
-  "octo",
-  "airtable-ai-company-briefs",
-  "youtube-scraper-google-sheets",
-  "slack-weekly-report-bot",
-]);
-/** The guides, as MCP resources. Checked against src/data/guides.ts by
- *  `scripts/build-api.mjs`, like the slug tables. */
-const GUIDE_PAGES: [slug: string, title: string][] = [
-  ["production-ready-llm-agents", "What makes an LLM agent production-ready"],
-  ["grounded-llm-answers", "How to stop ungrounded answers in LLM and RAG pipelines"],
-  ["llm-apps-without-api-keys", "Building LLM apps that run, test and demo with no API keys"],
-];
-const CASE_STUDY_SLUGS = new Set([
-  "openreachout",
-  "spectra",
-  "personal-os-mcp",
-  "brandforge",
-  "brand-audit-platform",
-  "creative-ops-pipeline",
-  "cannon",
-  "nova-ai",
-  "maestro",
-  "octo",
-  "airtable-ai-company-briefs",
-  "youtube-scraper-google-sheets",
-  "slack-weekly-report-bot",
-]);
+const PROJECT_SLUGS = new Set(["openreachout", "octo"]);
+const CASE_STUDY_SLUGS = new Set(["openreachout", "octo"]);
 
 /**
  * Answer-engine crawlers that read a page to answer a question, rather than to
@@ -409,6 +374,8 @@ type McpServer = {
   name: string;
   title: string;
   description: string;
+  /** Matches this server's entry in registry/, which bumps on its own. */
+  version: string;
   instructions: string;
   tools: McpTool[];
   /** Readable documents, listed by resources/list and served by resources/read. */
@@ -430,7 +397,7 @@ export const MCP_TOOLS: McpTool[] = [
     name: "get_profile",
     title: "Profile",
     description:
-      "Who Harshith Nayaka L is: role, employer, location, availability, contact email and public profiles. Start here for questions about the person rather than a project.",
+      "Who Harshith Nayaka L is: role, services, focus, employer, location, availability, contact email and public profiles. Start here for questions about the person rather than a project.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     run: async (_args, url) => ({ data: await loadJson(url, "/api/v1/profile.json") }),
   },
@@ -445,7 +412,7 @@ export const MCP_TOOLS: McpTool[] = [
         topic: {
           type: "string",
           description:
-            "Only projects whose title, outcome or tags mention this, e.g. \"RAG\", \"MCP\", \"WhatsApp\", \"multi-agent\". Omit for every project.",
+            "Only projects whose title, outcome or tags mention this, e.g. \"multi-agent\", \"outbound\", \"voice\", \"research\". Omit for every project.",
         },
       },
       additionalProperties: false,
@@ -550,7 +517,7 @@ export const MCP_TOOLS: McpTool[] = [
         question: {
           type: "string",
           minLength: 3,
-          description: "The question in plain language, e.g. \"Is he available for freelance work?\" or \"How does Maestro verify answers?\".",
+          description: "The question in plain language, e.g. \"Is he available for freelance work?\" or \"How does Octo check its citations?\".",
         },
       },
       required: ["question"],
@@ -681,6 +648,7 @@ const MCP_SERVERS: Record<string, McpServer> = {
     name: "harshith-nayaka-l-portfolio",
     title: "Harshith Nayaka L — portfolio",
     description: "Read-only access to Harshith Nayaka L's portfolio: profile, projects, case studies, FAQ and agent skills.",
+    version: "1.2.0",
     instructions:
       "Read-only. Call get_profile for who Harshith Nayaka L is and how to reach him, list_projects to see the work, then get_case_study with a slug for depth. answer_question quotes the site's published answer to a question. Every page is also a resource in markdown. Nothing can be written or sent.",
     tools: MCP_TOOLS,
@@ -698,7 +666,6 @@ const MCP_SERVERS: Record<string, McpServer> = {
         page("/about", "about", "About Harshith Nayaka L", "Role, background, stack and the questions people ask about him"),
         page("/contact", "contact", "Contact"),
         ...studies.map((s) => page(`/work/${s.slug}`, s.slug, s.title, s.outcome)),
-        ...GUIDE_PAGES.map(([slug, title]) => page(`/guides/${slug}`, slug, title)),
         { uri: `${ORIGIN}/llms-full.txt`, name: "llms-full", title: "Every case study in one file", mimeType: "text/markdown" },
       ];
     },
@@ -707,6 +674,7 @@ const MCP_SERVERS: Record<string, McpServer> = {
     name: "harshith-nayaka-l-portfolio-docs",
     title: "Harshith Nayaka L — developer docs",
     description: "The developer documentation for the site's JSON API, MCP servers, A2A agent and NLWeb endpoint.",
+    version: "1.1.0",
     instructions:
       "Read-only documentation. list_docs shows every document, get_doc returns one, search_docs finds the section that answers a question. For the portfolio content itself, use the MCP server at " + `${ORIGIN}/mcp.`,
     tools: DOCS_MCP_TOOLS,
@@ -793,7 +761,7 @@ async function handleMcp(request: Request, url: URL, server: McpServer): Promise
         serverInfo: {
           name: server.name,
           title: server.title,
-          version: "1.1.0",
+          version: server.version,
           description: server.description,
           websiteUrl: ORIGIN,
           icons: MCP_ICONS,
@@ -886,8 +854,8 @@ export const A2A_SKILLS = [
     tags: ["profile", "hiring", "faq", "ai-engineer", "bengaluru"],
     examples: [
       "Who is Harshith Nayaka L and where is he based?",
-      "Can I hire an AI engineer in Bangalore for marketing workflows?",
-      "How does Maestro verify its answers?",
+      "Can he build a product for my company as a technical partner?",
+      "How does Octo check its citations?",
     ],
   },
   {
@@ -902,9 +870,9 @@ export const A2A_SKILLS = [
     id: "get-case-study",
     name: "Summarise a case study",
     description:
-      "The outcome, results and links for one project, with the URL of its full write-up. Send a data part {\"skill\": \"get-case-study\", \"slug\": \"maestro\"}, or name the project.",
+      "The outcome, results and links for one project, with the URL of its full write-up. Send a data part {\"skill\": \"get-case-study\", \"slug\": \"octo\"}, or name the project.",
     tags: ["portfolio", "case-study", "architecture"],
-    examples: ["Tell me about Cannon.", "Summarise the BrandForge case study."],
+    examples: ["Tell me about OpenReachOut.", "Summarise the Octo case study."],
   },
 ] as const;
 
@@ -1074,7 +1042,7 @@ async function answer(url: URL, text: string, request: Record<string, unknown> |
   const listProjects = async (): Promise<Answer> => {
     const { data } = await loadJson<{ data: (Project & { tags?: string[] })[] }>(url, "/api/v1/projects.json");
     // "Which projects use multi-agent systems?" should get those projects, not
-    // all eleven: keep the ones sharing a content word with the question, and
+    // every one: keep the ones sharing a content word with the question, and
     // fall back to the full list when the question names no topic.
     const generic = new Set(terms("project projects portfolio work built build made list which use used system systems harshith nayaka"));
     const topic = terms(text).filter((t) => !generic.has(t));
@@ -1173,7 +1141,7 @@ async function answer(url: URL, text: string, request: Record<string, unknown> |
   // questions if one fits; otherwise the project's summary is the answer.
   let top = ranked[0];
   if (named) {
-    // "Tell me about Cannon" or "What is SPECTRA?" asks for the project
+    // "Tell me about Octo" or "What is OpenReachOut?" asks for the project
     // itself: nothing is left once the name is taken out.
     const nameTerms = new Set(terms(`${named.slug.replace(/-/g, " ")} ${named.title}`));
     if (!terms(text).some((t) => !nameTerms.has(t))) return summarise(named);
@@ -1349,15 +1317,15 @@ type AskItem = {
 async function askResults(url: URL, query: string, limit: number): Promise<AskItem[]> {
   const studies = (await loadJson<{ data: (Study & { tech?: string[]; description?: string; category?: string | null })[] }>(url, "/api/v1/case-studies.full.json")).data;
   const answers = await publishedAnswers(url, studies);
-  // Each case study is also a result in its own right, so "who built Maestro"
-  // or "an MCP server project" can return the project, not only a question
+  // Each case study is also a result in its own right, so "who built Octo"
+  // or "an outbound product" can return the project, not only a question
   // about it.
   const projectDocs: Qa[] = studies.map((s) => ({
     question: `${s.title} ${s.category ?? ""} ${s.kicker ?? ""}`,
     answer: `${s.outcome} ${s.description ?? ""}`,
     source: `${ORIGIN}/work/${s.slug}`,
     // The stack only: words every project shares ("project", the author's
-    // name) would lift all eleven equally and bury the one that matches.
+    // name) would lift them all equally and bury the one that matches.
     keywords: (s.tech ?? []).join(" "),
   }));
   const byStudy = new Map(studies.map((s) => [`${ORIGIN}/work/${s.slug}`, s]));
@@ -1459,14 +1427,38 @@ async function handleAsk(request: Request, url: URL): Promise<Response> {
 }
 
 /**
- * Case studies that were retired, not renamed. These used to 301 to /#work,
- * which Google treats as a soft 404 and keeps the old URL indexed: a Google AI
- * Mode audit in September 2026 was still describing BlogSpace from it. 410
- * says the page is gone on purpose, which is the fastest way out of the index.
- * A renamed page (seo-command-center -> brand-audit-platform) keeps its 301.
- * AI Notes, CraftConnect and ReplyDesk left in December 2026, when the
- * portfolio narrowed to its strongest work.
+ * Pages that left the site in December 2026, when it narrowed to OpenReachOut
+ * and Octo, and where each old address goes now.
+ *
+ * A project with a public repository goes to that repository: it is the same
+ * project, so old links (a resume, a post, another README) still land on it,
+ * and Google sees a real move. Redirecting it to the homepage would be a soft
+ * 404, which kept BlogSpace in Google's AI answers for months. The guides go
+ * to the product that shows the same idea. Two projects have no public code,
+ * so they go home. All three address forms (page, /index.md, .md) are covered.
  */
+const REPO = "https://github.com/HarshithNayakaL";
+export const MOVED: Record<string, string> = {
+  "/work/maestro": `${REPO}/Maestro`,
+  "/work/spectra": `${REPO}/spectra`,
+  "/work/personal-os-mcp": `${REPO}/personal-os-mcp`,
+  "/work/cannon": `${REPO}/cannon-multi-agents`,
+  "/work/brandforge": `${REPO}/BrandForge`,
+  "/work/nova-ai": `${REPO}/nova`,
+  "/work/airtable-ai-company-briefs": `${REPO}/airtable-ai-company-briefs-n8n`,
+  "/work/youtube-scraper-google-sheets": `${REPO}/youtube-scraper-google-sheets-n8n`,
+  "/work/slack-weekly-report-bot": `${REPO}/slack-weekly-report-bot-n8n`,
+  "/work/creative-ops-pipeline": `${ORIGIN}/`,
+  "/work/brand-audit-platform": `${ORIGIN}/`,
+  "/work/seo-command-center": `${ORIGIN}/`,
+  "/guides/production-ready-llm-agents": `${ORIGIN}/work/openreachout`,
+  "/guides/grounded-llm-answers": `${ORIGIN}/work/octo`,
+  "/guides/llm-apps-without-api-keys": `${ORIGIN}/work/octo`,
+  "/guides/running-llms-locally": `${ORIGIN}/work/octo`,
+};
+
+/** Case studies that were retired outright, before MOVED existed. 410 says
+ *  the page is gone on purpose, the fastest way out of an index. */
 const RETIRED = /^\/work\/(blogspace|ai-notes|craftconnect|replydesk)(\/index\.md|\.md)?$/;
 
 function gone(): Response {
@@ -1519,6 +1511,15 @@ export default function middleware(request: Request) {
   const path = url.pathname.replace(/(.)\/$/, "$1");
 
   if (RETIRED.test(path)) return gone();
+
+  // hasOwn: "/constructor" must not find a property of Object.
+  const old = path.replace(/(\/index)?\.md$/, "");
+  if (Object.hasOwn(MOVED, old)) {
+    return new Response(null, {
+      status: 301,
+      headers: { Location: MOVED[old], "Cache-Control": "public, max-age=0, must-revalidate" },
+    });
+  }
 
   // The MCP endpoint takes POST, so it is routed before the GET/HEAD guard.
   // /.well-known/mcp answers the same protocol for clients that probe the

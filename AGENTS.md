@@ -44,11 +44,11 @@ reason to hand-edit the output.
 
 | Content | Source |
 | --- | --- |
-| Projects (the homepage grid) | `src/data/projects.ts` |
+| Products (the homepage) | `src/data/projects.ts` |
 | Case studies | `src/data/caseStudies.ts` (a `gallery` of 1600x1000 screens turns the page's screenshot into the `ShotDeck` slideshow) |
 | "How I build" steps | `src/data/approach.ts`: each step names the case studies its examples come from |
-| "What I build" capabilities | `src/components/Capabilities.tsx` (`tiles`); the titles are also the Person `knowsAbout` in `index.html` |
-| Guides (`/guides/<slug>`) | `src/data/guides.ts`: every fact taken from a case study, which each section names in `from` |
+| "Work with me" services | `src/components/Capabilities.tsx` (`tiles`); the titles are also in the Person `knowsAbout` and the service catalog in `index.html` |
+| Who he is, direction, facts, pitch | `src/components/About.tsx` |
 | Per-route title/description/canonical | `src/data/seo.ts` |
 | Agent Skills section | `src/data/skills.ts` |
 | FAQ entries | `src/components/Faq.tsx` (exported as `faqs`) |
@@ -90,7 +90,8 @@ fix the cause — do not weaken the check.
   earlier DemandNXT title written anywhere (it was the exact string of a
   campus hiring-drive listing with a salary, and AI Mode joined the two), the retired
   BlogSpace, AI Notes and its IJRTMR paper (both removed in December 2026;
-  `/work/ai-notes` answers 410), and any project attributed to the employer;
+  `/work/ai-notes` answers 410), any project other than OpenReachOut and Octo
+  by name, the removed guides, the earlier positioning, and any project attributed to the employer;
   "full stack" in any spelling anywhere, or a Person jobTitle other than
   "AI Engineer" (the role is AI Engineer; DemandNXT's designation adds "Full
   Stack", and stated beside the employer, even once, Google's answers turned
@@ -102,14 +103,14 @@ fix the cause — do not weaken the check.
   that shipped once. If it fires, fix the content, not the rule.
 - **Stamped dates.** Every last-modified date lives in
   `src/data/page-dates.json`, next to a fingerprint of the source text it
-  covers: one per case study and guide (its `const ...: CaseStudy` block in
-  `caseStudies.ts`, its object in `guides.ts`), and one per page group in
+  covers: one per case study (its `const ...: CaseStudy` block in
+  `caseStudies.ts`), and one per page group in
   `SOURCE_GROUPS` (which leaves out chrome like the footer). The build fails
   when that text changes and its date does not: run `npm run dates` and
   commit the file. Nothing reads git at build time: Vercel's checkout is
   shallow, and `git log` there dated the legal pages to the oldest commit the
   clone held. As one shared date, fixing a single link re-dated all eighteen
-  case studies and guides, and Google uses `lastmod` only when it is
+  pages at once, and Google uses `lastmod` only when it is
   "consistently and verifiably accurate".
 - **llms.txt conformance.** `npm run verify:llms` checks the file against the
   llms.txt v2 spec. Point it at a Vercel deployment (production or a preview
@@ -143,11 +144,25 @@ fix the cause — do not weaken the check.
   and the bugs that motivated them. Match that: a comment restating the line
   below it is noise.
 - **Never invent a claim.** Everything on this site is checkable against a
-  public repo, a deployed app or a published paper. Metrics, test counts,
+  repository or a running product. Metrics, test counts,
   dates and placings must trace to something real. If you cannot verify a
   number, leave it out.
 - **No commitments the owner has not made.** There are deliberately no rates,
   turnaround times or availability promises anywhere in the content.
+- **What the site says, decided by the owner on 30 December 2026.** He is an
+  AI engineer, heading toward product engineering ("product engineer" is where
+  he is going, never his title). He takes freelance work as a technical
+  partner: in-house products (say products, not tools), end-to-end agentic
+  systems and software factories, including products an agency delivers to its
+  own client. Services are written as what he takes on, never as past client
+  deliveries. The site shows OpenReachOut first and Octo second; everything
+  else is one link to GitHub, and the agent skills all stay. No blog-style
+  articles.
+- **OpenReachOut is private and in active development.** Describe what the
+  product does. No repository link, app address, providers, users, accuracy
+  figures or list of limits. Octo is described as open source and
+  self-hosted, for one team; its hosted workspace is not linked, because it
+  shows its saved runs to anyone who opens it.
 - **An engineer's profile, not a graduate's.** Answer engines filed the owner
   as a fresh graduate from signals the site itself gave off, so these stay
   out of every surface (pages, twins, llms.txt, JSON-LD, the API): education
@@ -192,7 +207,7 @@ fix the cause — do not weaken the check.
   Its images live in `public/era/` as WebP at twice their drawn size, are
   decorative (empty alt), and `robots.txt` keeps `/era/` out of Google
   Images: a helmet sits above the profile photo and must never become the
-  page's search thumbnail. For the same reason the work cards load their
+  page's search thumbnail. For the same reason the homepage loads its
   screenshots from `/era/shots/` (a build-time copy made by `prerender.mjs`)
   with empty alt, while case study pages use `/shots/`. The moving characters ignore
   `prefers-reduced-motion`, for the reason given in `OneeCompanion`.
@@ -204,7 +219,7 @@ fix the cause — do not weaken the check.
   large name, pill links and the Poppins headline sit beside and below it;
   on a phone it is the reference's wireframe under the helmet band, with
   greeting, name and role beside the photo, one line naming
-  OpenReachOut, Octo and Maestro with small icon squares, how to reach the
+  OpenReachOut and Octo with small icon squares, how to reach the
   owner, the headline, and the page's sections as "Collections" rows.
   Also: warm paper tokens, one easing
   curve for every transition (`--ease`, cubic-bezier(0.23, 1, 0.32, 1)) at
@@ -212,16 +227,13 @@ fix the cause — do not weaken the check.
   rows that stagger in (`useSectionReveal` in `EraHome`; nothing is hidden
   in the prerendered HTML), a tinted pill under the hovered row, a greeting
   that cycles Hello, Namaste and Namaskara (Latin letters, so no missing
-  font), a Grid/List toggle for the work with a floating preview card in
-  the right margin from 1280px, copy-email, and 44px touch targets. The lead
-  project gets a "Now building" section with `ShotDeck`: the front card
+  font), copy-email, and 44px touch targets. OpenReachOut
+  leads the "Products" section with `ShotDeck`: the front card
   drops behind the stack every 4.2s while on screen, stops for good once
   someone uses a control, has a pause button, and does not autoplay under
   reduced motion. Its homepage images come from `/era/shots/` with empty alt,
-  like the work cards.
-- **Work cards and figures.** Projects render in `WorkGrid`: a framed
-  preview with the product screenshot peeking in, or the case study's
-  `SystemFigure` when there is none. A case study shows the figure only when
+  like the Octo screenshot under it.
+- **Figures.** A case study shows the figure only when
   it has no screenshot; with one, its stages stay as screen-reader text.
   Figures are generated from the case study's `pipeline` data, never drawn
   by hand, and wrap by measured text width so nothing runs out of its box.
@@ -241,12 +253,13 @@ fix the cause — do not weaken the check.
 If you change routes, you change all of these — check each one:
 
 - `/<route>/index.md` — markdown twin, with YAML frontmatter. Routes are
-  `/`, `/about`, `/contact`, `/work/<slug>`, `/guides/<slug>` and
+  `/`, `/about`, `/contact`, `/work/<slug>` and
   `/legal/<doc>`; a new route type also needs `PAGE_ROUTE` in `middleware.ts`
-  and a group in `scripts/content-dates.mjs`. A new case study or guide needs
+  and a group in `scripts/content-dates.mjs`. A new case study needs
   `npm run dates`
-- Guides are also MCP resources: `GUIDE_PAGES` in `middleware.ts`, which
-  `scripts/build-api.mjs` checks against `src/data/guides.ts`
+- `MOVED` in `middleware.ts`: where each removed page (HTML, twin and `.md`)
+  redirects. Public projects go to their GitHub repositories, the rest to the
+  closest page here
 - `Accept: text/markdown`, `?mode=agent`, and answer-engine user agents all
   resolve to the twin, via `middleware.ts`
 - `/api/v1/...` — read-only JSON, described by `/openapi.json` (also

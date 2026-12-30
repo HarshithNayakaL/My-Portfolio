@@ -8,9 +8,8 @@
  * method is sound rather than on whether it runs.
  *
  * `repo` is deliberately optional and deliberately not filled in with a URL
- * that does not resolve yet. A link that 404s is worse than no link — it is
- * the same class of defect the SEO Command Center's `doctor` check exists to
- * catch: a claim that something exists elsewhere when it does not.
+ * that does not resolve yet. A link that 404s is worse than no link: it
+ * claims that something exists elsewhere when it does not.
  */
 export type AgentSkill = {
   name: string;
@@ -93,5 +92,19 @@ export const agentSkills: AgentSkill[] = [
     repo: "https://github.com/HarshithNayakaL/ui-ux-taste-skill",
     skillFile: "https://raw.githubusercontent.com/HarshithNayakaL/ui-ux-taste-skill/main/ui-ux-taste/SKILL.md",
     queries: ["what should my app's UI look like", "help me pick a design direction for a new website", "which frontend stack should I use for this app", "show me some UI directions to choose from"],
+  },
+  {
+    name: "universal-ui-ux",
+    tagline: "Takes an interface from wireframe to built, then proves it on real screen sizes",
+    premise:
+      "AI-generated interfaces tend to fail in the same ways: they look like every other one, they were designed at a single width and patched afterwards, they use a style the model remembers instead of current practice, and nobody opened them on the device where they break.",
+    contents:
+      "An eight-stage pipeline: scope, current-year research, structure, ASCII wireframes, design tokens, build, critique and verification.",
+    discipline:
+      "The last stage measures the rendered page on device profiles instead of judging a screenshot, because the bugs it catches look correct to whoever wrote them.",
+    tags: ["Design to build", "Wireframes first", "Responsive checks", "Measured, not eyeballed"],
+    repo: "https://github.com/HarshithNayakaL/ui-ux-taste-skill/tree/main/universal-ui-ux",
+    skillFile: "https://raw.githubusercontent.com/HarshithNayakaL/ui-ux-taste-skill/main/universal-ui-ux/SKILL.md",
+    queries: ["design and build a dashboard for my app", "my page looks fine on desktop but breaks on mobile", "wireframe this app before building it", "make this UI look less generic"],
   },
 ];

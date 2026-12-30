@@ -1,4 +1,4 @@
-// Stamps src/data/page-dates.json: for every page group, case study or guide
+// Stamps src/data/page-dates.json: for every page group, case study
 // whose source text changed since it was last stamped, sets its date to now.
 // With --from-git, dates every entry from the last commit that touched its
 // files or block instead (needs full history: `git fetch --unshallow`). See

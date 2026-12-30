@@ -1,10 +1,11 @@
 # Harshith Nayaka L — portfolio site
 
 Source for [harshith-nayaka-l-portfolio.vercel.app](https://harshith-nayaka-l-portfolio.vercel.app),
-the portfolio of Harshith Nayaka L, an AI Engineer in Bengaluru who builds AI
-agents, RAG pipelines and LLM applications. It holds a case study for each
-project, guides drawn from them, and his profile, experience and published
-research. One scrolling page plus case-study, guide and legal routes.
+the portfolio of Harshith Nayaka L, an AI Engineer in Bengaluru and technical
+partner who builds AI products, agentic systems and software factories end to
+end. It leads with two products, OpenReachOut and Octo, each with a case study,
+and points to GitHub for everything else. One scrolling page plus about,
+contact, case-study and legal routes.
 
 The site is also built to be read by machines: every page is prerendered to
 static HTML, has a markdown twin, and is mirrored by a read-only JSON API.
@@ -71,7 +72,7 @@ Vercel. Build command `npm run build`, output `dist`.
 
 Everything real lives in `src/data/`:
 
-- `projects.ts` — Selected Work cards, plus email / GitHub / LinkedIn.
+- `projects.ts` — the two products on the homepage, plus email / GitHub / LinkedIn.
 - `caseStudies.ts` — full case studies (problem, build, pipeline diagram,
   judgment calls, results, tech). The architecture diagrams are data-driven:
   edit a `pipeline` array and the node graph re-renders.
@@ -80,7 +81,8 @@ Everything real lives in `src/data/`:
 - `onee.avatar.json` — the mascot's definition.
 
 Adding or removing a project means touching `projects.ts`, `caseStudies.ts`,
-and the slug sets in `middleware.ts`. `scripts/build-api.mjs` fails the build if
+and the slug sets in `middleware.ts`; a removed project also gets a line in
+`MOVED` there, so its old address redirects instead of failing. `scripts/build-api.mjs` fails the build if
 those drift apart, so a mismatch is caught rather than shipped.
 
 ## The nav bar's glass

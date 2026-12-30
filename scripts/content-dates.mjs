@@ -1,7 +1,7 @@
 // When each page last really changed.
 //
 // Read once, in vite.config.ts, and injected into both bundles as
-// __CONTENT_DATES__ (per group) and __PAGE_DATES__ (per case study and guide),
+// __CONTENT_DATES__ (per group) and __PAGE_DATES__ (per case study),
 // so the date a page shows in its footer, the dateModified in its structured
 // data, its sitemap <lastmod> and its markdown twin's last-updated are one
 // value. They used to be three: the sitemap and twin read git, while the
@@ -25,18 +25,16 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SHARED = ["src/data/seo.ts", "src/components/About.tsx"];
 
 export const SOURCE_GROUPS = {
-  home: [...SHARED, "src/data/projects.ts", "src/data/caseStudies.ts", "src/data/guides.ts", "src/data/skills.ts", "src/components/Faq.tsx", "src/components/Capabilities.tsx", "src/components/Approach.tsx", "src/era/EraHome.tsx", "index.html"],
-  work: [...SHARED, "src/data/caseStudies.ts", "src/data/projects.ts", "src/data/guides.ts", "src/era/EraCaseStudy.tsx"],
-  // A guide quotes the case studies, so a change to one is a change to it.
-  guides: [...SHARED, "src/data/guides.ts", "src/data/caseStudies.ts", "src/era/EraGuide.tsx"],
+  home: [...SHARED, "src/data/projects.ts", "src/data/caseStudies.ts", "src/data/skills.ts", "src/components/Faq.tsx", "src/components/Capabilities.tsx", "src/components/Approach.tsx", "src/data/approach.ts", "src/era/EraHome.tsx", "index.html"],
+  work: [...SHARED, "src/data/caseStudies.ts", "src/data/projects.ts", "src/era/EraCaseStudy.tsx"],
   // Only the documents themselves: seo.ts holds every route's title, so an
   // edit to /about's title used to re-date the privacy policy.
   legal: ["src/pages/Legal.tsx"],
-  profile: [...SHARED, "src/pages/Profile.tsx", "src/data/profileQA.ts"],
+  profile: [...SHARED, "src/pages/Profile.tsx", "src/data/profileQA.ts", "src/data/projects.ts", "src/data/approach.ts", "src/components/Capabilities.tsx"],
 };
 
-// Case studies and guides each get their own date. As a group, one link fixed
-// in Nova's case study moved the date on all eighteen pages, and Google uses
+// Case studies each get their own date. As a group, one link fixed in one
+// case study moved the date on every page, and Google uses
 // lastmod only "if it's consistently and verifiably accurate"; it also lists
 // changing dates "to make them seem fresh" as a warning sign.
 //
@@ -45,7 +43,7 @@ export const SOURCE_GROUPS = {
 export const PAGE_DATES_FILE = "src/data/page-dates.json";
 
 /** The source text each dated entry covers: `group:<name>` for a page group,
- *  the route for a case study or guide. */
+ *  the route for a case study. */
 export function pageSources() {
   const out = {};
   for (const [group, files] of Object.entries(SOURCE_GROUPS)) {
@@ -55,10 +53,6 @@ export function pageSources() {
   const studies = readFileSync(`${ROOT}src/data/caseStudies.ts`, "utf8");
   for (const m of studies.matchAll(/^const \w+: CaseStudy = \{\n  slug: "([^"]+)"[\s\S]*?^\};$/gm)) {
     out[`/work/${m[1]}`] = { text: m[0], file: "src/data/caseStudies.ts", start: m[0].split("\n")[0] };
-  }
-  const guides = readFileSync(`${ROOT}src/data/guides.ts`, "utf8");
-  for (const m of guides.matchAll(/^  \{\n    slug: "([^"]+)"[\s\S]*?^  \},?$/gm)) {
-    out[`/guides/${m[1]}`] = { text: m[0], file: "src/data/guides.ts", start: `slug: "${m[1]}"` };
   }
   return out;
 }
@@ -87,7 +81,7 @@ export function contentDates() {
   return Object.fromEntries(Object.keys(SOURCE_GROUPS).map((g) => [g, all[`group:${g}`]]));
 }
 
-/** Last-modified date per case-study and guide route. */
+/** Last-modified date per case-study route. */
 export function pageDates() {
   return Object.fromEntries(Object.entries(stampedDates()).filter(([k]) => !k.startsWith("group:")));
 }

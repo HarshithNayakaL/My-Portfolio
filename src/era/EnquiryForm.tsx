@@ -117,7 +117,7 @@ export default function EnquiryForm() {
       noValidate
       className="enq"
       toolname="draft_project_enquiry"
-      tooldescription="Fill in the project enquiry form to contact Harshith Nayaka L about freelance or contract AI engineering work. Fills the fields only — the person reviews the message and submits it themselves."
+      tooldescription="Fill in the project enquiry form to contact Harshith Nayaka L about building a product, an agentic system or a software factory with him as a technical partner. Fills the fields only — the person reviews the message and submits it themselves."
     >
       {/* One name field, not first + last: the split assumes a name shape
           many people don't have. */}
@@ -151,7 +151,7 @@ export default function EnquiryForm() {
       </div>
 
       <div className="enq-field">
-        <label htmlFor="message">What are you building, and where is it stuck?</label>
+        <label htmlFor="message">What do you want built, and who is it for?</label>
         <textarea
           id="message"
           name="message"

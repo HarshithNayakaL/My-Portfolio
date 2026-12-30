@@ -41,7 +41,7 @@
     {
       "name": "harshith-portfolio",
       "source": "./plugins/portfolio-mcp",
-      "description": "Read-only MCP access to Harshith Nayaka L's portfolio (profile, case studies, FAQ, guides) and to its developer docs.",
+      "description": "Read-only MCP access to Harshith Nayaka L's portfolio (profile, products, FAQ, agent skills) and to its developer docs.",
       "mcpServers": {
         "harshith-portfolio": { "type": "http", "url": "https://harshith-nayaka-l-portfolio.vercel.app/mcp" },
         "harshith-portfolio-docs": { "type": "http", "url": "https://harshith-nayaka-l-portfolio.vercel.app/mcp/docs" }

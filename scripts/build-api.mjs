@@ -30,8 +30,8 @@ const DIST = join(ROOT, "dist");
 const mod = (p) => pathToFileURL(join(ROOT, p)).href;
 
 const {
-  caseStudies, guides, projects, faqs, agentSkills, ORIGIN, NAME, EMAIL, GITHUB, LINKEDIN, SITE_REPO,
-  facts, availability, headlineRole, identitySentence, stack, stackSentence, profileQA,
+  caseStudies, projects, faqs, agentSkills, ORIGIN, NAME, EMAIL, GITHUB, LINKEDIN, SITE_REPO,
+  facts, availability, headlineRole, identitySentence, stack, onGitHub, profileQA, capabilities,
 } = await import(mod("dist-ssr/entry-server.js"));
 
 const abs = (p) => `${ORIGIN}${p}`;
@@ -172,19 +172,18 @@ await put(`${API}/profile.json`, {
     scope: facts.find((f) => f.k === "At DemandNXT")?.v,
   },
   availability,
-  stack: stack.map((t) => t.label),
+  stack: [...stack.map((t) => t.label), ...onGitHub],
   questions: profileQA.map(({ q, a }) => ({ question: q, answer: a })),
   location: { city: "Bengaluru", region: "Karnataka", country: "IN" },
   email: EMAIL,
   profiles: { github: GITHUB, linkedin: LINKEDIN },
+  services: capabilities.map((c) => ({ name: c.title, description: c.body })),
   focus: [
-    "AI agents and multi-agent orchestration",
-    "Retrieval-augmented generation",
-    "LLM integration and output reliability",
-    "Multi-modal pipelines (voice, vision, text)",
+    "AI products built end to end",
+    "Agentic systems and multi-agent orchestration",
+    "Software factories: agents that plan, write, test and review code",
+    "Limits, checks and approvals held in code",
     "The backend and interface around AI systems",
-    "MCP servers that gate risky actions behind human approval",
-    "AI search visibility (AEO) auditing",
   ],
   counts: {
     projects: projectList.length,
@@ -345,7 +344,7 @@ const openapi = {
         operationId: "listProjects",
         tags: ["Projects"],
         summary: "List projects",
-        description: "Every project on the site, ordered strongest first — the same order the homepage grid renders.",
+        description: "Every project on the site, in the order the homepage lists them.",
         parameters: pageParams,
         responses: { 200: ok(ref("ProjectList"), "All projects, or one page of them."), 400: badRequest },
       },
@@ -372,7 +371,7 @@ const openapi = {
             in: "query",
             required: false,
             description:
-              "Set to \"full\" for every case study in full in one response. That response is large (about 110,000 characters) and exceeds ChatGPT Actions' 100,000-character limit, so from a GPT Action call getCaseStudy per slug instead.",
+              "Set to \"full\" for every case study in full in one response. Omit it for summaries, and call getCaseStudy with a slug for one in full.",
             schema: { type: "string", enum: ["summary", "full"], default: "summary" },
           },
           ...pageParams,
@@ -502,7 +501,7 @@ const openapi = {
             },
           },
           availability: { type: "string" },
-          stack: { type: "array", items: { type: "string" }, description: "Technologies used across the case studies." },
+          stack: { type: "array", items: { type: "string" }, description: "Technologies used across the case studies and his public repositories." },
           questions: {
             type: "array",
             description: "Questions people ask about him, answered as on /about.",
@@ -523,6 +522,15 @@ const openapi = {
           },
           email: { type: "string", format: "email" },
           profiles: { type: "object", additionalProperties: { type: "string", format: "uri" } },
+          services: {
+            type: "array",
+            description: "What he takes on as a freelance technical partner.",
+            items: {
+              type: "object",
+              required: ["name", "description"],
+              properties: { name: { type: "string" }, description: { type: "string" } },
+            },
+          },
           focus: { type: "array", items: { type: "string" } },
           counts: { type: "object", additionalProperties: { type: "integer" } },
           _links: { type: "object", additionalProperties: ref("Link") },
@@ -582,7 +590,7 @@ const openapi = {
           kicker: { type: "string" },
           outcome: { type: "string" },
           description: { type: "string", description: "Search-result length summary, 120-160 characters." },
-          category: { type: ["string", "null"], description: "What kind of thing the project is, in a few words (e.g. \"85-tool local MCP server\"), where the kicker names an event or rank instead." },
+          category: { type: ["string", "null"], description: "What kind of thing the project is, in a few words (e.g. \"Agentic outbound product\"), as used in the page title." },
           inProgress: { type: "boolean" },
           statusNote: { type: ["string", "null"], description: "While inProgress is true: what is not yet done or verified." },
           meta: { type: "array", items: ref("LabelledText") },
@@ -762,10 +770,10 @@ await put("/openapi.json", openapi);
     schema_version: "v1",
     name_for_human: "Harshith Nayaka L",
     name_for_model: "harshith_nayaka_l_portfolio",
-    description_for_human: "Portfolio of Harshith Nayaka L, AI Engineer in Bengaluru: projects, case studies and FAQ.",
+    description_for_human: "Portfolio of Harshith Nayaka L, AI Engineer in Bengaluru: products, services and FAQ.",
     description_for_model:
-      `Read-only API over the portfolio of ${NAME}, an AI Engineer in Bengaluru (Bangalore), India, who leads AI engineering at DemandNXT. ` +
-      "Use it for questions about who he is, what he has built, how a specific project works, and how to hire or contact him. " +
+      `Read-only API over the portfolio of ${NAME}, an AI Engineer in Bengaluru (Bangalore), India, who builds AI products end to end, leads AI engineering at DemandNXT and works as a freelance technical partner. ` +
+      "Use it for questions about who he is, what he builds, how a specific product works, and how to hire or contact him. " +
       "getProfile gives role, employer, location and contact; listProjects gives every project with its outcome; listCaseStudies gives each case study summarised with the questions it answers, and getCaseStudy with a slug gives one in full; listFaqs gives published question and answer pairs. " +
       "Quote the returned text rather than paraphrasing claims, and cite the page URL in each record's _links.html. " +
       "The site publishes no rates or pricing; do not state any. Everything here is public; there is no authentication and nothing can be written.",
@@ -872,7 +880,7 @@ let MCP_TOOLS, DOCS_MCP_TOOLS, MCP_ICONS, MCP_VERSIONS, A2A_SKILLS, A2A_VERSIONS
     name,
     title,
     description,
-    version: "1.1.0",
+    version: "1.2.0",
     serverUrl: abs(path),
     websiteUrl: ORIGIN,
     icon: MCP_ICONS[0].src,
@@ -895,7 +903,7 @@ let MCP_TOOLS, DOCS_MCP_TOOLS, MCP_ICONS, MCP_VERSIONS, A2A_SKILLS, A2A_VERSIONS
     name: "harshith-nayaka-l-portfolio",
     title: `${NAME} — portfolio`,
     description:
-      `Read-only MCP server over ${NAME}'s portfolio: profile, projects, case studies, FAQ and agent skills, and every page as a markdown resource. ` +
+      `Read-only MCP server over ${NAME}'s portfolio: profile and services, products, case studies, FAQ and agent skills, and every page as a markdown resource. ` +
       "The same content as the site and its JSON API; no authentication, nothing can be written or sent.",
     path: "/mcp",
     tools: MCP_TOOLS,
@@ -968,8 +976,8 @@ const apiLlms = [
   "## Resources",
   "",
   `- [Profile](${abs(`${API}/profile`)}): name, headline, location, contact, focus areas.`,
-  `- [Projects](${abs(`${API}/projects`)}): every project, strongest first. One record: \`${abs(`${API}/projects/maestro`)}\`.`,
-  `- [Case studies](${abs(`${API}/case-studies`)}): every case study summarised, with \`?view=full\` for the complete write-ups — problem, build, pipeline stages, results, stack. One record: \`${abs(`${API}/case-studies/maestro`)}\`.`,
+  `- [Projects](${abs(`${API}/projects`)}): every project, strongest first. One record: \`${abs(`${API}/projects/octo`)}\`.`,
+  `- [Case studies](${abs(`${API}/case-studies`)}): every case study summarised, with \`?view=full\` for the complete write-ups — problem, build, pipeline stages, results, stack. One record: \`${abs(`${API}/case-studies/octo`)}\`.`,
   `- [FAQs](${abs(`${API}/faqs`)}): question and answer pairs.`,
   "",
   "## Pagination",
@@ -1137,7 +1145,6 @@ const developerPortal = [
   "",
   "- **Official MCP Registry**: [`io.github.HarshithNayakaL/portfolio`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.HarshithNayakaL/portfolio) for `/mcp`, and `io.github.HarshithNayakaL/portfolio-docs` for `/mcp/docs`. Both are published from [`registry/`](https://github.com/HarshithNayakaL/My-Portfolio/tree/main/registry) by a GitHub Actions workflow.",
   "- **Claude Code plugin marketplace**: `/plugin marketplace add HarshithNayakaL/My-Portfolio`, then `/plugin install harshith-portfolio@harshith-nayaka-l` for both MCP servers, or `humanizer`, `ui-ux-taste`, `linkedin-boost` or `x-algorithm-boost` for a skill.",
-  "- **Glama**: [Personal MCP OS](https://glama.ai/mcp/servers/HarshithNayakaL/personal-os-mcp), the local MCP server from the case studies.",
   "",
   "## Authentication",
   "",
@@ -1254,11 +1261,11 @@ await put_text(
     "",
     // The one thing of his that is sold, stated so an agent that finds the
     // PromptBase price doesn't report it as contradicting this page.
-    `The four agent skills are open source on GitHub, free to install. Content Humanizer, a version of the humanizer skill, is also sold on [PromptBase](${"https://promptbase.com/skill/content-humanizer-2"}); its price is set there.`,
+    `The agent skills are open source on GitHub, free to install. Content Humanizer, a version of the humanizer skill, is also sold on [PromptBase](${"https://promptbase.com/skill/content-humanizer-2"}); its price is set there.`,
     "",
     `## Hiring ${NAME}`,
     "",
-    `No rates, packages or turnaround times are published. To ask about a project, email ${EMAIL}. What he has built, with evidence, is at ${abs("/#work")}.`,
+    `No rates, packages or turnaround times are published. To ask about a project, email ${EMAIL}. He works as a technical partner on in-house products, end-to-end agentic systems and software factories; what he has built is at ${abs("/#work")}.`,
     "",
   ].join("\n"),
 );
@@ -1460,8 +1467,8 @@ await put("/.well-known/agent-card.json", {
       capabilities: operations,
       representativeQueries: [
         `what has ${NAME} built`,
-        "get the Maestro case study as structured JSON",
-        "which projects use retrieval-augmented generation",
+        "get the Octo case study as structured JSON",
+        "what does he build as a technical partner",
       ],
       version: openapi.info.version,
       trustManifest,
@@ -1478,7 +1485,7 @@ await put("/.well-known/agent-card.json", {
       representativeQueries: [
         `add ${NAME}'s portfolio as an MCP server`,
         "look up an AI engineer's case studies over MCP",
-        "get the Cannon case study through an MCP tool",
+        "get the OpenReachOut case study through an MCP tool",
       ],
       trustManifest,
     },
@@ -1493,6 +1500,7 @@ await put("/.well-known/agent-card.json", {
       capabilities: A2A_SKILLS.map((s) => s.id),
       representativeQueries: [
         "find an AI engineer in Bengaluru to hire",
+        "find a technical partner to build an AI product",
         `ask ${NAME}'s agent what he has built`,
         ...A2A_SKILLS.slice(0, 2).map((s) => s.examples[0]),
       ].slice(0, 5),
@@ -1576,7 +1584,8 @@ await put("/.well-known/agent-skills/index.json", {
   whenToUse: {
     goodFor: [
       "Answering questions about Harshith Nayaka L specifically: what he has built, how a given system works, how to reach him.",
-      "Reading a worked example of multi-model orchestration, verifier design, agent isolation or local-only inference, written by the engineer who built it with the source public.",
+      "Finding out what he builds as a freelance technical partner: in-house products, end-to-end agentic systems and software factories.",
+      "Reading how two AI products were built by the engineer who built them: approvals and spending limits an agent can't skip, and research whose citations are checked in code.",
       "Pulling structured records — projects, case studies, FAQs — instead of parsing a rendered page.",
     ],
     notFor: [
@@ -1684,17 +1693,6 @@ for (const [name, want] of [
   }
 }
 
-// The guides as MCP resources: slug and title, both checked.
-{
-  const block = middleware.match(/GUIDE_PAGES[^=]*=\s*\[([\s\S]*?)\n\];/);
-  if (!block) throw new Error("build-api: could not find GUIDE_PAGES in middleware.ts");
-  const have = [...block[1].matchAll(/\["([^"]+)",\s*"([^"]+)"\]/g)].map((m) => `${m[1]}|${m[2]}`);
-  const want = guides.map((g) => `${g.slug}|${g.title}`);
-  if (have.join("\n") !== want.join("\n")) {
-    throw new Error(`build-api: middleware.ts GUIDE_PAGES is out of sync with src/data/guides.ts. Want: ${want.join(", ")}.`);
-  }
-}
-
 // The browser's WebMCP tools (src/lib/useWebMcpTools.ts) read hasCaseStudy
 // and the project title from projects.ts so the case studies stay out of the
 // main bundle. That only works while the two agree.
@@ -1738,7 +1736,7 @@ for (const p of projects) {
 // collection crossed the first limit unnoticed at 110K, so every operation
 // in the spec is checked here against the file it serves, with a margin: at
 // 90,000 the build fails while there is still room to decide what to split.
-// ?view=full is the one documented exception and says so in its parameter.
+// ?view=full is the one exception.
 {
   const { readdir } = await import("node:fs/promises");
   const walk = async (dir) =>

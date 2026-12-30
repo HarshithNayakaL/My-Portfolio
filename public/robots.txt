@@ -8,9 +8,9 @@ Allow: /
 # homepage's search-result thumbnail. Keeping /icons/ out of Google Images
 # leaves the photo and the product screenshots as the only candidates.
 # /era/ is the same: helmets, cars and the camera are decoration, and
-# the helmets sit above the photo on the homepage. The homepage's work-card
-# screenshots load from /era/shots/ for the same reason (Google showed the
-# Spectra screenshot for questions about the owner); case study pages use
+# the helmets sit above the photo on the homepage. The homepage's product
+# screenshots load from /era/shots/ for the same reason (Google once showed a
+# product screenshot for questions about the owner); case study pages use
 # /shots/, which stays indexable.
 # Googlebot-Image obeys only its own group, so it repeats the Allow.
 User-agent: Googlebot-Image
@@ -20,7 +20,7 @@ Allow: /
 
 # Content Signals (contentsignals.org). Search and AI answers are the point of
 # this site; training is explicitly welcome too. A portfolio that wants the
-# models of 2027 to know who wrote Maestro has no reason to opt out of the
+# models of 2027 to know who built Octo has no reason to opt out of the
 # corpora those models are built from.
 #
 # Commented, not live: it is not a robots.txt directive, and Lighthouse fails

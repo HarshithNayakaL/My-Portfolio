@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import "./era.css";
 import { EMAIL, GITHUB, LINKEDIN, NAME, projects } from "../data/projects";
 import { agentSkills } from "../data/skills";
-import { guides } from "../data/guides";
 import { faqs } from "../components/Faq";
-import { experience, headlineRole, identitySentence, pitch, stack, stackSentence } from "../components/About";
+import { experience, headlineRole, identitySentence, onGitHub, pitch, stack, stackSentence } from "../components/About";
 import { tiles as capabilities } from "../components/Capabilities";
 import { approach, approachLead } from "../data/approach";
 import { getCaseStudy } from "../data/caseStudies";
@@ -18,8 +17,6 @@ import MarginObjects from "./MarginObjects";
 import Garage from "./Garage";
 import EnquiryForm from "./EnquiryForm";
 import QuoteCycle from "./QuoteCycle";
-import WorkGrid from "./WorkGrid";
-import WorkList from "./WorkList";
 import ShotDeck from "./ShotDeck";
 import Greeting from "./Greeting";
 import { GitHubMark, LinkedInMark, MailMark } from "./icons";
@@ -31,29 +28,23 @@ import { GitHubMark, LinkedInMark, MailMark } from "./icons";
  * part that is mine: they cross the page on their own, and all of them are
  * parked in a row at the bottom.
  */
-// Every frame in the grid is the same height now, so the studies keep their
-// data order: the order the site, the API and the agents all use.
-const studies = projects.filter((p) => p.hasCaseStudy);
-const FIRST = 6;
-const FIRST_FAQ = 3;
-// The lead project gets its own section with a slideshow of its screens.
-const lead = projects[0];
+const FIRST_FAQ = 4;
+// The two products the site leads with, each with its own row in "Products".
+const [lead, second] = projects;
 const leadStudy = getCaseStudy(lead.slug)!;
+const secondStudy = getCaseStudy(second.slug)!;
 // Named in the hero's first line, linked to their case studies, each with
 // the icon its own site uses (copied into /icons, since the CSP allows no
-// other origin). Maestro's site has none, so it keeps a lettered square.
+// other origin).
 const projectIcon: Record<string, string> = {
   openreachout: "/icons/openreachout.svg",
   octo: "/icons/octo.svg",
 };
-// Named in the hero's first line, linked to their case studies.
-const featured = ["openreachout", "octo", "maestro"].map((s) => projects.find((p) => p.slug === s)!);
 const collections = [
-  { label: "Now building", note: "OpenReachOut, the largest build", href: "#now" },
-  { label: "Work with me", note: "AI automations, agents and apps", href: "#capabilities" },
-  { label: "How I build", note: "Six steps, each from real work", href: "#approach" },
-  { label: "Work", note: `${projects.filter((p) => p.hasCaseStudy).length} case studies`, href: "#work" },
-  { label: "Guides", note: "Patterns the projects share", href: "#guides" },
+  { label: "Products", note: "OpenReachOut and Octo", href: "#work" },
+  { label: "Work with me", note: "In-house products, agentic systems, software factories", href: "#capabilities" },
+  { label: "How I build", note: "The steps behind both products", href: "#approach" },
+  { label: "Agent skills", note: "Open source, for Claude and other agents", href: "#skills" },
   { label: "About", note: "Background, stack and questions", href: "/about" },
 ];
 
@@ -114,28 +105,6 @@ function CopyEmail() {
   );
 }
 
-type View = "grid" | "list";
-function useWorkView(): [View, (v: View) => void] {
-  const [view, setView] = useState<View>("grid");
-  useEffect(() => {
-    try {
-      const v = localStorage.getItem("work-view");
-      if (v === "list" || v === "grid") setView(v);
-    } catch {
-      /* private mode: the default is fine */
-    }
-  }, []);
-  const set = (v: View) => {
-    setView(v);
-    try {
-      localStorage.setItem("work-view", v);
-    } catch {
-      /* ignore */
-    }
-  };
-  return [view, set];
-}
-
 function useBengaluruTime() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
@@ -163,32 +132,26 @@ function Section({ id, title, aside, children }: { id: string; title: string; as
 // Logos the site already ships in /icons; `mono` ones are black and get
 // inverted in dark mode.
 const stackIcon: Record<string, { src: string; mono?: boolean }> = {
-  Python: { src: "/icons/python.svg" },
   TypeScript: { src: "/icons/typescript.svg" },
   React: { src: "/icons/react.svg" },
-  "Node.js": { src: "/icons/nodedotjs.svg" },
-  n8n: { src: "/icons/n8n.svg" },
+  "Rust and WebAssembly": { src: "/icons/rust.svg", mono: true },
   "Google Gemini": { src: "/icons/googlegemini.svg" },
-  OpenAI: { src: "/icons/openai.svg", mono: true },
-  "PostgreSQL with pgvector": { src: "/icons/postgresql.svg" },
+  "OpenAI Agents API": { src: "/icons/openai.svg", mono: true },
+  "Model Context Protocol": { src: "/icons/mcp.svg", mono: true },
+  Postgres: { src: "/icons/postgresql.svg" },
+  Python: { src: "/icons/python.svg" },
 };
 
 // The agent tooling the work is built with, leading the stack as chips.
-// The Model Context Protocol is moved up from the stack list rather than
-// listed twice.
 const tools: { label: string; src: string; mono?: boolean }[] = [
   { label: "Claude Code", src: "/icons/claudecode.svg" },
   { label: "Codex", src: "/icons/codex.svg" },
-  { label: "OpenAI Agents API", src: "/icons/openai.svg", mono: true },
-  { label: "Model Context Protocol", src: "/icons/mcp.svg", mono: true },
 ];
-const restOfStack = stack.filter((s) => s.label !== "the Model Context Protocol");
+const stackChips = [...stack.map((s) => s.label), ...onGitHub];
 
 export default function EraHome() {
   const time = useBengaluruTime();
-  const [allWork, setAllWork] = useState(false);
   const [allFaq, setAllFaq] = useState(false);
-  const [view, setView] = useWorkView();
   const root = useRef<HTMLDivElement>(null);
   useSectionReveal(root);
 
@@ -248,16 +211,12 @@ export default function EraHome() {
 
           <div className="era-hero-intro">
           <p className="era-intro">
-            I build AI products from zero to one, like{" "}
-            {featured.map((p, k) => (
+            I build AI products end to end, like{" "}
+            {projects.map((p, k) => (
               <span key={p.slug}>
-                {k > 0 && (k === featured.length - 1 ? " and " : ", ")}
+                {k > 0 && " and "}
                 <Link to={`/work/${p.slug}`} className="era-chip-link">
-                  {projectIcon[p.slug] ? (
-                    <img src={projectIcon[p.slug]} alt="" width={18} height={18} className="era-chip era-chip-img" />
-                  ) : (
-                    <span aria-hidden className="era-chip" data-k={k}>{p.title[0]}</span>
-                  )}
+                  <img src={projectIcon[p.slug]} alt="" width={18} height={18} className="era-chip era-chip-img" />
                   {p.title}
                 </Link>
               </span>
@@ -306,46 +265,76 @@ export default function EraHome() {
           </nav>
         </section>
 
-        {/* The lead project, with its screens as a stack of cards. */}
-        <Section
-          id="now"
-          title="Now building"
-          aside={
-            <span className="era-status">
-              <span aria-hidden className="era-mark" />
-              Live, first iteration
-            </span>
-          }
-        >
-          <ShotDeck slides={leadStudy.gallery ?? []} label={`${lead.title} screens`} decorative />
-          <div className="era-lead">
-            <h3 className="font-sans text-[1.25rem] font-semibold tracking-tight text-ink">
-              <Link to={`/work/${lead.slug}`} className="era-inline-link">{lead.title}</Link>
-              <span className="ml-2 text-base font-normal text-dim">{lead.kicker}</span>
-            </h3>
-            <p className="mt-2 text-[1.0625rem] leading-relaxed text-dim">{lead.outcome}</p>
-            <ul className="era-lead-points">
-              {leadStudy.howItWorks.slice(0, 4).map((h) => (
-                <li key={h.title}>{h.title}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[0.9375rem] leading-relaxed text-dim">
-              Newly added: LinkedIn lookup, which turns one profile link into the person, their posts and
-              company news and three openers that each name the post they build on; phone lookup with a live
-              line check; Crunchbase company profiles; a call-by-call timeline with real costs for every run;
-              and Google sign-in. One Rust rules core runs as WebAssembly in a Cloudflare Worker, and the work
-              continues.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Link to={`/work/${lead.slug}`} className="era-pill era-pill-dark">Read the case study</Link>
-              {lead.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="era-pill">
-                  {l.label === "GitHub" ? <GitHubMark /> : null}
-                  {l.label}
-                </a>
-              ))}
+        {/* The two products, up front: OpenReachOut with its screens as a
+            stack of cards, Octo with its workspace, then one line for
+            everything else. */}
+        <Section id="work" title="Products">
+          <article>
+            <ShotDeck slides={leadStudy.gallery ?? []} label={`${lead.title} screens`} decorative />
+            <div className="era-lead">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="font-sans text-[1.25rem] font-semibold tracking-tight text-ink">
+                  <Link to={`/work/${lead.slug}`} className="era-inline-link">{lead.title}</Link>
+                </h3>
+                <span className="era-status">
+                  <span aria-hidden className="era-mark" />
+                  In active development
+                </span>
+              </div>
+              <p className="mt-1 text-base text-dim">{lead.kicker}</p>
+              <p className="mt-2 text-[1.0625rem] leading-relaxed text-dim">{lead.outcome}</p>
+              <ul className="era-lead-points">
+                {leadStudy.howItWorks.slice(0, 4).map((h) => (
+                  <li key={h.title}>{h.title}</li>
+                ))}
+              </ul>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link to={`/work/${lead.slug}`} className="era-pill era-pill-dark">Read the case study</Link>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <article className="era-product">
+            {/* Decorative here and served from /era/, like the deck: the case
+                study page has the full screenshot with its description. */}
+            <Link to={`/work/${second.slug}`} className="era-product-shot" tabIndex={-1} aria-hidden>
+              <img
+                src={`/era${secondStudy.shot!.src}`}
+                alt=""
+                width={secondStudy.shot!.width}
+                height={secondStudy.shot!.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </Link>
+            <div className="era-lead">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="font-sans text-[1.25rem] font-semibold tracking-tight text-ink">
+                  <Link to={`/work/${second.slug}`} className="era-inline-link">{second.title}</Link>
+                </h3>
+                <span className="era-status">
+                  <span aria-hidden className="era-mark" />
+                  Open source
+                </span>
+              </div>
+              <p className="mt-1 text-base text-dim">{second.kicker}</p>
+              <p className="mt-2 text-[1.0625rem] leading-relaxed text-dim">{second.outcome}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link to={`/work/${second.slug}`} className="era-pill era-pill-dark">Read the case study</Link>
+                {second.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="era-pill">
+                    <GitHubMark />
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          <p className="era-more">
+            Everything else I've published is{" "}
+            <a href={GITHUB} target="_blank" rel="noreferrer noopener" className="era-inline-link">on GitHub</a>.
+          </p>
         </Section>
 
         {/* For someone deciding whether to bring me a problem: what people
@@ -354,10 +343,8 @@ export default function EraHome() {
             made). The id is the nav's target. */}
         <Section id="capabilities" title="Work with me">
           <p className="text-[1.0625rem] leading-relaxed text-ink">
-            Bring me the AI work you need done: a process that should run itself, a product or agent that needs
-            building, a site that needs moving, or an AI feature that isn't behaving. I've done this for clients
-            alongside DemandNXT; their projects stay private, and the public work on this page is built to the
-            same standard.
+            I work as a technical partner. You bring the product you want to exist, for your own business or for
+            your client, and I build it end to end.
           </p>
           <ul className="era-caps">
             {capabilities.map((c) => (
@@ -368,9 +355,9 @@ export default function EraHome() {
             ))}
           </ul>
           <p className="mt-6 text-[0.9375rem] leading-relaxed text-dim">
-            How it goes: you describe how the work runs today and what a good result looks like. I tell you how
-            I'd structure it and which parts are most likely to break, then build it in the open and hand it over
-            with the source, the tests and the reasoning. {reliability}
+            How it goes: you describe how things run today and what a good result looks like. I tell you how I'd
+            structure it and which parts are most likely to break, then build it and hand it over with the source,
+            the tests and the reasoning. {reliability}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <a href="#contact" className="era-pill era-pill-dark">Start a conversation</a>
@@ -381,40 +368,19 @@ export default function EraHome() {
         <Section id="about" title="About">
           <div className="space-y-4 text-[1.0625rem] leading-relaxed text-dim">
             <p className="text-ink">{identitySentence}</p>
-            {/* The live About copy, kept close to word for word: these are
-                the passages answer engines already quote. The migration line
-                names DemandNXT's site because "the company website" was read
-                by Google AI Mode as this portfolio moving to Astro. */}
             <p>
-              At DemandNXT I was promoted to AI Engineer, and I now lead AI
-              engineering: AI work across the company's six B2B brands runs through me, from the agents and
-              pipelines to how they ship. I'm also leading the migration of DemandNXT's own website off legacy
-              WordPress onto a codebase built with Astro, with CloudCannon and Payload CMS for the team's
-              editing.
+              At DemandNXT I was promoted to AI Engineer, and I now lead AI engineering: AI work across the
+              company's six B2B brands runs through me, from the agents and pipelines to how they ship.
             </p>
             <p>
-              Alongside DemandNXT I work with clients on AI automations, agents and apps. Those projects belong
-              to the businesses they were built for, so they aren't shown here; the public work on this page is
-              my own, built to the same standard.
-            </p>
-            {/* Octo leads, with what it actually does under load. AI Mode,
-                reading only the old line naming Octo and Maestro side by side,
-                priced the owner as a junior; it changed its answer once it had
-                read Octo's validation and security records. Every clause here
-                is in that repo's README, VALIDATION.md or SECURITY.md. */}
-            <p>
-              In practice that means the model, the backend, and the interface around it. My largest build is
-              OpenReachOut, an agentic outreach product on one Rust core that runs on Cloudflare Workers and as
-              a local app. My main live work is Octo, a live, open-source multi-agent research workspace on the OpenAI Agents API. It opens
-              every page a report cites to check the claim, fetches only public addresses and checks again after
-              every redirect, and takes questions by voice over Gemini Live. It never decodes Brotli from an
-              untrusted server, so the October 2026 Node.js decoder vulnerability can't reach it even on an
-              unpatched runtime.
+              On my own time I build products, and that's where I'm heading: product engineering, deciding what's
+              worth building and who it's for as well as building it. OpenReachOut and Octo are both solo builds,
+              from the idea to the interface.
             </p>
             <p>
-              What I care about is the unglamorous part: making AI systems behave the same way on the hundredth
-              run as the first. That gap, between a demo and something a business can lean on, is most of the
-              job, and it's the part I'm good at.
+              The part I care about most is the gap between a good demo and something people can rely on. Client
+              projects belong to the businesses I built them for, so they aren't shown here; the work on this page
+              is my own.
             </p>
           </div>
           <Turntable />
@@ -445,42 +411,6 @@ export default function EraHome() {
           </ol>
         </Section>
 
-        <Section
-          id="work"
-          title="Work"
-          aside={
-            <div className="era-seg" role="group" aria-label="Show the work as">
-              <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>Grid</button>
-              <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
-            </div>
-          }
-        >
-          <p className="mb-5 text-sm text-dim">{studies.length} case studies, the strongest first.</p>
-          {view === "list" ? <WorkList items={studies} /> : <WorkGrid items={studies} collapsed={!allWork} />}
-          {view === "grid" && studies.length > FIRST && (
-            <div className="mt-6 flex justify-center">
-              <button type="button" className="era-pill" aria-expanded={allWork} onClick={() => setAllWork((v) => !v)}>
-                {allWork ? "Show fewer" : `Show all ${studies.length}`}
-              </button>
-            </div>
-          )}
-        </Section>
-
-        {/* The case studies' shared patterns, written up by question: the
-            shape answer engines quote for "how do I" searches. */}
-        <Section id="guides" title="Guides">
-          <ul className="era-box era-rows">
-            {guides.map((g) => (
-              <li key={g.slug}>
-                <h3 className="font-sans text-base font-semibold text-ink">
-                  <Link to={`/guides/${g.slug}`} className="era-inline-link">{g.title}</Link>
-                </h3>
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-dim">{g.metaDescription}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
         <Section id="experience" title="Experience">
           <ol className="era-box era-rows">
             {experience.map((e) => (
@@ -505,12 +435,12 @@ export default function EraHome() {
                 {t.label}
               </li>
             ))}
-            {restOfStack.map((s) => {
-              const icon = stackIcon[s.label];
+            {stackChips.map((label) => {
+              const icon = stackIcon[label];
               return (
-                <li key={s.label}>
+                <li key={label}>
                   {icon && <img src={icon.src} alt="" width={16} height={16} loading="lazy" decoding="async" className={icon.mono ? "icon-mono" : undefined} />}
-                  {s.label}
+                  {label}
                 </li>
               );
             })}

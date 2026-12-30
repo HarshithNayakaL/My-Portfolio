@@ -94,7 +94,7 @@ for (const [d, rs] of descriptions) if (rs.length > 1) fail("duplicate descripti
 // Search engines index hidden text: AI Mode described the helmet display's
 // hover labels as the owner's "F1 competitors". Decorative labels are drawn
 // by CSS from attributes, so these blocks must contain no text at all.
-const DECOR = ["hg", "era-garage", "era-object", "pv-btns", "wk-finder", "era-rossi"];
+const DECOR = ["hg", "era-garage", "era-object", "pv-btns", "era-rossi"];
 const textOf = (s, cls) => {
   const out = [];
   for (const m of s.matchAll(new RegExp(`<([a-z]+)\\b[^>]*\\bclass="(?:[^"]* )?${cls}(?: [^"]*)?"[^>]*>`, "g"))) {
@@ -179,8 +179,19 @@ const STALE = [
   [/blogspace|BlogSpace/, "BlogSpace was retired (410)"],
   [/seo-command-center/, "the old audit-platform URL only redirects"],
   [/select freelance/, "availability wording changed"],
-  // Either order: "at DemandNXT ... BrandForge" and "BrandForge ... at DemandNXT".
-  [/built at DemandNXT|at DemandNXT[^.]{0,60}\b(BrandForge|Maestro|Cannon|SPECTRA|Creative-Ops|audit platform)\b|\b(BrandForge|Maestro|Cannon|SPECTRA|Creative-Ops|audit platform)\b[^.]{0,60}at DemandNXT/, "no project is attributed to the employer"],
+  // The site narrowed to OpenReachOut and Octo in December 2026. Everything
+  // else is one link to GitHub, so none of these names belongs on any
+  // surface; old addresses redirect (MOVED in middleware.ts).
+  [/\bMaestro\b|\bSPECTRA\b|\bCannon\b|\bBrandForge\b|\bNova\b|Personal MCP OS|Creative-Ops|Multi-Brand Audit|AI Company Briefs|YouTube to Sheets|Slack Weekly Report/i, "only OpenReachOut and Octo are shown"],
+  [/\/work\/(maestro|spectra|cannon|brandforge|nova-ai|personal-os-mcp|creative-ops-pipeline|brand-audit-platform|airtable-ai-company-briefs|youtube-scraper-google-sheets|slack-weekly-report-bot)\b/, "a removed case study"],
+  [/\/guides\/|\bguides drawn\b|#guides\b/, "the guides were removed"],
+  // The offer is products and agentic systems, not automation by the hour.
+  [/\bn8n\b|automation engineer|website migration|zero to one/i, "earlier positioning"],
+  // OpenReachOut's repository is private and its app is for its owner; Octo's
+  // hosted workspace shows its saved runs to anyone who opens it.
+  [/workers\.dev|octo-agents\.vercel\.app|github\.com\/HarshithNayakaL\/openreachout/i, "a link visitors can't use or shouldn't be sent to"],
+  // Either order: "at DemandNXT ... Octo" and "Octo ... at DemandNXT".
+  [/built at DemandNXT|\b(OpenReachOut|Octo)\b[^.]{0,40}(?:at|for) DemandNXT/, "no product is attributed to the employer"],
 ];
 // The earlier job title is written nowhere. It was the exact string of a
 // campus hiring-drive listing with a salary in it, and in December 2026

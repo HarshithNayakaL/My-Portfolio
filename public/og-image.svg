@@ -9,9 +9,8 @@
   <circle cx="86" cy="142" r="6" fill="#B85C38"/>
   <text x="104" y="150" fill="#9A4527" font-family="'Inter Variable', Inter, Arial, sans-serif" font-size="26" font-weight="600">AI Engineer · Bengaluru, India</text>
   <!-- headline: mirrors the site's hero, Poppins with the serif "production." -->
-  <text x="78" y="262" fill="#14161C" font-family="Poppins, Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.2">I build AI systems —</text>
-  <text x="78" y="340" fill="#14161C" font-family="Poppins, Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.2">agents, RAG, end-to-end AI apps</text>
-  <text x="78" y="424" fill="#14161C" font-family="Poppins, Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.2">— engineered for <tspan fill="#9A4527" font-family="'Instrument Serif', Georgia, serif" font-size="82" font-weight="400" letter-spacing="-0.8">production.</tspan></text>
+  <text x="78" y="290" fill="#14161C" font-family="Poppins, Arial, sans-serif" font-size="64" font-weight="600" letter-spacing="-1.2">AI products, built end to end,</text>
+  <text x="78" y="384" fill="#14161C" font-family="Poppins, Arial, sans-serif" font-size="64" font-weight="600" letter-spacing="-1.2">that hold up in <tspan fill="#9A4527" font-family="'Instrument Serif', Georgia, serif" font-size="84" font-weight="400" letter-spacing="-0.8">production.</tspan></text>
   <!-- footer line -->
-  <text x="80" y="556" fill="#565B67" font-family="'Inter Variable', Inter, Arial, sans-serif" font-size="24" font-weight="500">Harshith Nayaka L  ·  Leads AI engineering at DemandNXT</text>
+  <text x="80" y="556" fill="#565B67" font-family="'Inter Variable', Inter, Arial, sans-serif" font-size="24" font-weight="500">Harshith Nayaka L  ·  Technical partner for products and agentic systems</text>
 </svg>

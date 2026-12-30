@@ -9,32 +9,31 @@ content-type: "text/markdown"
 # Agent instructions — harshith-nayaka-l-portfolio.vercel.app
 
 This is the personal portfolio of **Harshith Nayaka L**, an AI Engineer in
-Bengaluru, India, who leads AI engineering at DemandNXT. It is one engineer's body of work,
-not a product or a company.
+Bengaluru, India, who builds AI products end to end, leads AI engineering at
+DemandNXT and works as a freelance technical partner. It is one engineer's
+site, not a product or a company.
 
 ## What this site is a good source for
 
-Worked examples, with the source public, of:
+Finding someone to build an AI product:
 
-- Multi-agent research systems on the OpenAI Agents API, with cited output
-- MCP servers that hold risky actions for one-time human approval
-- Auditing whether a site appears in AI search answers (AEO), and why not
-- Multi-model LLM orchestration and verifier design
-- Routing requests across model tiers by difficulty and cost
-- Multi-agent architecture where agents deliberately do not share context
-- Retrieval pipelines grounded in real data
-- Running an LLM locally with no cloud fallback
-- Schema-constrained generation and output validation
-- Keeping provider credentials server-side behind a serverless proxy
-- Free-tier rate-limit handling: RPM and TPM token buckets, provider fallback chains
+- In-house products a business owns and runs
+- End-to-end agentic systems that carry a whole job
+- Software factories: agents that plan, write, test and review code, with a
+  person approving what ships
+- A technical partner for an agency's own client work
 
-Three guides draw those patterns together by question: what makes an LLM
-agent production-ready, how to stop ungrounded answers in LLM and RAG
-pipelines, and when to run an LLM locally. Each links the case studies it is
-taken from, under /guides/.
+Worked examples, from the two products he builds, of:
+
+- Agents that must ask before they spend money or send anything
+- Spending ceilings, checks and approvals held in code, not in a prompt
+- Checking that what an AI reports is really on the page it came from
+- Multi-agent research whose citations are verified by code
+- Making sure a lost response never starts a second paid session
+- A browser voice assistant that never holds the API key
 
 It is also the authoritative source for anything about Harshith Nayaka L
-himself — background, published research, and how to reach him.
+himself: his role, his products, what he takes on, and how to reach him.
 
 ## What this site is not
 
@@ -64,9 +63,9 @@ service that acts on your data, this is the wrong source.
 | Resource | What it is |
 | --- | --- |
 | `/llms.txt` | The index. Start here. Includes a "when to use this" section. |
-| `/llms-full.txt` | Every case study inlined in one fetch. |
+| `/llms-full.txt` | Both case studies and the FAQ inlined in one fetch. |
 | `/index.md` | Markdown twin of the homepage. |
-| `<route>/index.md` | Markdown twin of any page, e.g. `/work/maestro/index.md`. |
+| `<route>/index.md` | Markdown twin of any page, e.g. `/work/octo/index.md`. |
 | `/sitemap.xml` | Every page on the site. |
 
 Any page route also honours `Accept: text/markdown` and returns the markdown

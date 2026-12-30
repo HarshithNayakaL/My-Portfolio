@@ -1,7 +1,3 @@
-import SectionHeading from "./SectionHeading";
-import Reveal from "./Reveal";
-import Icon from "./Icon";
-
 /**
  * The FAQ, in my voice, in the words people actually use. The first version
  * was written for a parser: keyword-stuffed questions nobody types ("Can I
@@ -13,7 +9,8 @@ import Icon from "./Icon";
  *
  * So: questions a client or another engineer would really ask, first person
  * throughout, and a first sentence that answers on its own, because that is
- * the sentence an answer engine lifts. Every fact traces to a project page.
+ * the sentence an answer engine lifts. Every fact traces to a project page, and
+ * services are described as what he offers, never as past client deliveries.
  *
  * This list is the single source for the visible FAQ, the FAQPage schema, the
  * markdown twins, llms-full.txt, the API and the A2A agent. Every question is
@@ -23,7 +20,31 @@ import Icon from "./Icon";
 export const faqs: { q: string; a: string }[] = [
   {
     q: "Who are you?",
-    a: "I'm Harshith Nayaka L, an AI engineer in Bengaluru (Bangalore), India. I lead AI engineering at DemandNXT, where I own AI work across its six B2B brands. At work I build AI systems for marketing and creative teams and I'm moving DemandNXT's own website off legacy WordPress onto an Astro codebase; in public I've shipped OpenReachOut, an agentic outreach product built on one Rust core, Octo, a live multi-agent research workspace on the OpenAI Agents API, and Maestro, a multi-model LLM orchestration engine, all open-source.",
+    a: "I'm Harshith Nayaka L, an AI engineer in Bengaluru (Bangalore), India. I build AI products end to end. The two I'm building now are OpenReachOut, an outbound product that goes from describing who to reach to sending the email, and Octo, an open-source research workspace that checks its own citations. I also lead AI engineering at DemandNXT, where I own AI work across its six B2B brands.",
+  },
+  {
+    q: "What can I bring you in to build?",
+    a: "Whole products. That means in-house products your business owns and runs, end-to-end agentic systems that carry a whole job, and software factories where agents plan, write, test and review code with a person approving what ships. I take the technical side from the first scope to the handover.",
+  },
+  {
+    q: "What does working with a technical partner look like?",
+    a: "You bring the problem and the people who have it, and I own how it gets built. You describe how things run today and what a good result looks like. I tell you how I'd structure it and which parts are most likely to break, then I build it and hand it over with the source, the tests and the reasoning behind the decisions.",
+  },
+  {
+    q: "I run an agency or consultancy. Can you build a product for our client?",
+    a: "Yes, that's one of the ways I work. You keep the relationship and the brief, and I'm the technical partner behind it: architecture, agents, backend, interface and handover.",
+  },
+  {
+    q: "What is a software factory?",
+    a: "A production line for software, run by agents. A spec goes in, agents plan the work, write the code, test it and review each other's changes, and a person approves what ships. What makes one useful is the checking: limits, tests and approvals held in code, so output that looks right but isn't gets stopped before it merges.",
+  },
+  {
+    q: "What is an end-to-end agentic system?",
+    a: "One where agents carry a whole job instead of a single step, and code keeps them honest along the way. OpenReachOut is an example: agents research the web, check contact details, draft the emails and send them, while spending limits, checks and approvals stay in code where an agent can't change them.",
+  },
+  {
+    q: "Are you an AI engineer or a product engineer?",
+    a: "An AI engineer today, heading toward product engineering. I already work on what a product should do as well as how it runs: OpenReachOut and Octo are my own products, from the idea to the interface. AI engineering is how I build them.",
   },
   {
     q: "Are you available for freelance work?",
@@ -34,136 +55,47 @@ export const faqs: { q: string; a: string }[] = [
     a: "There's no rate card on this site, on purpose: the price depends entirely on what needs building, and a number on a page can't know that. Email me what you're trying to do and we can talk about it.",
   },
   {
-    q: "I'm looking for an AI engineer in Bangalore. What should I actually check?",
-    a: "Check things you can verify rather than a skills list: a system you can try, code you can read, and a straight answer to what happens when the model is wrong. That last one matters most, because every demo works and the failures only show up in production. Every public project on this site links its code or a live app for that reason, and I'm based in Bengaluru myself if you want to judge me the same way.",
-  },
-  {
-    q: "Can you automate our marketing workflows with AI?",
-    a: "Yes. At DemandNXT I build AI systems for marketing and creative teams, and the shape is usually the same: a brief goes in, content comes out, and most of the work is the checking in between. The public projects here show that pattern. The Creative-Ops Pipeline is about 90 n8n nodes that send each request to the right model, force the output into a fixed structure and stop bad output at QA gates instead of shipping it. BrandForge goes further: it reads a brand from its own website, generates a six-shot campaign, and repairs or blocks any image that doesn't match the real product.",
-  },
-  {
-    q: "What's the difference between an AI engineer and a regular backend developer?",
-    a: "Mostly what happens when things go wrong. A normal backend either works or throws an error; a model always gives you an answer, including when it's wrong. So on top of the usual building, the job is sending each request to the right model, checking output instead of trusting it, having a second model verify the first, and making the hundredth run behave like the first.",
-  },
-  {
-    q: "How long have you been doing this?",
-    a: "Long enough to have moved fast: I've been building with LLMs since the early ChatGPT days, and at DemandNXT I was promoted to AI Engineer and now lead AI engineering across its six B2B brands. Alongside that I build AI automations and apps for clients. Most of my own work is open source, so you can judge the work rather than the years.",
-  },
-  {
-    q: "What's your tech stack, and can you work with the tools we already use?",
-    a: "Probably, yes. Which model or cloud you use is a wiring choice, not a rebuild. My shipped work runs on OpenAI, Gemini, Claude and Groq-hosted open models such as Llama, Qwen and gpt-oss, with Python and FastAPI, TypeScript, React and Node, n8n, Postgres and Cloudflare Workers around them. Day to day I build with Claude Code and OpenAI Codex, and I also work in Rust, Bun and Astro. In Cannon, swapping the AI provider touches one interface, not the whole app.",
-  },
-  {
-    q: "Do you build the whole app, or just the AI part?",
-    a: "The whole app, when that's what's needed. The model is usually the smallest part: someone still has to build the API, the database, the interface people actually use and the tests that stop it breaking. Cannon, for example, ships with 91 unit tests and 13 end-to-end tests that run in CI.",
-  },
-  {
-    q: "Do I get the source code?",
-    a: "Yes. Most of my work is already public on GitHub, so you can read it before deciding anything. You get the source, the tests and the reasoning behind the decisions, which is the part that's otherwise lost six months later.",
-  },
-  {
     q: "What do you need from me to get started?",
     a: "A rough description of how the process works today and what a good result would look like. Not a spec: a spec written before anyone knows where it breaks is usually wrong. From that I can tell you how I'd structure it and which parts are most likely to fail.",
   },
   {
+    q: "Do you build the whole product, or just the AI part?",
+    a: "The whole product. The model is usually the smallest part: someone still has to build the API, the database, the interface people use and the tests that stop it breaking. OpenReachOut runs on a Rust core with a React interface, and Octo has its own backend, database, voice assistant and 140 backend tests.",
+  },
+  {
+    q: "Do I get the source code?",
+    a: "Yes. You get the source, the tests and the reasoning behind the decisions, which is the part that's otherwise lost six months later.",
+  },
+  {
     q: "How do you stop AI from hallucinating and making things up?",
-    a: "You can't stop a model from hallucinating, but you can stop what it invents from reaching your users. I do three things: ground the model in real sources instead of its memory, never let a model grade its own work, and let code, not the model, make the final call. In BrandForge every conclusion about a brand is marked as either seen on a specific page of its website or inferred, and an image that fails its checks is repaired or blocked, never quietly shipped. In Maestro, a model from a different family checks every answer.",
+    a: "You can't stop a model from hallucinating, but you can stop what it invents from reaching your users. I ground the model in real sources, and I let code make the final call. In Octo, code opens every page a report cites and marks each claim as supported, partly supported or not found. In OpenReachOut, when the AI finds a person's name on a web page, code checks that the name is really there.",
   },
   {
-    q: "Which AI model should my app use?",
-    a: "Usually more than one. Most requests don't need your most expensive model, so it pays to score each request first and send it to the cheapest model that can handle it. My project Nova does exactly that: it rates every message on reasoning, code, breadth and context, starts from a mid-sized model, and only moves to the 20B or 120B model when the request clearly calls for it.",
+    q: "How do you keep an AI agent from spending money or acting on its own?",
+    a: "Put the limit in code, where the agent can't argue with it. In OpenReachOut every paid step names the most it can cost and waits for a yes, and emails go out one at a time from your own Gmail only after you confirm them. In Octo, the voice assistant can fill in a research brief but never start it.",
   },
   {
-    q: "How do I know if my business shows up in ChatGPT or Google's AI answers?",
-    a: "Ask them the questions your customers would ask, and look at whether you're named and who's named instead. That's what my tool SPECTRA automates. It also shows where a fact about your site gets lost on the way to the answer, and it scores the result with fixed, inspectable rules rather than asking an AI to grade you. It's live and open-source.",
+    q: "I'm looking for an AI engineer in Bangalore. What should I actually check?",
+    a: "Check things you can verify rather than a skills list: a product someone took all the way, code you can read, and a straight answer to what happens when the model is wrong. That last one matters most, because every demo works and the failures only show up in production. I'm based in Bengaluru myself if you want to judge me the same way.",
   },
   {
-    q: "Is it safe to let an AI agent use my computer?",
-    a: "Only if it can't approve itself. My Personal MCP OS lets an AI client use the filesystem, shell, browser and an Android phone, but anything risky stops and waits for a human, and that approval works once, for that exact action, and expires in five minutes. Every browser click counts as risky, and nothing is reachable from outside the machine.",
+    q: "What's your tech stack, and can you work with the tools we already use?",
+    a: "Probably, yes. Which model or cloud you use is a wiring choice, not a rebuild. My two products run on TypeScript, React, Rust, Express, Postgres and Cloudflare Workers, with OpenAI, Gemini and other models behind them, and my other public code is in Python, FastAPI and Next.js. Day to day I build with Claude Code and OpenAI Codex.",
+  },
+  {
+    q: "How long have you been doing this?",
+    a: "I've been building with LLMs since the early ChatGPT days. At DemandNXT I was promoted to AI Engineer and now lead AI engineering across its six B2B brands. The better question is what I can build, and OpenReachOut and Octo are there to answer it.",
   },
   {
     q: "Have you worked with clients?",
-    a: "Yes. Alongside DemandNXT I build AI automations, agents and apps for clients. Those projects belong to the businesses I built them for, so they aren't shown here; the public work on this site is my own, built to the same standard, and you can read every line of it.",
+    a: "Yes. Alongside DemandNXT I work with clients as a technical partner. Those projects belong to the businesses I built them for, so they aren't shown here; the public work on this site is my own.",
   },
   {
-    q: "Can an AI agent do sales prospecting without running up costs or spamming people?",
-    a: "Yes, if every paid step and every send needs a yes. In my OpenReachOut, agents find people with Treg, Gemini scores their fit and a research agent gathers company context, but each paid step is a separate job under a spending ceiling the server enforces, a retried request reuses its idempotency key so nothing is charged twice, and the emails you confirm go out one at a time from your own Gmail. The app's access to it is send-only, so it can't read your mail.",
+    q: "Where can I see your other projects?",
+    a: "On GitHub, at github.com/HarshithNayakaL. This site covers the two products I'm putting my time into, OpenReachOut and Octo, and the agent skills I publish.",
   },
   {
-    q: "Do you use LLM-as-a-judge to evaluate AI output?",
-    a: "Where a judgement needs a model, yes, but never a model grading itself. In Maestro the verifier always comes from a different model family than the worker, because LLM judges rate their own kind higher. Where a rule can decide, I use the rule: BrandForge's image judge scores each shot, but a failed product invariant forces a repair however good the score, and Octo checks a citation by opening the cited page rather than asking a model if it looks right.",
-  },
-  {
-    q: "How do you stop multiple AI agents from mixing up each other's data?",
-    a: "Enforce the separation in the code that reads the data, not in the prompt. In Cannon each agent has its own tools and its own data, and the data-access layer won't let one agent read another's. Asking a model to stay in its lane doesn't hold; a hard boundary does.",
-  },
-  {
-    q: "What kind of projects do you take on?",
-    a: "AI systems that have to work without someone babysitting them: multi-agent assistants, AI that answers from your own data, AI features inside an existing product, and the backend and interface around all of that. Also plain automation with n8n when that's what the problem needs, rather than adding a model for its own sake.",
-  },
-  {
-    // Google AI Mode credited this portfolio with DemandNXT's WordPress to
-    // Astro migration. A published answer is what an answer engine quotes.
     q: "What is this site built with?",
-    a: "This portfolio is a React and TypeScript site built with Vite, prerendered to static HTML and hosted on Vercel. It isn't the Astro migration: that's DemandNXT's own company website. Every page also has a markdown version for AI agents, the same content is served as a read-only JSON API and MCP server, and the source is public on GitHub.",
+    a: "This portfolio is a React and TypeScript site built with Vite, prerendered to static HTML and hosted on Vercel. Every page also has a markdown version for AI agents, the same content is served as a read-only JSON API and MCP server, and the source is public on GitHub.",
   },
 ];
-
-export default function Faq() {
-  return (
-    <section
-      id="faq"
-      className="scroll-mt-28 border-t border-line bg-surface/20"
-    >
-      <div className="shell py-20 md:py-28">
-        <Reveal>
-          <SectionHeading
-            title="Questions worth asking"
-            intro="The things people ask before starting, answered against work you can go and read."
-          />
-        </Reveal>
-
-        {/* Native <details> rather than a scripted accordion.
-            Nineteen answers laid out in full is a wall; the disclosure makes
-            the list scannable. Doing it with the element the platform already
-            has means it opens before hydration, works with the keyboard for
-            free, and announces its own expanded state — no aria-expanded to
-            keep in sync, no JS to ship.
-
-            The answers stay in the HTML either way, which is the part that
-            matters here: this section is what the FAQPage schema and the
-            markdown twins are generated from, and an answer engine reads the
-            markup, not the open state. Verified after the change by grepping
-            the prerendered HTML for the answer text. */}
-        <div className="mt-14 max-w-3xl">
-          {faqs.map((f, i) => (
-            <Reveal
-              key={f.q}
-              delay={(i % 3) * 0.06}
-              className="border-t border-line first:border-t-0"
-            >
-              <details className="faq-item group" open={i === 0}>
-                <summary className="faq-summary">
-                  {/* A span, not an h3: a <summary> is a button, and headings
-                      inside it can drop out of screen readers' heading lists. */}
-                  <span className="faq-q">
-                    {f.q}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="faq-toggle"
-                  >
-                    <Icon name="plus" />
-                  </span>
-                </summary>
-                <div className="faq-a">
-                  {f.a}
-                </div>
-              </details>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}

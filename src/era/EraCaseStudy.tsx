@@ -2,11 +2,9 @@ import ShotDeck from "./ShotDeck";
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getCaseStudy } from "../data/caseStudies";
-import { guidesCiting } from "../data/guides";
-import { EMAIL, NAME, projects } from "../data/projects";
+import { EMAIL, GITHUB, NAME, projects } from "../data/projects";
 import { headlineRole } from "../components/About";
 import SystemFigure, { fitsCanvas } from "../components/SystemFigure";
-import AllStudies from "../components/AllStudies";
 import { techIcon } from "./techIcons";
 import { Arrow, GitHubMark, GlobeMark } from "./icons";
 import { isDeployment, isRepo } from "./links";
@@ -20,8 +18,6 @@ import { isDeployment, isRepo } from "./links";
  * and sources), because the structured data and the markdown twin are built
  * from the same study and check-site compares them with this page.
  */
-const studyOrder = projects.filter((p) => p.hasCaseStudy);
-
 const published = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 function useClock() {
@@ -76,10 +72,8 @@ export default function EraCaseStudy() {
   }
 
   const live = study.links.some((l) => isDeployment(l.href));
-  const status = study.inProgress ? "In progress" : live ? "Live" : "Code on GitHub";
-  const i = studyOrder.findIndex((p) => p.slug === study.slug);
-  const prev = studyOrder[(i - 1 + studyOrder.length) % studyOrder.length];
-  const next = studyOrder[(i + 1) % studyOrder.length];
+  const status = study.inProgress ? "In active development" : live ? "Live" : "Open source";
+  const other = projects.find((p) => p.slug !== study.slug)!;
 
   const phoneFits = fitsCanvas(study.pipeline, 312, true);
   const intro =
@@ -133,7 +127,7 @@ export default function EraCaseStudy() {
         </div>
       </div>
 
-      {/* Header. The kicker is part of the <h1>: a heading of just "Maestro"
+      {/* Header. The kicker is part of the <h1>: a heading of just "Octo"
           carries none of the words anyone searches. */}
       <Row className="cs-head">
         <Link to="/#work" className="cs-back" aria-label="Back to all work">
@@ -281,7 +275,7 @@ export default function EraCaseStudy() {
         </ul>
       </Block>
 
-      <Block title="What it changed">
+      <Block title="Where it stands">
         <ul className="cs-list">
           {study.results.map((r) => (
             <li key={r.label}>
@@ -334,51 +328,31 @@ export default function EraCaseStudy() {
         </Block>
       ) : null}
 
-      {guidesCiting(study.slug).length > 0 && (
-        <Block title="Guides that draw on this project">
-          <ul className="cs-list">
-            {guidesCiting(study.slug).map((g) => (
-              <li key={g.slug}>
-                <Link to={`/guides/${g.slug}`} className="font-semibold text-ink underline underline-offset-4">
-                  {g.title}
-                </Link>
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-dim">{g.metaDescription}</p>
-              </li>
-            ))}
-          </ul>
-        </Block>
-      )}
-
       <Row>
-        <h2 className="text-[1.625rem] leading-tight tracking-tight text-ink">Want something like this built?</h2>
+        <h2 className="text-[1.625rem] leading-tight tracking-tight text-ink">Want a product like this built?</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           <a href={`mailto:${EMAIL}?subject=Project%20enquiry`} className="cs-btn cs-btn-dark">
             Get in touch <Arrow />
           </a>
-          <Link to="/#work" className="cs-btn">See more work</Link>
+          <Link to="/#capabilities" className="cs-btn">See how I work with you</Link>
         </div>
       </Row>
 
-      {/* Neighbours as cells, then every study: each one a hop from any other. */}
-      {studyOrder.length > 1 && (
-        <div className="cs-row">
-          <nav aria-label="More case studies" className="cs-cell cs-nav">
-            <Link to={`/work/${prev.slug}`}>
-              <span className="text-[max(12px,0.8125rem)] text-dim">Previous</span>
-              <span className="mt-0.5 block font-display text-xl text-ink">{prev.title}</span>
-              <span className="block text-sm text-dim">{prev.kicker}</span>
-            </Link>
-            <Link to={`/work/${next.slug}`} className="text-right">
-              <span className="text-[max(12px,0.8125rem)] text-dim">Next</span>
-              <span className="mt-0.5 block font-display text-xl text-ink">{next.title}</span>
-              <span className="block text-sm text-dim">{next.kicker}</span>
-            </Link>
-          </nav>
-        </div>
-      )}
-      <Row>
-        <AllStudies current={study.slug} className="" />
-      </Row>
+      {/* The other product, and GitHub for everything that has no page here. */}
+      <div className="cs-row">
+        <nav aria-label="More work" className="cs-cell cs-nav">
+          <Link to={`/work/${other.slug}`}>
+            <span className="text-[max(12px,0.8125rem)] text-dim">The other product</span>
+            <span className="mt-0.5 block font-display text-xl text-ink">{other.title}</span>
+            <span className="block text-sm text-dim">{other.kicker}</span>
+          </Link>
+          <a href={GITHUB} target="_blank" rel="noreferrer noopener" className="text-right">
+            <span className="text-[max(12px,0.8125rem)] text-dim">Everything else</span>
+            <span className="mt-0.5 block font-display text-xl text-ink">On GitHub</span>
+            <span className="block text-sm text-dim">The rest of my public work</span>
+          </a>
+        </nav>
+      </div>
       <div className="cs-row cs-row-end" aria-hidden>
         <div className="cs-cell" />
       </div>
