@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(ROOT, "dist");
-const ORIGIN = "https://harshith-nayaka-l-portfolio.vercel.app";
+const ORIGIN = "https://harshithnayaka.com";
 const problems = [];
 const fail = (rule, detail) => problems.push(`${rule}: ${detail}`);
 
@@ -57,7 +57,7 @@ for (const f of files.filter((f) => TEXT.test(f))) {
   const s = read(f);
   const urls = new Set([
     ...[...s.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]),
-    ...[...s.matchAll(/https:\/\/harshith-nayaka-l-portfolio\.vercel\.app(\/[^\s"'<>)\]`,\\]*)/g)].map((m) => m[1]),
+    ...[...s.matchAll(/https:\/\/harshithnayaka\.com(\/[^\s"'<>)\]`,\\]*)/g)].map((m) => m[1]),
   ]);
   for (let u of urls) {
     u = u.replace(/[.:;]+$/, "");
@@ -179,6 +179,9 @@ const STALE = [
   [/blogspace|BlogSpace/, "BlogSpace was retired (410)"],
   [/seo-command-center/, "the old audit-platform URL only redirects"],
   [/select freelance/, "availability wording changed"],
+  // The site moved to harshithnayaka.com in December 2026; vercel.json
+  // redirects the old address.
+  [/harshith-nayaka-l-portfolio\.vercel\.app/, "the old address only redirects"],
   // The site narrowed to OpenReachOut and Octo in December 2026. Everything
   // else is one link to GitHub, so none of these names belongs on any
   // surface; old addresses redirect (MOVED in middleware.ts).

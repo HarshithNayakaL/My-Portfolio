@@ -1,6 +1,6 @@
 # Harshith Nayaka L — portfolio site
 
-Source for [harshith-nayaka-l-portfolio.vercel.app](https://harshith-nayaka-l-portfolio.vercel.app),
+Source for [harshithnayaka.com](https://harshithnayaka.com),
 the portfolio of Harshith Nayaka L, an AI Engineer in Bengaluru and technical
 partner who builds AI products, agentic systems and software factories end to
 end. It leads with two products, OpenReachOut and Octo, each with a case study,

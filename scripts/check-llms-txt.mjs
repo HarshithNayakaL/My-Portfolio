@@ -85,9 +85,9 @@ pass(`${sections.length} H2 sections, ${urls.length} well-formed links`);
 
 // ------------------------------------------------- links point at markdown
 console.log("\nllms.txt links resolve and are LLM-friendly");
-const internal = urls.filter((u) => u.url.startsWith("https://harshith-nayaka-l-portfolio.vercel.app"));
+const internal = urls.filter((u) => u.url.startsWith("https://harshithnayaka.com"));
 for (const { url } of internal) {
-  const local = url.replace("https://harshith-nayaka-l-portfolio.vercel.app", ORIGIN);
+  const local = url.replace("https://harshithnayaka.com", ORIGIN);
   const r = await get(local);
   if (r.status !== 200) { fail(`${url} -> ${r.status}`); continue; }
   if (r.body.trimStart().startsWith("<!doctype") || r.body.trimStart().startsWith("<!DOCTYPE")) {

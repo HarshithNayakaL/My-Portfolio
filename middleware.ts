@@ -58,7 +58,7 @@ const RESOURCE_MD =
  */
 const REWRITTEN_ROUTE = /^\/(developers|docs|\.well-known\/api-catalog|\.well-known\/mcp)$/;
 
-const ORIGIN = "https://harshith-nayaka-l-portfolio.vercel.app";
+const ORIGIN = "https://harshithnayaka.com";
 
 /**
  * The API's route table, mirrored here so a bad slug can be answered with JSON

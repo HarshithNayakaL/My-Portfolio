@@ -1,4 +1,4 @@
-# robots.txt — https://harshith-nayaka-l-portfolio.vercel.app
+# robots.txt — https://harshithnayaka.com
 
 # Search engines
 User-agent: *
@@ -32,7 +32,7 @@ Allow: /
 # "Agentmap:" line here. Commented for the same reason: consumers are required
 # to read /.well-known/ard.json and <link rel="ard">, both of which this site
 # serves, so the directive would add a Lighthouse failure and no reach.
-# Agentmap: https://harshith-nayaka-l-portfolio.vercel.app/.well-known/ard.json
+# Agentmap: https://harshithnayaka.com/.well-known/ard.json
 
 # AI assistants & answer engines (explicitly welcomed)
 User-agent: GPTBot
@@ -102,24 +102,24 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: https://harshith-nayaka-l-portfolio.vercel.app/sitemap.xml
+Sitemap: https://harshithnayaka.com/sitemap.xml
 
 # Structured-data feeds for NLWeb-style ingestion: schema.org objects as JSONL,
 # one record per line, rather than a page to scrape. Commented for the same
 # reason as above; the map is also listed in llms.txt and the ARD catalog,
 # which are parsed by the agents that actually want it.
-# Schemamap: https://harshith-nayaka-l-portfolio.vercel.app/schema-map.xml
+# Schemamap: https://harshithnayaka.com/schema-map.xml
 
 # Structured summaries for language models (llmstxt.org).
 # Not part of the robots.txt standard — a discovery hint for agents that look.
-# LLM-Content: https://harshith-nayaka-l-portfolio.vercel.app/llms.txt
-# LLM-Full-Content: https://harshith-nayaka-l-portfolio.vercel.app/llms-full.txt
+# LLM-Content: https://harshithnayaka.com/llms.txt
+# LLM-Full-Content: https://harshithnayaka.com/llms-full.txt
 
 # Agent resource catalog (agenticresourcediscovery.org) and agent instructions.
-# Agentmap: https://harshith-nayaka-l-portfolio.vercel.app/.well-known/ard.json
-# Agent-Instructions: https://harshith-nayaka-l-portfolio.vercel.app/agents.md
+# Agentmap: https://harshithnayaka.com/.well-known/ard.json
+# Agent-Instructions: https://harshithnayaka.com/agents.md
 
 # Read-only JSON over the same content, described by an OpenAPI 3.1 document.
-# API: https://harshith-nayaka-l-portfolio.vercel.app/api
-# API-Description: https://harshith-nayaka-l-portfolio.vercel.app/openapi.json
-# API-Catalog: https://harshith-nayaka-l-portfolio.vercel.app/.well-known/api-catalog
+# API: https://harshithnayaka.com/api
+# API-Description: https://harshithnayaka.com/openapi.json
+# API-Catalog: https://harshithnayaka.com/.well-known/api-catalog

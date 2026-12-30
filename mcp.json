@@ -3,11 +3,11 @@
   "mcpServers": {
     "portfolio": {
       "type": "streamable-http",
-      "url": "https://harshith-nayaka-l-portfolio.vercel.app/mcp"
+      "url": "https://harshithnayaka.com/mcp"
     },
     "portfolio-docs": {
       "type": "streamable-http",
-      "url": "https://harshith-nayaka-l-portfolio.vercel.app/mcp/docs"
+      "url": "https://harshithnayaka.com/mcp/docs"
     }
   }
 }

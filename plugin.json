@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "harshith-nayaka-l-portfolio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Read-only MCP access to Harshith Nayaka L's portfolio (profile, products, services, case studies, FAQ, agent skills) and to the developer docs for its API, MCP, A2A and NLWeb surfaces. No authentication.",
   "author": {
     "name": "Harshith Nayaka L",
-    "url": "https://harshith-nayaka-l-portfolio.vercel.app/"
+    "url": "https://harshithnayaka.com/"
   },
-  "homepage": "https://harshith-nayaka-l-portfolio.vercel.app/developers",
+  "homepage": "https://harshithnayaka.com/developers",
   "repository": "https://github.com/HarshithNayakaL/My-Portfolio",
   "keywords": ["portfolio", "ai-engineer", "mcp", "bengaluru", "case-studies"]
 }

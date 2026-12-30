@@ -4,7 +4,7 @@ import { NAME } from "./projects";
 
 /** Canonical origin. Every canonical/OG URL is built from this one constant,
  *  so moving to a custom domain is a one-line change here plus vercel.json. */
-export const ORIGIN = "https://harshith-nayaka-l-portfolio.vercel.app";
+export const ORIGIN = "https://harshithnayaka.com";
 
 export const SITE_TITLE = `${NAME} — AI Engineer`;
 

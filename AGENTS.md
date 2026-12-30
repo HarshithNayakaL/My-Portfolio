@@ -2,7 +2,9 @@
 
 Instructions for AI coding agents working in this repository.
 
-This is the source for **harshith-nayaka-l-portfolio.vercel.app** — a static,
+This is the source for **harshithnayaka.com** (moved from
+harshith-nayaka-l-portfolio.vercel.app in December 2026; `vercel.json`
+redirects the old address, so keep it attached to the project) — a static,
 prerendered React site that also publishes an agent-readable surface: markdown
 twins of every page, a read-only JSON API, and the discovery documents that
 point at both.

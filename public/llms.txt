@@ -22,19 +22,19 @@ How to use it: read /llms-full.txt for every case study in one fetch, or follow 
 
 ## Main pages
 
-- [Home](https://harshith-nayaka-l-portfolio.vercel.app/index.md): Overview, the two products, how to work with him, the questions people ask before starting, and how to get in touch.
-- [About](https://harshith-nayaka-l-portfolio.vercel.app/about/index.md): Who Harshith Nayaka L is: role, direction, products, services, how he builds, his stack and the questions people ask about him.
-- [Agent instructions](https://harshith-nayaka-l-portfolio.vercel.app/agents.md): What this site is a good source for, what it is not, and how to read it.
-- [Developer portal](https://harshith-nayaka-l-portfolio.vercel.app/developers): Quickstart, the full endpoint table, the error shape, versioning policy and every machine-readable description of the API in one page. Scoped index at [/developers/llms.txt](https://harshith-nayaka-l-portfolio.vercel.app/developers/llms.txt).
-- [JSON API](https://harshith-nayaka-l-portfolio.vercel.app/api): Read-only JSON over the profile, projects, case studies and FAQs on this site. No key, no auth, no rate limit. Described by an [OpenAPI 3.1 document](https://harshith-nayaka-l-portfolio.vercel.app/openapi.json); scoped guide at [/api/llms.txt](https://harshith-nayaka-l-portfolio.vercel.app/api/llms.txt).
-- [Case-study index](https://harshith-nayaka-l-portfolio.vercel.app/work/llms.txt): Scoped llms.txt for the case studies alone, with the markdown and JSON address of each.
-- [Full content](https://harshith-nayaka-l-portfolio.vercel.app/llms-full.txt): Both case studies and every FAQ answer inlined as one file: problem, build, pipeline, engineering decisions, where each stands, and stack. Read this instead of fetching the pages individually.
-- [Contact](https://harshith-nayaka-l-portfolio.vercel.app/contact/index.md): How to bring him in as a technical partner. Email harshith28124@gmail.com, or use the form at https://harshith-nayaka-l-portfolio.vercel.app/#contact
+- [Home](https://harshithnayaka.com/index.md): Overview, the two products, how to work with him, the questions people ask before starting, and how to get in touch.
+- [About](https://harshithnayaka.com/about/index.md): Who Harshith Nayaka L is: role, direction, products, services, how he builds, his stack and the questions people ask about him.
+- [Agent instructions](https://harshithnayaka.com/agents.md): What this site is a good source for, what it is not, and how to read it.
+- [Developer portal](https://harshithnayaka.com/developers): Quickstart, the full endpoint table, the error shape, versioning policy and every machine-readable description of the API in one page. Scoped index at [/developers/llms.txt](https://harshithnayaka.com/developers/llms.txt).
+- [JSON API](https://harshithnayaka.com/api): Read-only JSON over the profile, projects, case studies and FAQs on this site. No key, no auth, no rate limit. Described by an [OpenAPI 3.1 document](https://harshithnayaka.com/openapi.json); scoped guide at [/api/llms.txt](https://harshithnayaka.com/api/llms.txt).
+- [Case-study index](https://harshithnayaka.com/work/llms.txt): Scoped llms.txt for the case studies alone, with the markdown and JSON address of each.
+- [Full content](https://harshithnayaka.com/llms-full.txt): Both case studies and every FAQ answer inlined as one file: problem, build, pipeline, engineering decisions, where each stands, and stack. Read this instead of fetching the pages individually.
+- [Contact](https://harshithnayaka.com/contact/index.md): How to bring him in as a technical partner. Email harshith28124@gmail.com, or use the form at https://harshithnayaka.com/#contact
 
 ## Case studies
 
-- [OpenReachOut](https://harshith-nayaka-l-portfolio.vercel.app/work/openreachout/index.md): An end-to-end outbound product, in active development. Describe who you want to reach in plain words; agents research the web for people who fit, check their contact details, draft a personal first email to each one, and send from your own Gmail once you confirm. Paid work runs under a ceiling you set, code checks that every name the AI finds is really on the page, and a crew of three agents asks before anything costs money or goes out.
-- [Octo](https://harshith-nayaka-l-portfolio.vercel.app/work/octo/index.md): An open-source, self-hosted research workspace for one team. A research director hands questions to specialist agents with live web search and returns a cited report; then code opens every cited page and marks each claim supported, partly supported or not found. Reports can be questioned, challenged and refreshed, by typing or by voice, and a lost response can never start a second paid session. Code: https://github.com/HarshithNayakaL/octo
+- [OpenReachOut](https://harshithnayaka.com/work/openreachout/index.md): An end-to-end outbound product, in active development. Describe who you want to reach in plain words; agents research the web for people who fit, check their contact details, draft a personal first email to each one, and send from your own Gmail once you confirm. Paid work runs under a ceiling you set, code checks that every name the AI finds is really on the page, and a crew of three agents asks before anything costs money or goes out.
+- [Octo](https://harshithnayaka.com/work/octo/index.md): An open-source, self-hosted research workspace for one team. A research director hands questions to specialist agents with live web search and returns a cited report; then code opens every cited page and marks each claim supported, partly supported or not found. Reports can be questioned, challenged and refreshed, by typing or by voice, and a lost response can never start a second paid session. Code: https://github.com/HarshithNayakaL/octo
 
 ## Agent skills
 
@@ -54,23 +54,23 @@ Know-how packaged so that Claude and other agents can load it when a task matche
 
 ## Machine-readable
 
-- [OpenAPI 3.1 description](https://harshith-nayaka-l-portfolio.vercel.app/openapi.json): Every API route, typed, with an operationId and a description on each operation. Also as YAML at /openapi.yaml and /.well-known/openapi.yaml, importable as a ChatGPT Action.
-- [Plugin manifest](https://harshith-nayaka-l-portfolio.vercel.app/.well-known/ai-plugin.json): ai-plugin.json (v1) pointing at the YAML spec, for tools that still discover APIs the way ChatGPT plugins did. No auth.
-- [MCP server](https://harshith-nayaka-l-portfolio.vercel.app/.well-known/mcp/server-card.json): The same content over the Model Context Protocol at https://harshith-nayaka-l-portfolio.vercel.app/mcp (Streamable HTTP, read-only, no auth). Tools: get_profile, list_projects, get_case_study, list_faqs, list_agent_skills, answer_question; every page is also a resource.
-- [Docs MCP server](https://harshith-nayaka-l-portfolio.vercel.app/.well-known/mcp/docs-server-card.json): The developer documentation over MCP at https://harshith-nayaka-l-portfolio.vercel.app/mcp/docs (list_docs, get_doc, search_docs).
-- [NLWeb /ask](https://harshith-nayaka-l-portfolio.vercel.app/ask?query=who+is+Harshith+Nayaka+L): NLWeb endpoint (list mode, JSON or SSE). Send a question as query; get the matching published answers and case studies with URLs.
-- [pricing.md](https://harshith-nayaka-l-portfolio.vercel.app/pricing.md): Every surface here is free with no key; no rates for hiring are published.
-- [auth.md](https://harshith-nayaka-l-portfolio.vercel.app/auth.md): How agents authenticate here: they don't. No credentials exist; every surface is public and read-only.
-- [API catalog](https://harshith-nayaka-l-portfolio.vercel.app/.well-known/api-catalog): RFC 9727 linkset pointing at the service description and its documentation.
-- [Agent resource catalog](https://harshith-nayaka-l-portfolio.vercel.app/.well-known/ard.json): Agentic Resource Discovery catalog of every agent-readable resource on this host.
-- [A2A agent](https://harshith-nayaka-l-portfolio.vercel.app/.well-known/agent-card.json): Agent2Agent agent at https://harshith-nayaka-l-portfolio.vercel.app/a2a (JSON-RPC, A2A 1.0 and 0.3, read-only, no auth). Send it a question; it answers by quoting the site's published FAQ, case studies and profile with source URLs. Skills: answer-question, list-projects, get-case-study.
+- [OpenAPI 3.1 description](https://harshithnayaka.com/openapi.json): Every API route, typed, with an operationId and a description on each operation. Also as YAML at /openapi.yaml and /.well-known/openapi.yaml, importable as a ChatGPT Action.
+- [Plugin manifest](https://harshithnayaka.com/.well-known/ai-plugin.json): ai-plugin.json (v1) pointing at the YAML spec, for tools that still discover APIs the way ChatGPT plugins did. No auth.
+- [MCP server](https://harshithnayaka.com/.well-known/mcp/server-card.json): The same content over the Model Context Protocol at https://harshithnayaka.com/mcp (Streamable HTTP, read-only, no auth). Tools: get_profile, list_projects, get_case_study, list_faqs, list_agent_skills, answer_question; every page is also a resource.
+- [Docs MCP server](https://harshithnayaka.com/.well-known/mcp/docs-server-card.json): The developer documentation over MCP at https://harshithnayaka.com/mcp/docs (list_docs, get_doc, search_docs).
+- [NLWeb /ask](https://harshithnayaka.com/ask?query=who+is+Harshith+Nayaka+L): NLWeb endpoint (list mode, JSON or SSE). Send a question as query; get the matching published answers and case studies with URLs.
+- [pricing.md](https://harshithnayaka.com/pricing.md): Every surface here is free with no key; no rates for hiring are published.
+- [auth.md](https://harshithnayaka.com/auth.md): How agents authenticate here: they don't. No credentials exist; every surface is public and read-only.
+- [API catalog](https://harshithnayaka.com/.well-known/api-catalog): RFC 9727 linkset pointing at the service description and its documentation.
+- [Agent resource catalog](https://harshithnayaka.com/.well-known/ard.json): Agentic Resource Discovery catalog of every agent-readable resource on this host.
+- [A2A agent](https://harshithnayaka.com/.well-known/agent-card.json): Agent2Agent agent at https://harshithnayaka.com/a2a (JSON-RPC, A2A 1.0 and 0.3, read-only, no auth). Send it a question; it answers by quoting the site's published FAQ, case studies and profile with source URLs. Skills: answer-question, list-projects, get-case-study.
 - [Official MCP Registry entries](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.HarshithNayakaL): Both MCP servers are listed as io.github.HarshithNayakaL/portfolio and io.github.HarshithNayakaL/portfolio-docs.
 - [Claude Code plugin marketplace](https://github.com/HarshithNayakaL/My-Portfolio/blob/main/.claude-plugin/marketplace.json): `/plugin marketplace add HarshithNayakaL/My-Portfolio` installs the MCP servers (harshith-portfolio) or the humanizer, ui-ux-taste, linkedin-boost and x-algorithm-boost skills.
-- [Schema map](https://harshith-nayaka-l-portfolio.vercel.app/schema-map.xml): Index of the structured-data feeds below, with the date each was last changed.
-- [Case studies as JSONL](https://harshith-nayaka-l-portfolio.vercel.app/feeds/case-studies.jsonl): One schema.org TechArticle per line, for ingestion rather than scraping.
+- [Schema map](https://harshithnayaka.com/schema-map.xml): Index of the structured-data feeds below, with the date each was last changed.
+- [Case studies as JSONL](https://harshithnayaka.com/feeds/case-studies.jsonl): One schema.org TechArticle per line, for ingestion rather than scraping.
 
 ## Optional
 
-- [Privacy Policy](https://harshith-nayaka-l-portfolio.vercel.app/legal/privacy/index.md): What the contact form collects and how it is used.
-- [Terms of Use](https://harshith-nayaka-l-portfolio.vercel.app/legal/terms/index.md): Terms governing use of this site.
-- [Cookie Policy](https://harshith-nayaka-l-portfolio.vercel.app/legal/cookies/index.md): No tracking or advertising cookies are used.
+- [Privacy Policy](https://harshithnayaka.com/legal/privacy/index.md): What the contact form collects and how it is used.
+- [Terms of Use](https://harshithnayaka.com/legal/terms/index.md): Terms governing use of this site.
+- [Cookie Policy](https://harshithnayaka.com/legal/cookies/index.md): No tracking or advertising cookies are used.
