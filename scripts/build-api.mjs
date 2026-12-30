@@ -1241,6 +1241,17 @@ const authMd = [
 
 await put_text("/auth.md", authMd);
 
+// RFC 9116: where to report a security problem. Expires is required and must
+// be under a year out, so it is stamped per build instead of going stale.
+await put_text("/.well-known/security.txt", [
+  `Contact: mailto:${EMAIL}`,
+  `Contact: ${abs("/contact")}`,
+  `Expires: ${new Date(Date.now() + 330 * 864e5).toISOString().replace(/\.\d{3}Z$/, "Z")}`,
+  "Preferred-Languages: en",
+  `Canonical: ${abs("/.well-known/security.txt")}`,
+  "",
+].join("\n"));
+
 // ------------------------------------------------------------- pricing.md
 //
 // Agents comparing options look for /pricing.md. The honest content is short:

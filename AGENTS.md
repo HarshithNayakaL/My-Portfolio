@@ -127,6 +127,18 @@ fix the cause — do not weaken the check.
 - **Mascot coverage.** `npm run verify:onee` asserts all 23 animations stay
   reachable and that the mood scenarios resolve correctly.
 
+## Security
+
+- The public POST endpoints (`/mcp`, `/a2a`, `/ask`) read bodies only through
+  `readBody` in `middleware.ts`, which stops at 32KB, and treat every field as
+  hostile: `parts: [null]` once answered 500. Never call `request.json()`.
+- HSTS covers subdomains, so anything served on one must be HTTPS.
+- DNS refuses all mail from this domain (SPF `-all`, DMARC `p=reject`),
+  because none is sent. Change both before setting up email here.
+- Don't turn on Vercel's AI-bot blocking or bot protection for the whole
+  site: it shuts out the answer engines the agent surface exists for.
+- `npm audit` should report nothing. `/.well-known/security.txt` is generated.
+
 ## Git
 
 - **Commit and push to `main`. Never create a branch** — no `claude/*`,

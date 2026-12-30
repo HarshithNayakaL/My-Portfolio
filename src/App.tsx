@@ -7,6 +7,7 @@ import ScrollProgress from "./components/ScrollProgress";
 import OneeCompanion from "./components/OneeCompanion";
 // The previous design is kept, untouched, on the classic-design branch.
 import Home from "./era/EraHome";
+import { scrollToSection } from "./lib/scrollToSection";
 import { useWebMcpTools } from "./lib/useWebMcpTools";
 // The era case study's stylesheet is loaded with the main one, not with its
 // lazy chunk: the prerendered case study HTML arrives before the chunk, and
@@ -28,7 +29,12 @@ function CaseStudyOnee() {
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) return; // let in-page anchors handle themselves
+    if (hash) {
+      // The browser only follows a #hash on a full page load. A <Link> to
+      // /#contact from another page changed the address and stayed at the top.
+      const id = window.setTimeout(() => scrollToSection(hash.slice(1)), 150);
+      return () => window.clearTimeout(id);
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname, hash]);
   return null;

@@ -11,6 +11,9 @@ import { gunzipSync } from "node:zlib";
 /** Must match `GITHUB` in src/data/projects.ts; build-api.mjs fails the build if it drifts. */
 export const GITHUB_USER = "HarshithNayakaL";
 
+/** A year of days is about 20KB; far more than that is not the graph. */
+const MAX_BYTES = 2 * 1024 * 1024;
+
 const SOURCE = "https://github.com/grubersjoe/github-contributions-api";
 
 // fetch() decodes whatever Content-Encoding a server sends, Brotli included,
@@ -33,12 +36,17 @@ function getJson(url, headers, timeoutMs) {
           return reject(new Error(`refused Content-Encoding: ${enc}`));
         }
         const chunks = [];
-        res.on("data", (c) => chunks.push(c));
+        let size = 0;
+        res.on("data", (c) => {
+          size += c.length;
+          if (size > MAX_BYTES) return res.destroy(new Error("response too large"));
+          chunks.push(c);
+        });
         res.on("error", reject);
         res.on("end", () => {
           try {
             const raw = Buffer.concat(chunks);
-            const text = (enc === "gzip" ? gunzipSync(raw, { maxOutputLength: 32 * 1024 * 1024 }) : raw).toString("utf8");
+            const text = (enc === "gzip" ? gunzipSync(raw, { maxOutputLength: MAX_BYTES }) : raw).toString("utf8");
             resolve(JSON.parse(text));
           } catch (err) {
             reject(err);

@@ -15,12 +15,31 @@ import { fetchContributions } from "./_contributions.mjs";
  * waits on this endpoint: it draws the snapshot the build wrote first and
  * switches to this data only when it arrives.
  */
+// The CDN keys its cache on the full URL, so ?x=1, ?x=2 ... each reached the
+// function and the upstream API. One result per instance answers them all, and
+// a failure is remembered briefly so an outage isn't retried on every hit.
+const FRESH_MS = 10 * 60_000;
+const RETRY_MS = 60_000;
+let cached = null;
+let expires = 0;
+
+function contributions() {
+  if (!cached || Date.now() > expires) {
+    expires = Date.now() + FRESH_MS;
+    // Short: the page no longer waits for this (it draws the build-time
+    // snapshot first), so a slow upstream only costs function time.
+    cached = fetchContributions(undefined, 4_000);
+    cached.catch(() => {
+      expires = Date.now() + RETRY_MS;
+    });
+  }
+  return cached;
+}
+
 export default {
   async fetch() {
     try {
-      // Short: the page no longer waits for this (it draws the build-time
-      // snapshot first), so a slow upstream only costs function time.
-      const data = await fetchContributions(undefined, 4_000);
+      const data = await contributions();
       return Response.json(data, {
         headers: {
           "Cache-Control": "public, max-age=0, must-revalidate",
@@ -28,8 +47,10 @@ export default {
         },
       });
     } catch (err) {
+      // Logged, not returned: what went wrong upstream is nobody else's business.
+      console.error("github-contributions:", err);
       return Response.json(
-        { error: "upstream_unavailable", detail: String(err?.message ?? err) },
+        { error: "upstream_unavailable" },
         { status: 502, headers: { "Cache-Control": "no-store" } },
       );
     }

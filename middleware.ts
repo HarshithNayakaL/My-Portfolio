@@ -193,6 +193,38 @@ function jsonError(
   );
 }
 
+/** Every request this site answers is a short question or a JSON-RPC call. */
+const MAX_BODY = 32 * 1024;
+/** Longest question that is ranked: the work grows with its length. */
+const MAX_QUESTION = 2000;
+
+/**
+ * The request body as text, or null once it passes MAX_BODY. Counted while it
+ * streams in, because Content-Length is only what the client claims: these
+ * endpoints are public, and reading a body whole meant anyone could make the
+ * function buffer and parse megabytes per call.
+ */
+async function readBody(request: Request): Promise<string | null> {
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let out = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return out + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_BODY) {
+      await reader.cancel();
+      return null;
+    }
+    out += decoder.decode(value, { stream: true });
+  }
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
 const PAGED = new Set(["projects", "case-studies", "faqs", "skills"]);
 
 /**
@@ -389,7 +421,7 @@ export const MCP_ICONS = [
   { src: `${ORIGIN}/favicon.svg`, mimeType: "image/svg+xml", sizes: ["any"] },
 ];
 
-const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const text = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, MAX_QUESTION) : "");
 const words = (s: string) => new Set(terms(s));
 
 export const MCP_TOOLS: McpTool[] = [
@@ -737,12 +769,14 @@ async function handleMcp(request: Request, url: URL, server: McpServer): Promise
   }
 
   let msg: { jsonrpc?: unknown; id?: JsonRpcId; method?: unknown; params?: Record<string, unknown> };
+  const raw = await readBody(request);
+  if (raw === null) return rpcError(null, -32600, `Request too large: the limit is ${MAX_BODY} bytes.`, undefined, 413);
   try {
-    msg = await request.json();
+    msg = JSON.parse(raw);
   } catch {
     return rpcError(null, -32700, "Parse error: the body is not valid JSON.", undefined, 400);
   }
-  if (Array.isArray(msg) || !msg || msg.jsonrpc !== "2.0") {
+  if (!isRecord(msg) || msg.jsonrpc !== "2.0") {
     return rpcError(null, -32600, "Invalid request: send one JSON-RPC 2.0 object per POST.", undefined, 400);
   }
 
@@ -750,7 +784,7 @@ async function handleMcp(request: Request, url: URL, server: McpServer): Promise
   if (msg.id === undefined) return new Response(null, { status: 202, headers: MCP_CORS });
 
   const id = msg.id;
-  const params = msg.params ?? {};
+  const params = isRecord(msg.params) ? msg.params : {};
 
   switch (msg.method) {
     case "initialize": {
@@ -785,7 +819,7 @@ async function handleMcp(request: Request, url: URL, server: McpServer): Promise
           tools: server.tools.map((t) => t.name),
         });
       }
-      const args = (params.arguments ?? {}) as Record<string, unknown>;
+      const args = isRecord(params.arguments) ? params.arguments : {};
       let result: McpResult;
       try {
         result = await tool.run(args, url);
@@ -1200,12 +1234,14 @@ async function handleA2a(request: Request, url: URL): Promise<Response> {
   }
 
   let msg: { jsonrpc?: unknown; id?: JsonRpcId; method?: unknown; params?: Record<string, unknown> };
+  const raw = await readBody(request);
+  if (raw === null) return a2aError(null, null, "INVALID_REQUEST", `Request too large: the limit is ${MAX_BODY} bytes.`, 413);
   try {
-    msg = await request.json();
+    msg = JSON.parse(raw);
   } catch {
     return a2aError(null, null, "PARSE", "Invalid JSON payload", 400);
   }
-  if (Array.isArray(msg) || !msg || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+  if (!isRecord(msg) || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
     return a2aError(null, null, "INVALID_REQUEST", "Request payload validation error: send one JSON-RPC 2.0 object per POST.", 400);
   }
   const id = msg.id ?? null;
@@ -1223,9 +1259,10 @@ async function handleA2a(request: Request, url: URL): Promise<Response> {
   const is = (m10: string, m03: string) => method === (v10 ? m10 : m03);
 
   if (is("SendMessage", "message/send")) {
-    const params = msg.params ?? {};
+    const params = isRecord(msg.params) ? msg.params : {};
     const message = params.message as { parts?: Part[]; contextId?: string; messageId?: string; role?: string } | undefined;
-    if (!message || !Array.isArray(message.parts) || message.parts.length === 0) {
+    // Every part is checked: `parts: [null]` used to throw and answer 500.
+    if (!message || !Array.isArray(message.parts) || message.parts.length === 0 || !message.parts.every(isRecord)) {
       return a2aError(id, version, "INVALID_PARAMS", "Invalid parameters: message.parts must contain at least one part.");
     }
     const texts = message.parts.filter((p) => typeof p.text === "string").map((p) => p.text as string);
@@ -1234,8 +1271,8 @@ async function handleA2a(request: Request, url: URL): Promise<Response> {
       return a2aError(id, version, "CONTENT_TYPE_NOT_SUPPORTED", "Only text parts, and data parts naming a skill, are supported.");
     }
 
-    const config = (params.configuration ?? {}) as { acceptedOutputModes?: string[] };
-    const accepted = config.acceptedOutputModes?.length ? config.acceptedOutputModes : null;
+    const modes = isRecord(params.configuration) ? params.configuration.acceptedOutputModes : null;
+    const accepted = Array.isArray(modes) && modes.length ? modes.map(String) : null;
     const acceptsText = !accepted || accepted.some((m) => /^(text\/(plain|markdown|\*)|\*\/\*)$/.test(m));
     const acceptsJson = !accepted || accepted.some((m) => /^(application\/(json|\*)|\*\/\*)$/.test(m));
     if (!acceptsText && !acceptsJson) {
@@ -1244,7 +1281,7 @@ async function handleA2a(request: Request, url: URL): Promise<Response> {
 
     let result: Answer;
     try {
-      result = await answer(url, texts.join("\n"), (dataPart?.data as Record<string, unknown>) ?? null);
+      result = await answer(url, texts.join("\n").slice(0, MAX_QUESTION),(dataPart?.data as Record<string, unknown>) ?? null);
     } catch {
       return a2aJson({ jsonrpc: "2.0", id, error: { code: -32603, message: "Internal error: the site's data could not be read. Try again." } }, version);
     }
@@ -1381,16 +1418,20 @@ async function handleAsk(request: Request, url: URL): Promise<Response> {
   const p: Record<string, unknown> = Object.fromEntries(url.searchParams);
   if (request.method === "POST") {
     const type = request.headers.get("content-type") ?? "";
+    const raw = await readBody(request);
+    if (raw === null) {
+      return askJson({ _meta: { response_type: "failure", version: NLWEB_VERSION }, error: { code: "body_too_large", message: `The limit is ${MAX_BODY} bytes.` } }, 413);
+    }
     try {
-      if (type.includes("application/json")) Object.assign(p, await request.json());
-      else if (type.includes("application/x-www-form-urlencoded")) Object.assign(p, Object.fromEntries(new URLSearchParams(await request.text())));
+      if (type.includes("application/json")) Object.assign(p, JSON.parse(raw));
+      else if (type.includes("application/x-www-form-urlencoded")) Object.assign(p, Object.fromEntries(new URLSearchParams(raw)));
     } catch {
       return askJson({ _meta: { response_type: "failure", version: NLWEB_VERSION }, error: { code: "invalid_body", message: "The body is not valid JSON." } }, 400);
     }
   }
   const structured = p.query && typeof p.query === "object" ? (p.query as Record<string, unknown>) : null;
   const prefer = p.prefer && typeof p.prefer === "object" ? (p.prefer as Record<string, unknown>) : {};
-  const query = String(structured ? structured.text ?? "" : p.query ?? p.q ?? "").trim();
+  const query = String(structured ? structured.text ?? "" : p.query ?? p.q ?? "").trim().slice(0, MAX_QUESTION);
   const mode = String(prefer.mode ?? p.mode ?? "list");
   const flag = prefer.streaming ?? p.streaming;
   const streaming =

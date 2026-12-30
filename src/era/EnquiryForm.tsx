@@ -124,12 +124,12 @@ export default function EnquiryForm() {
       <div className="enq-row">
         <div className="enq-field">
           <label htmlFor="name">Name</label>
-          <input id="name" name="name" type="text" required autoComplete="name" enterKeyHint="next" />
+          <input id="name" name="name" type="text" required maxLength={120} autoComplete="name" enterKeyHint="next" />
           <p aria-hidden className="enq-err">Add your name</p>
         </div>
         <div className="enq-field">
           <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" required autoComplete="email" inputMode="email" enterKeyHint="next" />
+          <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" enterKeyHint="next" />
           <p aria-hidden className="enq-err">Enter an email address like you@example.com</p>
         </div>
       </div>
@@ -145,6 +145,7 @@ export default function EnquiryForm() {
           id="company"
           name="company"
           type="text"
+          maxLength={160}
           autoComplete="organization"
           toolparamdescription="Optional. The company or organisation the enquiry is on behalf of. Leave empty for a personal enquiry rather than guessing."
         />
@@ -156,6 +157,7 @@ export default function EnquiryForm() {
           id="message"
           name="message"
           required
+          maxLength={5000}
           rows={4}
           toolparamdescription="What the project is: the problem to solve, rough scope or timeline, and anything already built. Use the person's own words rather than embellishing."
         />
