@@ -138,6 +138,21 @@ export const profileDocs: Record<string, Doc> = {
   },
 };
 
+/** "OpenReachOut: ..." reads the same, with the name linking to its case
+ *  study. The page named both products and led to neither. */
+function linkProduct(para: string) {
+  const p = projects.find((pr) => para.startsWith(`${pr.title}: `));
+  if (!p) return para;
+  return (
+    <>
+      <Link to={`/work/${p.slug}`} className="text-ink underline underline-offset-4 hover:text-accent-ink">
+        {p.title}
+      </Link>
+      {para.slice(p.title.length)}
+    </>
+  );
+}
+
 export default function Profile({ doc }: { doc: "about" | "contact" }) {
   const d = profileDocs[doc];
   return (
@@ -165,7 +180,7 @@ export default function Profile({ doc }: { doc: "about" | "contact" }) {
             <h2 className="text-3xl tracking-tight md:text-4xl">{s.h}</h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-dim">
               {s.p.map((para) => (
-                <p key={para.slice(0, 40)}>{para}</p>
+                <p key={para.slice(0, 40)}>{linkProduct(para)}</p>
               ))}
             </div>
           </section>

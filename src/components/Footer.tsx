@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { scrollToSection } from "../lib/scrollToSection";
-import { EMAIL, LINKEDIN, GITHUB, NAME, SITE_REPO } from "../data/projects";
+import { EMAIL, LINKEDIN, GITHUB, NAME, SITE_REPO, projects } from "../data/projects";
 import { headlineRole } from "./About";
 import { contentDate } from "../lib/contentDate";
 import RossiRide from "../era/RossiRide";
@@ -40,7 +40,6 @@ const forAgents = [
   { href: "/openapi.json", label: "OpenAPI 3.1" },
   { href: "/llms.txt", label: "llms.txt" },
   { href: "/agents.md", label: "Agent guide" },
-  { href: "/index.md", label: "This page as markdown" },
 ];
 
 const connect = [
@@ -55,6 +54,8 @@ const connect = [
 export default function Footer() {
   const year = new Date().getFullYear();
   const { pathname } = useLocation();
+  // The twin of the page being read, not always the homepage's.
+  const twin = `${pathname.replace(/\/$/, "")}/index.md`;
   const navigate = useNavigate();
 
   const goTo = useCallback(
@@ -99,6 +100,13 @@ export default function Footer() {
                 {n.label}
               </button>
             ))}
+            {/* Real links, unlike the buttons above: every page should lead a
+                reader, and a crawler, to both products. */}
+            {projects.map((p) => (
+              <Link key={p.slug} to={`/work/${p.slug}`} className={link}>
+                {p.title}
+              </Link>
+            ))}
           </nav>
 
           <nav className={col} aria-label="Legal">
@@ -117,6 +125,9 @@ export default function Footer() {
                 {a.label}
               </a>
             ))}
+            <a href={twin} className={link}>
+              This page as markdown
+            </a>
           </nav>
 
           <nav className={col} aria-label="Connect">
