@@ -17,3 +17,8 @@ npm-debug.log*
 
 # scratch space for local browser probes
 .probe/
+
+# Secrets never belong in the repository
+.env
+.env.*
+!.env.example
