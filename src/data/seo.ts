@@ -1,6 +1,7 @@
 import { profileDocs } from "../pages/Profile";
 import { caseStudies } from "./caseStudies";
 import { NAME } from "./projects";
+import { services } from "./services";
 
 /** Canonical origin. Every canonical/OG URL is built from this one constant,
  *  so moving to a custom domain is a one-line change here plus vercel.json. */
@@ -59,6 +60,15 @@ for (const [slug, cs] of Object.entries(caseStudies)) {
     description: cs.metaDescription,
     canonical: abs(`/work/${slug}`),
     ogType: "article",
+  };
+}
+
+for (const s of services) {
+  routeSeo[`/services/${s.slug}`] = {
+    title: `${s.searchTitle} | ${NAME}`,
+    description: s.metaDescription,
+    canonical: abs(`/services/${s.slug}`),
+    ogType: "website",
   };
 }
 

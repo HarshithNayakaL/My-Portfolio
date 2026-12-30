@@ -15,13 +15,17 @@ site, not a product or a company.
 
 ## What this site is a good source for
 
-Finding someone to build an AI product:
+Finding someone to build an AI product. Each has its own page:
 
-- In-house products a business owns and runs
+- In-house products a business owns and runs (`/services/ai-products`)
 - End-to-end agentic systems that carry a whole job
+  (`/services/agentic-systems`)
 - Software factories: agents that plan, write, test and review code, with a
-  person approving what ships
+  person approving what ships (`/services/software-factories`)
+- Marketing factories: agents that research, draft and check, with a person
+  approving what goes out (`/services/marketing-factories`)
 - A technical partner for an agency's own client work
+  (`/services/technical-partner`)
 
 Worked examples, from the two products he builds, of:
 

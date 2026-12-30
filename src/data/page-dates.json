@@ -1,19 +1,19 @@
 {
   "group:home": {
-    "modified": "2026-12-30T17:01:46Z",
-    "fingerprint": "e9295acb8290bfc3"
+    "modified": "2026-12-30T17:36:51Z",
+    "fingerprint": "d7769b779aa4b245"
   },
   "group:work": {
-    "modified": "2026-12-30T17:01:46Z",
-    "fingerprint": "e6fd3908529a81a1"
+    "modified": "2026-12-30T17:36:51Z",
+    "fingerprint": "71b43ae69310d9d3"
   },
   "group:legal": {
     "modified": "2026-10-12T03:21:37Z",
     "fingerprint": "b9eab21200aaf9b3"
   },
   "group:profile": {
-    "modified": "2026-12-30T17:01:46Z",
-    "fingerprint": "c9c7a3606e1614a8"
+    "modified": "2026-12-30T17:36:51Z",
+    "fingerprint": "6ff36fcd50d59d5f"
   },
   "/work/openreachout": {
     "modified": "2026-12-30T15:04:19Z",
@@ -22,5 +22,25 @@
   "/work/octo": {
     "modified": "2026-12-30T15:04:19Z",
     "fingerprint": "868a5893539c0437"
+  },
+  "/services/ai-products": {
+    "modified": "2026-12-30T17:37:42Z",
+    "fingerprint": "4e25608827fc833b"
+  },
+  "/services/agentic-systems": {
+    "modified": "2026-12-30T17:37:42Z",
+    "fingerprint": "34213f029a9760d3"
+  },
+  "/services/software-factories": {
+    "modified": "2026-12-30T17:37:42Z",
+    "fingerprint": "d8cd00fc30785d01"
+  },
+  "/services/marketing-factories": {
+    "modified": "2026-12-30T17:38:48Z",
+    "fingerprint": "006615e9506d41e2"
+  },
+  "/services/technical-partner": {
+    "modified": "2026-12-30T17:37:42Z",
+    "fingerprint": "2aed007cf06642d2"
   }
 }

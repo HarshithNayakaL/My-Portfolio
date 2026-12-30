@@ -48,7 +48,7 @@ const ROUTED = new Set(["/mcp", "/mcp/docs", "/ask", "/a2a", "/developers", "/do
 const resolves = (raw) => {
   const p = raw.split("#")[0].split("?")[0].replace(/\/$/, "") || "/";
   if (p === "/" || ROUTED.has(p)) return true;
-  const twin = p.match(/^(\/work\/[a-z0-9-]+|\/about|\/contact|\/legal\/[a-z]+)\.md$/);
+  const twin = p.match(/^(\/(?:work|services)\/[a-z0-9-]+|\/about|\/contact|\/legal\/[a-z]+)\.md$/);
   if (twin && existsSync(join(DIST, twin[1], "index.md"))) return true;
   return [p, `${p}/index.html`, `${p}.json`, `${p}/index.json`, `${p}/index.md`].some((c) => existsSync(join(DIST, c)) && statSync(join(DIST, c)).isFile());
 };

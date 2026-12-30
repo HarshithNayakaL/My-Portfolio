@@ -25,7 +25,7 @@ for (const [route, { text, file, start, files }] of Object.entries(pageSources()
   if (!modified && fromGit && files) {
     modified = iso(execFileSync("git", ["log", "-1", "--format=%cI", "--", ...files], { cwd: ROOT, encoding: "utf8" }).trim());
   } else if (!modified && fromGit) {
-    const end = file.endsWith("caseStudies.ts") ? "^};" : "^  },";
+    const end = "^};";
     const out = execFileSync(
       "git",
       ["log", "-1", "-s", "--format=%cI", "-L", `/${escape(start)}/,/${end}/:${file}`],

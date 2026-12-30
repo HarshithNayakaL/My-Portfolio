@@ -177,11 +177,12 @@ await put(`${API}/profile.json`, {
   location: { city: "Bengaluru", region: "Karnataka", country: "IN" },
   email: EMAIL,
   profiles: { github: GITHUB, linkedin: LINKEDIN },
-  services: capabilities.map((c) => ({ name: c.title, description: c.body })),
+  services: capabilities.map((c) => ({ name: c.title, description: c.body, url: abs(`/services/${c.slug}`) })),
   focus: [
     "AI products built end to end",
     "Agentic systems and multi-agent orchestration",
     "Software factories: agents that plan, write, test and review code",
+    "Marketing factories: agents that research, draft and check, with a person approving what goes out",
     "Limits, checks and approvals held in code",
     "The backend and interface around AI systems",
   ],
@@ -528,7 +529,7 @@ const openapi = {
             items: {
               type: "object",
               required: ["name", "description"],
-              properties: { name: { type: "string" }, description: { type: "string" } },
+              properties: { name: { type: "string" }, description: { type: "string" }, url: { type: "string", format: "uri", description: "The service's own page." } },
             },
           },
           focus: { type: "array", items: { type: "string" } },
@@ -1265,7 +1266,7 @@ await put_text(
     "",
     `## Hiring ${NAME}`,
     "",
-    `No rates, packages or turnaround times are published. To ask about a project, email ${EMAIL}. He works as a technical partner on in-house products, end-to-end agentic systems and software factories; what he has built is at ${abs("/#work")}.`,
+    `No rates, packages or turnaround times are published. To ask about a project, email ${EMAIL}. He works as a technical partner on in-house products, end-to-end agentic systems, and software and marketing factories; what he has built is at ${abs("/#work")}.`,
     "",
   ].join("\n"),
 );
@@ -1584,7 +1585,7 @@ await put("/.well-known/agent-skills/index.json", {
   whenToUse: {
     goodFor: [
       "Answering questions about Harshith Nayaka L specifically: what he has built, how a given system works, how to reach him.",
-      "Finding out what he builds as a freelance technical partner: in-house products, end-to-end agentic systems and software factories.",
+      "Finding out what he builds as a freelance technical partner: in-house products, end-to-end agentic systems, and software and marketing factories.",
       "Reading how two AI products were built by the engineer who built them: approvals and spending limits an agent can't skip, and research whose citations are checked in code.",
       "Pulling structured records — projects, case studies, FAQs — instead of parsing a rendered page.",
     ],

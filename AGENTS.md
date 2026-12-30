@@ -50,6 +50,7 @@ reason to hand-edit the output.
 | Case studies | `src/data/caseStudies.ts` (a `gallery` of 1600x1000 screens turns the page's screenshot into the `ShotDeck` slideshow) |
 | "How I build" steps | `src/data/approach.ts`: each step names the case studies its examples come from |
 | "Work with me" services | `src/components/Capabilities.tsx` (`tiles`); the titles are also in the Person `knowsAbout` and the service catalog in `index.html` |
+| Service pages (`/services/<slug>`) | `src/data/services.ts`, drawn by `src/era/EraService.tsx`. One per kind of client, never one per search phrase (Google counts that as scaled content abuse); a new one needs its own argument and evidence |
 | Who he is, direction, facts, pitch | `src/components/About.tsx` |
 | Per-route title/description/canonical | `src/data/seo.ts` |
 | Agent Skills section | `src/data/skills.ts` |
@@ -255,7 +256,7 @@ fix the cause — do not weaken the check.
 If you change routes, you change all of these — check each one:
 
 - `/<route>/index.md` — markdown twin, with YAML frontmatter. Routes are
-  `/`, `/about`, `/contact`, `/work/<slug>` and
+  `/`, `/about`, `/contact`, `/work/<slug>`, `/services/<slug>` and
   `/legal/<doc>`; a new route type also needs `PAGE_ROUTE` in `middleware.ts`
   and a group in `scripts/content-dates.mjs`. A new case study needs
   `npm run dates`

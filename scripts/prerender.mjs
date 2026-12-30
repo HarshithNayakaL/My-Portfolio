@@ -33,6 +33,7 @@ const {
   allRoutes,
   ORIGIN,
   caseStudies,
+  services,
   projects,
   NAME,
   EMAIL,
@@ -225,6 +226,7 @@ function jsonLdFor(path, seo) {
   // told Google they were legal pages and the middle crumb named a page that
   // does not exist.
   const profileDoc = profileDocs[path.replace("/", "")];
+  const service = services.find((s) => path === `/services/${s.slug}`);
   const breadcrumb = {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -232,7 +234,7 @@ function jsonLdFor(path, seo) {
       {
         "@type": "ListItem",
         position: 2,
-        name: cs ? cs.title : profileDoc ? profileDoc.title : seo.title.split(" | ")[0],
+        name: cs ? cs.title : profileDoc ? profileDoc.title : service ? service.title : seo.title.split(" | ")[0],
         item: seo.canonical,
       },
     ],
@@ -260,6 +262,49 @@ function jsonLdFor(path, seo) {
       "@id": `${seo.canonical}#questions`,
       url: seo.canonical,
       mainEntity: profileDoc.qa.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+
+  // A Service offered by the homepage's Person, and the page's own questions.
+  // No price or offer: the site publishes none.
+  if (service) {
+    graph.unshift(
+      {
+        "@type": "WebPage",
+        "@id": `${seo.canonical}#webpage`,
+        url: seo.canonical,
+        name: seo.title,
+        description: seo.description,
+        inLanguage: "en",
+        datePublished: service.published,
+        dateModified: contentDate(path),
+        author: { "@id": personId },
+        isPartOf: { "@id": `${ORIGIN}/#website` },
+        mainEntity: { "@id": `${seo.canonical}#service` },
+        ...(service.shot
+          ? { primaryImageOfPage: { "@type": "ImageObject", url: `${ORIGIN}${service.shot.src}`, width: 1600, height: 1000, caption: service.shot.alt } }
+          : {}),
+      },
+      {
+        "@type": "Service",
+        "@id": `${seo.canonical}#service`,
+        name: service.title,
+        serviceType: service.title,
+        description: service.lead,
+        url: seo.canonical,
+        provider: { "@id": personId },
+      },
+      { "@type": "Person", "@id": personId, name: NAME, url: `${ORIGIN}/`, jobTitle: headlineRole },
+    );
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${seo.canonical}#questions`,
+      url: seo.canonical,
+      mainEntity: service.questions.map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -479,6 +524,21 @@ function caseStudyBody(cs, depth) {
   return L;
 }
 
+/** Service page body, with headings starting at `depth`. */
+function serviceBody(s, depth) {
+  const h = "#".repeat(depth);
+  const list = (items) => items.map((t) => `- ${t}`).join("\n");
+  return [
+    s.lead, "",
+    `${h} When to bring me in`, "", list(s.when), "",
+    ...(s.stages ? [`${h} How the line runs`, "", ...s.stages.map((st) => `- **${st.title}:** ${st.nodes.map((n) => `${n.label} (${n.detail})`).join(", ")}`), "", s.stagesCaption, ""] : []),
+    ...s.sections.flatMap((x) => [`${h} ${x.h}`, "", x.p.join("\n\n"), ""]),
+    `${h} The work behind this`, "", ...s.from.map((sl) => `- [${caseStudies[sl].title}](${ORIGIN}${mdPathFor(`/work/${sl}`)}): ${caseStudies[sl].metaDescription}`), "",
+    `${h} What you get`, "", list(s.get), "",
+    `${h} Questions people ask`, "", ...s.questions.flatMap((q) => [`**${q.q}**`, "", q.a, ""]),
+  ];
+}
+
 function markdownFor(path, seo) {
   const abs = (p) => `${ORIGIN}${p}`;
   const slug = path.startsWith("/work/") ? path.slice("/work/".length) : null;
@@ -494,6 +554,16 @@ function markdownFor(path, seo) {
       `Canonical page: ${seo.canonical}`,
       "",
       ...caseStudyBody(cs, 2),
+    ].join("\n");
+  }
+
+  const service = services.find((s) => path === `/services/${s.slug}`);
+  if (service) {
+    return [
+      `# ${service.title}`, "",
+      `A service offered by ${NAME}, ${headlineRole}, Bengaluru, India. Contact: ${EMAIL}`,
+      `Canonical page: ${seo.canonical}`, "",
+      ...serviceBody(service, 2),
     ].join("\n");
   }
 
@@ -581,7 +651,7 @@ function markdownFor(path, seo) {
     "",
     "## Work with me",
     "",
-    ...capabilities.map((c) => `- **${c.title}:** ${c.body}`),
+    ...capabilities.map((c) => `- **[${c.title}](${abs(mdPathFor(`/services/${c.slug}`))}):** ${c.body}`),
     "",
     "## Products",
     "",
@@ -773,7 +843,7 @@ for (const path of allRoutes) {
 // "Discovered - currently not indexed".
 //
 const priorityFor = (path) =>
-  path === "/" ? "1.0" : path.startsWith("/work/") ? "0.9" : "0.3";
+  path === "/" ? "1.0" : /^\/(work|services)\//.test(path) ? "0.9" : "0.3";
 
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -898,6 +968,11 @@ const full = [
   ...Object.entries(caseStudies).map(([slug, cs]) =>
     caseStudyMarkdown(slug, cs),
   ),
+  "## Services",
+  "",
+  ...services.flatMap((s) => [`### ${s.title}`, "", `URL: ${ORIGIN}/services/${s.slug}`, "", ...serviceBody(s, 4)]),
+  "---",
+  "",
   // The FAQ was the one body of text on the site missing from this file,
   // and it is the most answer-shaped text there is: questions in the words
   // people search with, answered with the specifics attached. Same list as

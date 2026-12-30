@@ -42,7 +42,7 @@ const projectIcon: Record<string, string> = {
 };
 const collections = [
   { label: "Products", note: "OpenReachOut and Octo", href: "#work" },
-  { label: "Work with me", note: "In-house products, agentic systems, software factories", href: "#capabilities" },
+  { label: "Work with me", note: "AI products, agentic systems, software and marketing factories", href: "#capabilities" },
   { label: "How I build", note: "The steps behind both products", href: "#approach" },
   { label: "Agent skills", note: "Open source, for Claude and other agents", href: "#skills" },
   { label: "About", note: "Background, stack and questions", href: "/about" },
@@ -349,7 +349,9 @@ export default function EraHome() {
           <ul className="era-caps">
             {capabilities.map((c) => (
               <li key={c.title}>
-                <h3 className="font-sans text-base font-semibold text-ink">{c.title}</h3>
+                <h3 className="font-sans text-base font-semibold text-ink">
+                  <Link to={`/services/${c.slug}`} className="era-inline-link">{c.title}</Link>
+                </h3>
                 <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-dim">{c.body}</p>
               </li>
             ))}

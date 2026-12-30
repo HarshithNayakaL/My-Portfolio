@@ -512,6 +512,8 @@
 .era-caps li { padding: 1.1rem 1.35rem; border-top: 1px solid var(--line); }
 .era-caps li:nth-child(-n + 2) { border-top: 0; }
 .era-caps li:nth-child(even) { border-left: 1px solid var(--line); }
+/* Five services: the odd last one takes the whole row, not half of one. */
+.era-caps li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 640px) {
   .era-caps { grid-template-columns: 1fr; }
   .era-caps li { padding: 1rem; }

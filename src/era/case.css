@@ -226,3 +226,9 @@
      own size and the 12.5-unit details stay at or above 12px. */
   .cs-figure { padding: 1rem 0.4rem; }
 }
+
+/* ── service pages ──────────────────────────────────────────────────── */
+/* No clock band over the top, so the header clears the nav itself. */
+.sv-head { padding-top: 3.5rem; }
+.sv-points { grid-template-columns: 1fr; margin-top: 0; gap: 0.7rem; }
+.cs-nav > a:nth-child(n + 3) { border-top: 1px dashed var(--dash); }

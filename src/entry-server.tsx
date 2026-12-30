@@ -7,6 +7,7 @@ import App from "./App";
 // from the same modules the app itself renders from — one source of truth,
 // and one bundle for the build step to import.
 export { routeSeo, allRoutes, ORIGIN } from "./data/seo";
+export { services } from "./data/services";
 export { caseStudies } from "./data/caseStudies";
 export { projects, NAME, EMAIL, GITHUB, LINKEDIN, SITE_REPO } from "./data/projects";
 export { agentSkills } from "./data/skills";

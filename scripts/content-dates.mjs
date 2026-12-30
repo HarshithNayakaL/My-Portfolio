@@ -33,7 +33,7 @@ export const SOURCE_GROUPS = {
   profile: [...SHARED, "src/pages/Profile.tsx", "src/data/profileQA.ts", "src/data/projects.ts", "src/data/approach.ts", "src/components/Capabilities.tsx"],
 };
 
-// Case studies each get their own date. As a group, one link fixed in one
+// Case studies and service pages each get their own date. As a group, one link fixed in one
 // case study moved the date on every page, and Google uses
 // lastmod only "if it's consistently and verifiably accurate"; it also lists
 // changing dates "to make them seem fresh" as a warning sign.
@@ -53,6 +53,10 @@ export function pageSources() {
   const studies = readFileSync(`${ROOT}src/data/caseStudies.ts`, "utf8");
   for (const m of studies.matchAll(/^const \w+: CaseStudy = \{\n  slug: "([^"]+)"[\s\S]*?^\};$/gm)) {
     out[`/work/${m[1]}`] = { text: m[0], file: "src/data/caseStudies.ts", start: m[0].split("\n")[0] };
+  }
+  const offers = readFileSync(`${ROOT}src/data/services.ts`, "utf8");
+  for (const m of offers.matchAll(/^const \w+: Service = \{\n  slug: "([^"]+)"[\s\S]*?^\};$/gm)) {
+    out[`/services/${m[1]}`] = { text: m[0], file: "src/data/services.ts", start: m[0].split("\n")[0] };
   }
   return out;
 }

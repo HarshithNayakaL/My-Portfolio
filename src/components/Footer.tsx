@@ -2,6 +2,9 @@ import { useCallback } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { scrollToSection } from "../lib/scrollToSection";
 import { EMAIL, LINKEDIN, GITHUB, NAME, SITE_REPO, projects } from "../data/projects";
+// Titles and slugs only: services.ts holds five pages of text, and the footer
+// is in the first bundle.
+import { tiles as services } from "./Capabilities";
 import { headlineRole } from "./About";
 import { contentDate } from "../lib/contentDate";
 import RossiRide from "../era/RossiRide";
@@ -77,7 +80,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-line bg-surface/30">
       <div className="shell pt-14 pb-24 md:pt-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_repeat(4,1fr)] lg:gap-10">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_repeat(5,1fr)] lg:gap-10">
           {/* Brand */}
           <div className="max-w-xs">
             <Link
@@ -89,7 +92,8 @@ export default function Footer() {
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-dim">
               {headlineRole} at DemandNXT, and technical partner for AI
-              products, agentic systems and software factories.
+              products, agentic systems, and software and
+              marketing factories.
             </p>
           </div>
 
@@ -105,6 +109,15 @@ export default function Footer() {
             {projects.map((p) => (
               <Link key={p.slug} to={`/work/${p.slug}`} className={link}>
                 {p.title}
+              </Link>
+            ))}
+          </nav>
+
+          <nav className={col} aria-label="Services">
+            <p className={head}>Services</p>
+            {services.map((s) => (
+              <Link key={s.slug} to={`/services/${s.slug}`} className={link}>
+                {s.title}
               </Link>
             ))}
           </nav>
