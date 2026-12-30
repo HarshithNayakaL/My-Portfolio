@@ -59,7 +59,10 @@ jobs:
             cp "$f" "$dir/server.json"
             echo "::group::$f"
             (cd "$dir" && "$GITHUB_WORKSPACE/mcp-publisher" validate) || { status=1; echo "::endgroup::"; continue; }
-            out="$(cd "$dir" && "$GITHUB_WORKSPACE/mcp-publisher" publish 2>&1)"; code=$?
+            # "|| code=$?" because Actions runs bash with -e: a plain assignment
+            # stopped the job at the first refused duplicate, before the entry
+            # that had actually changed was published.
+            code=0; out="$(cd "$dir" && "$GITHUB_WORKSPACE/mcp-publisher" publish 2>&1)" || code=$?
             echo "$out"
             if [ $code -ne 0 ] && ! grep -qi "already exists\|cannot publish duplicate\|duplicate version" <<<"$out"; then status=1; fi
             echo "::endgroup::"
