@@ -138,17 +138,46 @@ export const profileDocs: Record<string, Doc> = {
   },
 };
 
+const inlineLink = "text-ink underline underline-offset-4 hover:text-accent-ink";
+
+/** The email and profile addresses, written out so they can be read and
+ *  quoted, and linked because this is where people come to use them. As plain
+ *  text, the Contact page's own answer was something nobody could tap. */
+const contactLinks: Record<string, string> = {
+  [EMAIL]: `mailto:${EMAIL}`,
+  [GITHUB]: GITHUB,
+  [LINKEDIN]: LINKEDIN,
+};
+
 /** "OpenReachOut: ..." reads the same, with the name linking to its case
  *  study. The page named both products and led to neither. */
-function linkProduct(para: string) {
+function linkText(para: string) {
   const p = projects.find((pr) => para.startsWith(`${pr.title}: `));
-  if (!p) return para;
+  if (p) {
+    return (
+      <>
+        <Link to={`/work/${p.slug}`} className={inlineLink}>
+          {p.title}
+        </Link>
+        {para.slice(p.title.length)}
+      </>
+    );
+  }
+  const text = Object.keys(contactLinks).find((t) => para.includes(t));
+  if (!text) return para;
+  const at = para.indexOf(text);
+  const web = text !== EMAIL;
   return (
     <>
-      <Link to={`/work/${p.slug}`} className="text-ink underline underline-offset-4 hover:text-accent-ink">
-        {p.title}
-      </Link>
-      {para.slice(p.title.length)}
+      {para.slice(0, at)}
+      <a
+        href={contactLinks[text]}
+        {...(web ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+        className={`${inlineLink} break-words`}
+      >
+        {text}
+      </a>
+      {para.slice(at + text.length)}
     </>
   );
 }
@@ -180,7 +209,7 @@ export default function Profile({ doc }: { doc: "about" | "contact" }) {
             <h2 className="text-3xl tracking-tight md:text-4xl">{s.h}</h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-dim">
               {s.p.map((para) => (
-                <p key={para.slice(0, 40)}>{linkProduct(para)}</p>
+                <p key={para.slice(0, 40)}>{linkText(para)}</p>
               ))}
             </div>
           </section>
