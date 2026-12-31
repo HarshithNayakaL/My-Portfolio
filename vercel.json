@@ -53,6 +53,11 @@
       "source": "/:path*/index.html",
       "destination": "/:path*",
       "permanent": true
+    },
+    {
+      "source": "/og-image.png",
+      "destination": "/og-harshithnayaka.png",
+      "permanent": true
     }
   ],
   "headers": [

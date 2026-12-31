@@ -352,7 +352,7 @@ function jsonLdFor(path, seo) {
           {
             image: {
               "@type": "ImageObject",
-              url: `${ORIGIN}/og-image.png`,
+              url: `${ORIGIN}/og-harshithnayaka.png`,
               width: 1200,
               height: 630,
             },
