@@ -324,19 +324,6 @@
       ]
     },
     {
-      "source": "/.well-known/agent-card.json",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
-    },
-    {
       "source": "/.well-known/agent-skills/(.*)",
       "headers": [
         {
@@ -512,10 +499,6 @@
     {
       "source": "/.well-known/api-catalog",
       "destination": "/.well-known/api-catalog.json"
-    },
-    {
-      "source": "/.well-known/mcp",
-      "destination": "/.well-known/mcp/server-card.json"
     },
     {
       "source": "/data/github-contributions.json",

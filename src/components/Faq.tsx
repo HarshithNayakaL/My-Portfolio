@@ -13,7 +13,7 @@
  * services are described as what he offers, never as past client deliveries.
  *
  * This list is the single source for the visible FAQ, the FAQPage schema, the
- * markdown twins, llms-full.txt, the API and the A2A agent. Every question is
+ * markdown twins, llms-full.txt, the API and /ask. Every question is
  * visible, never schema-only. No rates, turnaround or promises: the pricing
  * question is answered honestly by saying there is no rate card.
  */
@@ -96,6 +96,6 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What is this site built with?",
-    a: "This portfolio is a React and TypeScript site built with Vite, prerendered to static HTML and hosted on Vercel. Every page also has a markdown version for AI agents, the same content is served as a read-only JSON API and MCP server, and the source is public on GitHub.",
+    a: "This portfolio is a React and TypeScript site built with Vite, prerendered to static HTML and hosted on Vercel. Every page also has a markdown version for AI agents, the same content is served as a read-only JSON API, and the source is public on GitHub.",
   },
 ];

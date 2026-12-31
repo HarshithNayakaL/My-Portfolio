@@ -41,9 +41,9 @@ himself: his role, his products, what he takes on, and how to reach him.
 
 ## What this site is not
 
-It is not a service that does work for you. There is a read-only JSON API, two
-read-only MCP servers, an A2A agent and an NLWeb endpoint, but they serve this site's own content (projects, case
-studies, FAQs, profile) and nothing else: no writes, no accounts, no
+It is not a service that does work for you. There is a read-only JSON API
+and an NLWeb endpoint, but they serve this site's own content
+(projects, case studies, FAQs, profile) and nothing else: no writes, no accounts, no
 authentication, no SDK. Nothing here is transactional. If your task needs a
 service that acts on your data, this is the wrong source.
 
@@ -51,15 +51,10 @@ service that acts on your data, this is the wrong source.
 
 | Resource | What it is |
 | --- | --- |
-| `/developers` | Developer portal: every endpoint, the MCP server, and getting started. |
+| `/developers` | Developer portal: every endpoint and getting started. |
 | `/api/v1` | Read-only JSON API. No key, no auth. |
 | `/openapi.json` | OpenAPI 3.1 description of the API. |
-| `/mcp` | Read-only MCP server over Streamable HTTP, the standard transport for remote MCP servers. |
-| `/.well-known/mcp/server-card.json` | The MCP server card: tools and their input schemas. |
-| `/mcp/docs` | A second read-only MCP server over the developer documentation. |
 | `/ask` | NLWeb endpoint: send a question, get the matching published answers with their URLs. |
-| `/a2a` | Agent2Agent (A2A) agent, JSON-RPC, protocol 1.0 and 0.3. Ask it a question; it quotes the published answer and its source. |
-| `/.well-known/agent-card.json` | The A2A agent card: skills, interfaces and capabilities. |
 | `/.well-known/api-catalog` | RFC 9727 API catalog. |
 
 ## How to read it

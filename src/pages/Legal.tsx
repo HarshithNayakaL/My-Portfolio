@@ -73,7 +73,7 @@ export const legalDocs: Record<string, Doc> = {
         // than the directory pages do.
         h: "No directory listings",
         p: [
-          "The machine-readable endpoints on this site (the MCP servers, the A2A agent and the JSON API) exist so that assistants and search engines can answer questions about my work. They are not products. You may not list, republish or mirror them, or create a profile page for me from them, in any directory, registry, marketplace or catalogue without my written permission.",
+          "The machine-readable endpoints on this site (the JSON API, the question endpoint and, until December 2026, two MCP servers and an A2A agent) are there so that assistants and search engines can answer questions about my work. They are not products. You may not list, republish or mirror them, or create a profile page for me from them, in any directory, registry, marketplace or catalogue without my written permission.",
           "If you have already listed one, remove the listing and any copied text when asked. I may block access and pursue the remedies the law allows, including copyright takedown requests.",
           "This does not limit search engines or AI assistants that index, quote or cite this site and link to it. They are welcome.",
         ],

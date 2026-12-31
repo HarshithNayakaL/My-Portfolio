@@ -1,6 +1,6 @@
 {
   "name": "harshith-nayaka-l",
-  "description": "Harshith Nayaka L's agent skills, and read-only MCP access to his portfolio.",
+  "description": "Harshith Nayaka L's agent skills.",
   "owner": {
     "name": "Harshith Nayaka L",
     "url": "https://harshithnayaka.com/"
@@ -37,17 +37,6 @@
       "skills": ["./x-algorithm-boost"],
       "homepage": "https://harshithnayaka.com/#skills",
       "keywords": ["x", "twitter", "growth"]
-    },
-    {
-      "name": "harshith-portfolio",
-      "source": "./plugins/portfolio-mcp",
-      "description": "Read-only MCP access to Harshith Nayaka L's portfolio (profile, products, FAQ, agent skills) and to its developer docs.",
-      "mcpServers": {
-        "harshith-portfolio": { "type": "http", "url": "https://harshithnayaka.com/mcp" },
-        "harshith-portfolio-docs": { "type": "http", "url": "https://harshithnayaka.com/mcp/docs" }
-      },
-      "homepage": "https://harshithnayaka.com/developers",
-      "keywords": ["mcp", "portfolio", "case-studies"]
     }
   ]
 }

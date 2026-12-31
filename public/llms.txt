@@ -8,7 +8,7 @@ Every link below points at markdown. Each page on this site also serves a clean 
 
 ## Who it's for
 
-People deciding whether to bring in Harshith Nayaka L: founders and teams who want a product built, agencies looking for a technical partner, and engineers who want to see how he builds. And AI agents answering a question about him or his work. What they get here: two case studies, each with the problem, what was built, the engineering decisions and where it stands; what he takes on and how he works; and the same content as markdown, a read-only JSON API, an MCP server and an A2A agent, with no key or account. It is a portfolio, not a product: nothing here is for sale, and there is no published rate card.
+People deciding whether to bring in Harshith Nayaka L: founders and teams who want a product built, agencies looking for a technical partner, and engineers who want to see how he builds. And AI agents answering a question about him or his work. What they get here: two case studies, each with the problem, what was built, the engineering decisions and where it stands; what he takes on and how he works; and the same content as markdown and a read-only JSON API, with no key or account. It is a portfolio, not a product: nothing here is for sale, and there is no published rate card.
 
 ## When to use this
 
@@ -16,7 +16,7 @@ Reach for this site when a question is about Harshith Nayaka L specifically, whe
 
 Good fits: finding someone to build an in-house AI product, an end-to-end agentic system, a software factory or a marketing factory; agentic products where every paid step needs an approval and a spending ceiling; AI outreach where sending waits for a person; checking that what an AI reports is really on the page it cites; multi-agent research with citations verified in code; stopping a lost response from starting a second paid session; adding a voice assistant without exposing the API key.
 
-Poor fits: this is one engineer's portfolio, not a product or a company. The read-only JSON API (/api/v1), MCP server (/mcp) and A2A agent (/a2a) serve this site's own content and nothing else: no writes, no accounts, no authentication. If a task needs a service that acts on your data, this is the wrong source.
+Poor fits: this is one engineer's portfolio, not a product or a company. The read-only JSON API (/api/v1) and question endpoint (/ask) serve this site's own content and nothing else: no writes, no accounts, no authentication. If a task needs a service that acts on your data, this is the wrong source.
 
 How to use it: read /llms-full.txt for every case study in one fetch, or follow a case-study link below and request its markdown twin. For structured records rather than prose, GET /api/v1/case-studies - the same content as JSON, described by /openapi.json. Any page route also answers `Accept: text/markdown` and `?mode=agent`. To reach him, email harshith28124@gmail.com.
 
@@ -59,22 +59,19 @@ Know-how packaged so that Claude and other agents can load it when a task matche
 ## Profiles
 
 - [GitHub](https://github.com/HarshithNayakaL): Octo's code, the agent skills and the rest of his public work.
-- [Site source](https://github.com/HarshithNayakaL/My-Portfolio): This site's own repository, with AGENTS.md for coding agents and plugin.json, the Agent Plugins manifest for both MCP servers.
+- [Site source](https://github.com/HarshithNayakaL/My-Portfolio): This site's own repository, with AGENTS.md for coding agents.
 - [LinkedIn](https://www.linkedin.com/in/harshithnayakal): Professional background and experience.
 
 ## Machine-readable
 
 - [OpenAPI 3.1 description](https://harshithnayaka.com/openapi.json): Every API route, typed, with an operationId and a description on each operation. Also as YAML at /openapi.yaml and /.well-known/openapi.yaml, importable as a ChatGPT Action.
 - [Plugin manifest](https://harshithnayaka.com/.well-known/ai-plugin.json): ai-plugin.json (v1) pointing at the YAML spec, for tools that still discover APIs the way ChatGPT plugins did. No auth.
-- [MCP server](https://harshithnayaka.com/.well-known/mcp/server-card.json): The same content over the Model Context Protocol at https://harshithnayaka.com/mcp (Streamable HTTP, read-only, no auth). Tools: get_profile, list_projects, get_case_study, list_faqs, list_agent_skills, answer_question; every page is also a resource.
-- [Docs MCP server](https://harshithnayaka.com/.well-known/mcp/docs-server-card.json): The developer documentation over MCP at https://harshithnayaka.com/mcp/docs (list_docs, get_doc, search_docs).
 - [NLWeb /ask](https://harshithnayaka.com/ask?query=who+is+Harshith+Nayaka+L): NLWeb endpoint (list mode, JSON or SSE). Send a question as query; get the matching published answers and case studies with URLs.
 - [pricing.md](https://harshithnayaka.com/pricing.md): Every surface here is free with no key; no rates for hiring are published.
 - [auth.md](https://harshithnayaka.com/auth.md): How agents authenticate here: they don't. No credentials exist; every surface is public and read-only.
 - [API catalog](https://harshithnayaka.com/.well-known/api-catalog): RFC 9727 linkset pointing at the service description and its documentation.
 - [Agent resource catalog](https://harshithnayaka.com/.well-known/ard.json): Agentic Resource Discovery catalog of every agent-readable resource on this host.
-- [A2A agent](https://harshithnayaka.com/.well-known/agent-card.json): Agent2Agent agent at https://harshithnayaka.com/a2a (JSON-RPC, A2A 1.0 and 0.3, read-only, no auth). Send it a question; it answers by quoting the site's published FAQ, case studies and profile with source URLs. Skills: answer-question, list-projects, get-case-study.
-- [Claude Code plugin marketplace](https://github.com/HarshithNayakaL/My-Portfolio/blob/main/.claude-plugin/marketplace.json): `/plugin marketplace add HarshithNayakaL/My-Portfolio` installs the MCP servers (harshith-portfolio) or the humanizer, ui-ux-taste, linkedin-boost and x-algorithm-boost skills.
+- [Claude Code plugin marketplace](https://github.com/HarshithNayakaL/My-Portfolio/blob/main/.claude-plugin/marketplace.json): `/plugin marketplace add HarshithNayakaL/My-Portfolio` adds the humanizer, ui-ux-taste, linkedin-boost and x-algorithm-boost skills.
 - [Schema map](https://harshithnayaka.com/schema-map.xml): Index of the structured-data feeds below, with the date each was last changed.
 - [Case studies as JSONL](https://harshithnayaka.com/feeds/case-studies.jsonl): One schema.org TechArticle per line, for ingestion rather than scraping.
 

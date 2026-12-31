@@ -216,7 +216,7 @@ await put(
 // usual REST split, because the full collection had grown to 110K characters
 // and ChatGPT Actions reject any response over 100,000. The complete set is
 // still one request away (?view=full, routed in middleware.ts) for clients
-// that want it, and it is what the A2A agent reads.
+// that want it, and it is what /ask reads.
 const caseStudySummary = (cs) => ({
   slug: cs.slug,
   title: cs.title,
@@ -816,28 +816,8 @@ await put("/.well-known/api-catalog.json", {
           type: "application/json",
           title: "Version 1 — current, stable",
         },
-        {
-          href: abs("/mcp"),
-          type: "application/json",
-          title: `${NAME} portfolio MCP server — Streamable HTTP, read-only`,
-        },
-        {
-          href: abs("/a2a"),
-          type: "application/json",
-          title: `${NAME} portfolio A2A agent — JSON-RPC, A2A 1.0 and 0.3, read-only`,
-        },
       ],
       "service-desc": [
-        {
-          href: abs("/.well-known/mcp/server-card.json"),
-          type: "application/json",
-          title: `${NAME} portfolio MCP server — server card`,
-        },
-        {
-          href: abs("/.well-known/agent-card.json"),
-          type: "application/json",
-          title: `${NAME} portfolio A2A agent — agent card`,
-        },
         {
           href: abs("/openapi.json"),
           type: "application/vnd.oai.openapi+json;version=3.1",
@@ -857,16 +837,11 @@ await put("/.well-known/api-catalog.json", {
   ],
 });
 
-// ---------------------------------------------------- MCP server card
+// ----------------------------------------------- constants from the middleware
 //
-// A2A_SKILLS and A2A_VERSIONS come out of the same transpile and are used by
-// the agent card further down.
-let MCP_TOOLS, DOCS_MCP_TOOLS, MCP_ICONS, MCP_VERSIONS, A2A_SKILLS, A2A_VERSIONS, NLWEB_VERSION;
-//
-// The MCP server itself lives in middleware.ts (POST /mcp). Its tool table is
-// read from that file here, the way scripts/check-negotiation.mjs reads the
-// negotiation rule, so the card is generated from the code that serves the
-// tools rather than from a second list that could drift.
+// The NLWeb version is read from the file that serves /ask, so the docs cannot
+// name one it does not speak.
+let NLWEB_VERSION;
 {
   const { stripTypeScriptTypes } = await import("node:module");
   const src = (await readFile(join(ROOT, "middleware.ts"), "utf8")).replace(
@@ -874,50 +849,9 @@ let MCP_TOOLS, DOCS_MCP_TOOLS, MCP_ICONS, MCP_VERSIONS, A2A_SKILLS, A2A_VERSIONS
     "const rewrite = () => {}, next = () => {};",
   );
   const js = stripTypeScriptTypes(src);
-  ({ MCP_TOOLS, DOCS_MCP_TOOLS, MCP_ICONS, MCP_VERSIONS, A2A_SKILLS, A2A_VERSIONS, NLWEB_VERSION } = await import(
+  ({ NLWEB_VERSION } = await import(
     `data:text/javascript;base64,${Buffer.from(js).toString("base64")}`
   ));
-  const serverCard = ({ name, title, description, path, tools }) => ({
-    name,
-    title,
-    description,
-    version: "1.2.0",
-    serverUrl: abs(path),
-    websiteUrl: ORIGIN,
-    icon: MCP_ICONS[0].src,
-    icons: MCP_ICONS,
-    protocolVersion: MCP_VERSIONS[0],
-    supportedProtocolVersions: MCP_VERSIONS,
-    transport: { type: "streamable-http", url: abs(path) },
-    authentication: { required: false },
-    capabilities: { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false } },
-    tools: tools.map(({ name, title, description, inputSchema }) => ({
-      name,
-      title,
-      description,
-      inputSchema,
-      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    })),
-    documentation: abs("/developers"),
-  });
-  const card = serverCard({
-    name: "harshith-nayaka-l-portfolio",
-    title: `${NAME} — portfolio`,
-    description:
-      `Read-only MCP server over ${NAME}'s portfolio: profile and services, products, case studies, FAQ and agent skills, and every page as a markdown resource. ` +
-      "The same content as the site and its JSON API; no authentication, nothing can be written or sent.",
-    path: "/mcp",
-    tools: MCP_TOOLS,
-  });
-  await put("/.well-known/mcp/docs-server-card.json", serverCard({
-    name: "harshith-nayaka-l-portfolio-docs",
-    title: `${NAME} — developer docs`,
-    description:
-      "Read-only MCP server over the developer documentation for this site's JSON API, MCP servers, A2A agent and NLWeb endpoint: list, read and search the docs. No authentication.",
-    path: "/mcp/docs",
-    tools: DOCS_MCP_TOOLS,
-  }));
-  await put("/.well-known/mcp/server-card.json", card);
 }
 
 // ------------------------------------------------ GitHub contributions
@@ -1051,7 +985,7 @@ const developerPortal = [
   "",
   "That is the whole setup. There is no authentication step because there is nothing here that is not already public on the page.",
   "",
-  `The site's own source is public at ${SITE_REPO}: \`AGENTS.md\` there tells a coding agent how the repository works, and \`plugin.json\` bundles both MCP servers as an Agent Plugin.`,
+  `The site's own source is public at ${SITE_REPO}: \`AGENTS.md\` there tells a coding agent how the repository works.`,
   "",
   "## Endpoints",
   "",
@@ -1075,47 +1009,6 @@ const developerPortal = [
   `curl '${abs(`${API}/faqs`)}?limit=5'`,
   "```",
   "",
-  "## MCP server",
-  "",
-  `The same content is also served over the Model Context Protocol at \`${abs("/mcp")}\` — Streamable HTTP, protocol 2025-11-25, read-only, no authentication. Add that URL as a remote MCP server in any MCP client.`,
-  "",
-  "| Tool | Arguments | Returns |",
-  "| --- | --- | --- |",
-  ...MCP_TOOLS.map((t) => {
-    const args = Object.entries(t.inputSchema.properties ?? {}).map(([k]) => `\`${k}\`${(t.inputSchema.required ?? []).includes(k) ? "" : " (optional)"}`);
-    return `| \`${t.name}\` | ${args.join(", ") || "none"} | ${t.description.split(". ")[0].replace(/\.$/, "")} |`;
-  }),
-  "",
-  "Every page is also an MCP resource (`resources/list`, `resources/read`), returned as its markdown twin.",
-  "",
-  // An agent journey (ora, ChatGPT) found the tools from the server card but
-  // could not make a first call without already knowing MCP's wire format.
-  "Without an MCP client it is plain JSON-RPC over POST. The server is stateless, so no `initialize` handshake or session is needed before a call:",
-  "",
-  "```",
-  `curl -X POST ${abs("/mcp")} \\`,
-  "  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \\",
-  `  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`,
-  "",
-  `curl -X POST ${abs("/mcp")} \\`,
-  "  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \\",
-  `  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_case_study","arguments":{"slug":"octo"}}}'`,
-  "```",
-  "",
-  "A `GET` on the endpoint answers 405 with these instructions; there is no server-sent event stream.",
-  "",
-  `Server card: [\`/.well-known/mcp/server-card.json\`](${abs("/.well-known/mcp/server-card.json")}).`,
-  "",
-  "## Docs MCP server",
-  "",
-  `This documentation is served over MCP too, at \`${abs("/mcp/docs")}\`: same transport, read-only, no authentication. Use it while integrating; use \`/mcp\` for the portfolio content itself.`,
-  "",
-  "| Tool | Returns |",
-  "| --- | --- |",
-  ...DOCS_MCP_TOOLS.map((t) => `| \`${t.name}\` | ${t.description.split(". ")[0].replace(/\.$/, "")} |`),
-  "",
-  `Server card: [\`/.well-known/mcp/docs-server-card.json\`](${abs("/.well-known/mcp/docs-server-card.json")}).`,
-  "",
   "## NLWeb",
   "",
   `\`${abs("/ask")}\` speaks Microsoft's NLWeb protocol (v${NLWEB_VERSION}, list mode): send a question as \`query\` by GET or POST and get back the site's matching published answers and case studies, each with its URL, a score and a schema.org object. Add \`streaming=true\` (or \`Accept: text/event-stream\`) for server-sent events: \`start\`, one \`result\` per item, \`complete\`. Only list mode exists: summarize and generate would need a model writing text, so they are answered as a list.`,
@@ -1124,27 +1017,9 @@ const developerPortal = [
   `curl '${abs("/ask")}?query=is+he+available+for+freelance+work'`,
   "```",
   "",
-  "## A2A agent",
+  "## Agent skills in Claude Code",
   "",
-  `An Agent2Agent (A2A) agent answers at \`${abs("/a2a")}\` over the JSON-RPC binding, protocol versions 1.0 and 0.3. Send it a message; it replies with a completed task whose artifact quotes the site's published answer and its source URL. There is no model behind it, so it never answers beyond what the site says. Stateless: no task is stored, and streaming and push notifications are off.`,
-  "",
-  "| Skill | Send | Returns |",
-  "| --- | --- | --- |",
-  ...A2A_SKILLS.map((s) => `| \`${s.id}\` | e.g. "${s.examples[0]}" | ${s.name} |`),
-  "",
-  "```bash",
-  `curl -s ${abs("/a2a")} \\`,
-  "  -H 'Content-Type: application/json' -H 'A2A-Version: 1.0' \\",
-  `  -d '{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"1","role":"ROLE_USER","parts":[{"text":"Where is Harshith based?"}]}}}'`,
-  "```",
-  "",
-  `Agent card: [\`/.well-known/agent-card.json\`](${abs("/.well-known/agent-card.json")}). With the official SDK (\`pip install a2a-sdk\`), pass the site origin to \`A2ACardResolver\` and the client picks the interface itself.`,
-  "",
-  // Where the servers and skills are listed off the site, linked back so a
-  // directory entry and this page point at each other.
-  "## Where this is listed",
-  "",
-  "- **Claude Code plugin marketplace**: `/plugin marketplace add HarshithNayakaL/My-Portfolio`, then `/plugin install harshith-portfolio@harshith-nayaka-l` for both MCP servers, or `humanizer`, `ui-ux-taste`, `linkedin-boost` or `x-algorithm-boost` for a skill.",
+  "- **Claude Code plugin marketplace**: `/plugin marketplace add HarshithNayakaL/My-Portfolio`, then `/plugin install <skill>@harshith-nayaka-l` with `humanizer`, `ui-ux-taste`, `linkedin-boost` or `x-algorithm-boost`.",
   "",
   "## Authentication",
   "",
@@ -1206,11 +1081,11 @@ const developerPortal = [
 const authMd = [
   `# Authentication — ${NAME} portfolio`,
   "",
-  "> No credentials exist for this site. The JSON API, the MCP server and every page are public and read-only: call them directly, with no key, token or account.",
+  "> No credentials exist for this site. The JSON API, NLWeb and every page are public and read-only: call them directly, with no key, token or account.",
   "",
   "## Discover",
   "",
-  `There is no authorization server, so there is no \`/.well-known/oauth-protected-resource\` or \`/.well-known/oauth-authorization-server\` and no \`agent_auth\` block. Endpoints never answer 401, so there is no \`WWW-Authenticate\` challenge to read. What exists: the REST API at ${abs("/api")}, described by ${abs("/openapi.json")}, and the MCP server at ${abs("/mcp")}.`,
+  `There is no authorization server, so there is no \`/.well-known/oauth-protected-resource\` or \`/.well-known/oauth-authorization-server\` and no \`agent_auth\` block. Endpoints never answer 401, so there is no \`WWW-Authenticate\` challenge to read. What exists: the REST API at ${abs("/api")}, described by ${abs("/openapi.json")}, and NLWeb at ${abs("/ask")}.`,
   "",
   "## Pick a method",
   "",
@@ -1266,7 +1141,7 @@ await put_text(
     "",
     "## Using this site",
     "",
-    `Free, with no key, account or payment: the pages, the [JSON API](${abs("/api")}), the [MCP servers](${abs("/developers")}), the [A2A agent](${abs("/.well-known/agent-card.json")}) and [NLWeb /ask](${abs("/ask?query=what+has+he+built")}). There is no paid tier and nothing to upgrade to.`,
+    `Free, with no key, account or payment: the pages, the [JSON API](${abs("/api")}) and [NLWeb /ask](${abs("/ask?query=what+has+he+built")}). There is no paid tier and nothing to upgrade to.`,
     "",
     "## Agent skills",
     "",
@@ -1397,75 +1272,14 @@ await put_text(
   ].join("\n"),
 );
 
-// ------------------------------------------------- A2A card + skills index
-//
-// The agent card describes the A2A agent in middleware.ts (POST /a2a), and its
-// skills are read from that file's A2A_SKILLS, so the card cannot advertise a
-// skill the handler does not serve. It used to name /api/v1 as an A2A
-// endpoint, which answers no A2A method.
-//
-// The card is written for A2A 1.0 (supportedInterfaces, one entry per
-// protocol version) and also carries the 0.3 top-level fields (url,
-// preferredTransport, protocolVersion). A 0.3 client reads only those, a 1.0
-// client reads only supportedInterfaces, and both SDKs were run against the
-// deployed card to confirm neither rejects the other's fields.
-
-await put("/.well-known/agent-card.json", {
-  name: `${NAME} — portfolio agent`,
-  description:
-    `Answers questions about ${NAME}, an AI Engineer in Bengaluru, India: his role, projects, how he works and how to hire him. ` +
-    "Every answer is quoted verbatim from the site's published FAQ, case studies or profile, with its source URL; there is no model behind it and nothing is generated. " +
-    "Read-only and stateless: no authentication, no task storage, no streaming.",
-  supportedInterfaces: A2A_VERSIONS.map((protocolVersion) => ({
-    url: abs("/a2a"),
-    protocolBinding: "JSONRPC",
-    protocolVersion,
-  })),
-  provider: { organization: NAME, url: ORIGIN },
-  version: "2.0.0",
-  documentationUrl: abs("/developers"),
-  iconUrl: abs("/favicon.svg"),
-  capabilities: {
-    streaming: false,
-    pushNotifications: false,
-    extendedAgentCard: false,
-    // a2acards.com crawls agent cards and lists them unasked; its page ranked
-    // for the owner's name. This is the opt-out it documents, and it only
-    // holds while it stays in the card.
-    extensions: [
-      {
-        uri: "https://a2acards.com/extensions/listing/v1",
-        description: "Takes this agent's listing on a2acards.com down",
-        required: false,
-        params: { cardUrl: abs("/.well-known/agent-card.json"), hidden: true },
-      },
-    ],
-  },
-  securitySchemes: {},
-  securityRequirements: [],
-  defaultInputModes: ["text/plain", "application/json"],
-  defaultOutputModes: ["text/markdown", "application/json"],
-  skills: A2A_SKILLS.map((skill) => ({
-    ...skill,
-    tags: [...skill.tags],
-    examples: [...skill.examples],
-    inputModes: ["text/plain", "application/json"],
-    outputModes: ["text/markdown", "application/json"],
-  })),
-  // A2A 0.3 fields, for clients that predate supportedInterfaces.
-  protocolVersion: "0.3.0",
-  url: abs("/a2a"),
-  preferredTransport: "JSONRPC",
-});
-
 // ------------------------------------------------ ARD manifest
 //
 // Agentic Resource Discovery (agenticresourcediscovery.org, spec 0.91). It
 // used to be two hand-copied static files in public/.well-known, which listed
-// the MCP server by its endpoint under a made-up media type and mixed plain
+// an endpoint under a made-up media type and mixed plain
 // documents in with agentic resources. It is now generated from the same
 // tables that serve each resource, and lists only what ARD indexes: the API,
-// the MCP server, the A2A agent and the published agent skills, each under
+// and the published agent skills, each under
 // the media type the spec's conformance tool recognises and pointing at the
 // resource's own descriptor. Documents (llms.txt, agents.md, the sitemap)
 // stay discoverable through llms.txt; the conformance tool reads any text/*
@@ -1495,56 +1309,10 @@ await put("/.well-known/agent-card.json", {
         `what has ${NAME} built`,
         "get the Octo case study as structured JSON",
         "what does he build as a technical partner",
-      ],
-      version: openapi.info.version,
-      trustManifest,
-    },
-    {
-      ...base,
-      identifier: urn("mcp", "portfolio"),
-      displayName: `${NAME} — portfolio MCP server`,
-      type: "application/mcp-server-card+json",
-      url: abs("/.well-known/mcp/server-card.json"),
-      description:
-        `Read-only MCP server (Streamable HTTP, ${abs("/mcp")}) over ${NAME}'s profile, projects, case studies, FAQ and agent skills. No authentication.`,
-      capabilities: MCP_TOOLS.map((t) => t.name),
-      representativeQueries: [
-        `add ${NAME}'s portfolio as an MCP server`,
-        "look up an AI engineer's case studies over MCP",
-        "get the OpenReachOut case study through an MCP tool",
-      ],
-      trustManifest,
-    },
-    {
-      ...base,
-      identifier: urn("a2a", "portfolio-agent"),
-      displayName: `${NAME} — portfolio A2A agent`,
-      type: "application/a2a-agent-card+json",
-      url: abs("/.well-known/agent-card.json"),
-      description:
-        `A2A agent (JSON-RPC, 1.0 and 0.3, ${abs("/a2a")}) that answers questions about ${NAME}, AI Engineer in Bengaluru, by quoting the site's published answers with their source. Read-only, no authentication.`,
-      capabilities: A2A_SKILLS.map((s) => s.id),
-      representativeQueries: [
         "find an AI engineer in Bengaluru to hire",
         "find a technical partner to build an AI product",
-        `ask ${NAME}'s agent what he has built`,
-        ...A2A_SKILLS.slice(0, 2).map((s) => s.examples[0]),
-      ].slice(0, 5),
-      trustManifest,
-    },
-    {
-      ...base,
-      identifier: urn("mcp", "docs"),
-      displayName: `${NAME} — developer docs MCP server`,
-      type: "application/mcp-server-card+json",
-      url: abs("/.well-known/mcp/docs-server-card.json"),
-      description:
-        `Read-only MCP server (Streamable HTTP, ${abs("/mcp/docs")}) over the documentation for this site's JSON API, MCP servers, A2A agent and NLWeb endpoint. No authentication.`,
-      capabilities: DOCS_MCP_TOOLS.map((t) => t.name),
-      representativeQueries: [
-        `how do I call ${NAME}'s portfolio API`,
-        "search a site's developer docs over MCP",
       ],
+      version: openapi.info.version,
       trustManifest,
     },
     ...agentSkills
@@ -1581,7 +1349,7 @@ await put("/.well-known/agent-card.json", {
       displayName: NAME,
       identifier: host,
       description:
-        `Portfolio and engineering case studies of ${NAME}, an AI Engineer in Bengaluru, India: a read-only REST API, an MCP server, an A2A agent and published agent skills. Documents for agents are indexed at ${abs("/llms.txt")}.`,
+        `Portfolio and engineering case studies of ${NAME}, an AI Engineer in Bengaluru, India: a read-only REST API and published agent skills. Documents for agents are indexed at ${abs("/llms.txt")}.`,
     },
     entries,
   };

@@ -21,7 +21,7 @@ import { availability, headlineRole, stackSentence, clientWork } from "../compon
  * Never attribute a product to the employer: both are his own.
  *
  * Rendered on /about with a FAQPage schema, in the /about markdown twin, in
- * /api/v1/profile, and quoted by the A2A agent.
+ * /api/v1/profile, and quoted by /ask.
  */
 
 export const profileQA: { q: string; a: string }[] = [

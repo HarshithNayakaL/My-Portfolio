@@ -700,8 +700,6 @@ function markdownFor(path, seo) {
     "Every surface is public and read-only: no key, no account, no rate limit beyond the CDN's own.",
     "",
     `- [JSON API](${abs("/api")}): profile, projects, case studies, FAQ and skills; described by [OpenAPI 3.1](${abs("/openapi.json")}).`,
-    `- [MCP server](${abs("/mcp")}): the same content as MCP tools and resources (Streamable HTTP). Docs over MCP at ${abs("/mcp/docs")}.`,
-    `- [A2A agent](${abs("/a2a")}): answers questions by quoting the site's published answers ([agent card](${abs("/.well-known/agent-card.json")})).`,
     `- [NLWeb](${abs("/ask")}): \`/ask?query=...\` returns matching published answers and case studies.`,
     `- [Authentication](${abs("/auth.md")}): none exists, and why. [Pricing](${abs("/pricing.md")}): what is free and what is not published.`,
     `- [Developer portal](${abs("/developers")}) and [llms.txt](${abs("/llms.txt")}).`,
