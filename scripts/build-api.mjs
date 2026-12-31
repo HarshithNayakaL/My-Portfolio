@@ -1144,7 +1144,6 @@ const developerPortal = [
   // directory entry and this page point at each other.
   "## Where this is listed",
   "",
-  "- **Official MCP Registry**: [`io.github.HarshithNayakaL/portfolio`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.HarshithNayakaL/portfolio) for `/mcp`, and `io.github.HarshithNayakaL/portfolio-docs` for `/mcp/docs`. Both are published from [`registry/`](https://github.com/HarshithNayakaL/My-Portfolio/tree/main/registry) by a GitHub Actions workflow.",
   "- **Claude Code plugin marketplace**: `/plugin marketplace add HarshithNayakaL/My-Portfolio`, then `/plugin install harshith-portfolio@harshith-nayaka-l` for both MCP servers, or `humanizer`, `ui-ux-taste`, `linkedin-boost` or `x-algorithm-boost` for a skill.",
   "",
   "## Authentication",
@@ -1426,7 +1425,22 @@ await put("/.well-known/agent-card.json", {
   version: "2.0.0",
   documentationUrl: abs("/developers"),
   iconUrl: abs("/favicon.svg"),
-  capabilities: { streaming: false, pushNotifications: false, extendedAgentCard: false },
+  capabilities: {
+    streaming: false,
+    pushNotifications: false,
+    extendedAgentCard: false,
+    // a2acards.com crawls agent cards and lists them unasked; its page ranked
+    // for the owner's name. This is the opt-out it documents, and it only
+    // holds while it stays in the card.
+    extensions: [
+      {
+        uri: "https://a2acards.com/extensions/listing/v1",
+        description: "Takes this agent's listing on a2acards.com down",
+        required: false,
+        params: { cardUrl: abs("/.well-known/agent-card.json"), hidden: true },
+      },
+    ],
+  },
   securitySchemes: {},
   securityRequirements: [],
   defaultInputModes: ["text/plain", "application/json"],

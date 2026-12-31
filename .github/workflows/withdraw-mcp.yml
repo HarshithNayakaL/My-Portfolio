@@ -1,0 +1,50 @@
+# Withdraws the site's two MCP servers from the official MCP Registry. Other
+# directories copy that registry, and their pages competed with the site for
+# the owner's name in search. "deleted" hides every version from the listings
+# and is passed on to directories that sync; "active" would restore them.
+name: Withdraw from MCP Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/withdraw-mcp.yml"
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+
+      - name: Authenticate to MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Mark every version of both servers as deleted
+        run: |
+          set -uo pipefail
+          status=0
+          for name in portfolio portfolio-docs; do
+            ./mcp-publisher status --status deleted --all-versions --yes \
+              --message "Withdrawn by the owner. Please remove this listing." \
+              "io.github.HarshithNayakaL/$name" || status=1
+          done
+          exit $status

@@ -406,7 +406,7 @@ type McpServer = {
   name: string;
   title: string;
   description: string;
-  /** Matches this server's entry in registry/, which bumps on its own. */
+  /** Each server's version bumps on its own. */
   version: string;
   instructions: string;
   tools: McpTool[];

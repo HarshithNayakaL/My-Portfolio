@@ -74,7 +74,6 @@ Know-how packaged so that Claude and other agents can load it when a task matche
 - [API catalog](https://harshithnayaka.com/.well-known/api-catalog): RFC 9727 linkset pointing at the service description and its documentation.
 - [Agent resource catalog](https://harshithnayaka.com/.well-known/ard.json): Agentic Resource Discovery catalog of every agent-readable resource on this host.
 - [A2A agent](https://harshithnayaka.com/.well-known/agent-card.json): Agent2Agent agent at https://harshithnayaka.com/a2a (JSON-RPC, A2A 1.0 and 0.3, read-only, no auth). Send it a question; it answers by quoting the site's published FAQ, case studies and profile with source URLs. Skills: answer-question, list-projects, get-case-study.
-- [Official MCP Registry entries](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.HarshithNayakaL): Both MCP servers are listed as io.github.HarshithNayakaL/portfolio and io.github.HarshithNayakaL/portfolio-docs.
 - [Claude Code plugin marketplace](https://github.com/HarshithNayakaL/My-Portfolio/blob/main/.claude-plugin/marketplace.json): `/plugin marketplace add HarshithNayakaL/My-Portfolio` installs the MCP servers (harshith-portfolio) or the humanizer, ui-ux-taste, linkedin-boost and x-algorithm-boost skills.
 - [Schema map](https://harshithnayaka.com/schema-map.xml): Index of the structured-data feeds below, with the date each was last changed.
 - [Case studies as JSONL](https://harshithnayaka.com/feeds/case-studies.jsonl): One schema.org TechArticle per line, for ingestion rather than scraping.
