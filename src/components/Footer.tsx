@@ -9,8 +9,9 @@ import { headlineRole } from "./About";
 import { contentDate } from "../lib/contentDate";
 import RossiRide from "../era/RossiRide";
 
-// UTC so the server render and the browser print the same day.
-const updatedFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+// A fixed zone, so the server render and the browser print the same day. India,
+// where the owner is: in UTC a change made on 1 January showed 31 December.
+const updatedFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 
 const nav = [
   { id: "work", label: "Work" },
