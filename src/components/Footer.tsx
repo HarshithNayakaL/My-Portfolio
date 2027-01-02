@@ -49,8 +49,8 @@ const connect = [
   { href: `mailto:${EMAIL}`, label: "Email", ext: false },
   { href: LINKEDIN, label: "LinkedIn", ext: true },
   { href: GITHUB, label: "GitHub", ext: true },
-  // Agent-readiness scanners look for a public repo with AGENTS.md and a
-  // plugin.json; nothing on the site pointed at it, so none found one.
+  // Agent-readiness scanners look for a public repo with AGENTS.md;
+  // nothing on the site pointed at it, so none found one.
   { href: SITE_REPO, label: "Site source", ext: true },
 ];
 

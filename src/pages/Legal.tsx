@@ -1,11 +1,16 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { EMAIL, NAME } from "../data/projects";
+import { contentDate } from "../lib/contentDate";
 
 type Section = { h: string; p: string[] };
 type Doc = { title: string; updated: string; intro: string; sections: Section[] };
 
-export const LEGAL_UPDATED = "June 2026";
+// Read from the page's stamped date. Typed by hand, it still said June 2026
+// after the terms had changed in December.
+export const LEGAL_UPDATED = new Intl.DateTimeFormat("en-GB", {
+  month: "long", year: "numeric", timeZone: "Asia/Kolkata",
+}).format(new Date(contentDate("/legal/terms")));
 
 export const legalDocs: Record<string, Doc> = {
   privacy: {
